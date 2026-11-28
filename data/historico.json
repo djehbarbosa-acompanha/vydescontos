@@ -39,9 +39,105 @@
   "shopee-40584981252": "2026-11-28T20:29:51.499120+00:00",
   "shopee-23094927615": "2026-11-28T20:29:51.499120+00:00",
   "shopee-58250184742": "2026-11-28T20:29:51.499120+00:00",
-  "shopee-23697565475": "2026-11-28T20:29:51.499120+00:00"
+  "shopee-23697565475": "2026-11-28T20:29:51.499120+00:00",
+  "shopee-58204541630": "2026-11-28T20:43:34.648413+00:00",
+  "shopee-23698527944": "2026-11-28T20:43:34.648413+00:00",
+  "shopee-58262895607": "2026-11-28T20:43:34.648413+00:00",
+  "shopee-18499604408": "2026-11-28T20:43:34.648413+00:00"
  },
  "vitrine": [
+  {
+   "loja": "Shopee",
+   "id": "shopee-58204541630",
+   "titulo": "Relogio Smartwatch Feminino Masculino  Series 10 Para Android ios Faz Recebe Chamada",
+   "preco": 46.99,
+   "desconto": 77,
+   "comissao": 0.03,
+   "imagem": "https://cf.shopee.com.br/file/br-11134207-81ztc-mk9cs8cko8ap5e",
+   "link": "https://s.shopee.com.br/AAJ5XgAdZL",
+   "vendas": 1087,
+   "nota": 4.8,
+   "shop": "t3l9xp44pa",
+   "links": {
+    "telegram": "https://s.shopee.com.br/3qP2KdXXL0",
+    "whatsapp": "https://s.shopee.com.br/2qWV8nfOnx",
+    "instagram": "https://s.shopee.com.br/5fqgW0V1dC",
+    "pinterest": "https://s.shopee.com.br/7VIKhNNdLp",
+    "site": "https://s.shopee.com.br/9fMpHMFnW6"
+   },
+   "data": "2026-11-28",
+   "card": "docs/cards/shopee-58204541630.jpg",
+   "link_vitrine": "https://s.shopee.com.br/9fMpHMFnW6"
+  },
+  {
+   "loja": "Shopee",
+   "id": "shopee-23698527944",
+   "titulo": "2025 Nova Série 8 Relógio T800 Ultra Smart Watch Esportivo Sem Fio À Prova D'água T800 Ultra2 MAXHomens Mulheres Relógio",
+   "preco": 37.99,
+   "desconto": 76,
+   "comissao": 0.03,
+   "imagem": "https://cf.shopee.com.br/file/br-11134207-81z1k-mh30sxa9b2th6d",
+   "link": "https://s.shopee.com.br/9pgF94BuFJ",
+   "vendas": 1039,
+   "nota": 4.7,
+   "shop": "SANSIL.ECOMMERCE",
+   "links": {
+    "telegram": "https://s.shopee.com.br/7VIKhNSRgv",
+    "whatsapp": "https://s.shopee.com.br/6Amx6vXWOn",
+    "instagram": "https://s.shopee.com.br/70M46SUHRi",
+    "pinterest": "https://s.shopee.com.br/4B1sjFeitw",
+    "site": "https://s.shopee.com.br/LpAACtJgN"
+   },
+   "data": "2026-11-28",
+   "card": "docs/cards/shopee-23698527944.jpg",
+   "link_vitrine": "https://s.shopee.com.br/LpAACtJgN"
+  },
+  {
+   "loja": "Shopee",
+   "id": "shopee-58262895607",
+   "titulo": "Smartwatch WL23 PRO(46mm)2026 3 Pulseiras inteligente GPS unisex Esportes Faz Recebe Chamada",
+   "preco": 49.98,
+   "desconto": 74,
+   "comissao": 0.03,
+   "imagem": "https://cf.shopee.com.br/file/br-11134207-820m0-mpp5kpuip537a4",
+   "link": "https://s.shopee.com.br/5VXFz6SP27",
+   "vendas": 2271,
+   "nota": 4.8,
+   "shop": "benedo",
+   "links": {
+    "telegram": "https://s.shopee.com.br/7pvB5zVe3v",
+    "whatsapp": "https://s.shopee.com.br/2gD4wUpB2C",
+    "instagram": "https://s.shopee.com.br/70M46SYgFD",
+    "pinterest": "https://s.shopee.com.br/1CJlazSxo",
+    "site": "https://s.shopee.com.br/2LaEXsqaEM"
+   },
+   "data": "2026-11-28",
+   "card": "docs/cards/shopee-58262895607.jpg",
+   "link_vitrine": "https://s.shopee.com.br/2LaEXsqaEM"
+  },
+  {
+   "loja": "Shopee",
+   "id": "shopee-18499604408",
+   "titulo": "2026 Novo Watch S20 PRO Max Relógio 10 Smart Watch Homens BT Chamada Sempre Em Exibição Temperatura",
+   "preco": 39.88,
+   "desconto": 72,
+   "comissao": 0.07,
+   "imagem": "https://cf.shopee.com.br/file/br-11134207-81ztn-ml5rhfmfr405fa",
+   "link": "https://s.shopee.com.br/6q2dZYNKKV",
+   "vendas": 1976,
+   "nota": 4.6,
+   "shop": "-BML-",
+   "links": {
+    "telegram": "https://s.shopee.com.br/30pvL6rxok",
+    "whatsapp": "https://s.shopee.com.br/1LhhM2yJCW",
+    "instagram": "https://s.shopee.com.br/1CJlb3NuO",
+    "pinterest": "https://s.shopee.com.br/8AY1UbYhuP",
+    "site": "https://s.shopee.com.br/8pniHpVkzJ"
+   },
+   "data": "2026-11-28",
+   "card": "docs/cards/shopee-18499604408.jpg",
+   "link_vitrine": "https://s.shopee.com.br/8pniHpVkzJ"
+  },
   {
    "loja": "Shopee",
    "id": "shopee-40584981252",
