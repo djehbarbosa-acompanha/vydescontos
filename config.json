@@ -190,7 +190,6 @@
       "Rolex",
       "Pandora",
       "Vivara",
-      "Apple",
       "AirPods",
       "iPhone",
       "Apple Watch",
@@ -208,7 +207,11 @@
       "One Million",
       "1 Million",
       "Black XS",
-      "Bleu de Chanel"
+      "Bleu de Chanel",
+      "AirTag",
+      "Samsung Galaxy Watch",
+      "MacBook",
+      "iPad"
     ]
   }
 }
