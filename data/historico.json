@@ -31,9 +31,105 @@
   "shopee-58200515853": "2026-11-28T15:43:39.946457+00:00",
   "shopee-22499056874": "2026-11-28T15:43:39.946457+00:00",
   "shopee-22093160276": "2026-11-28T15:43:39.946457+00:00",
-  "shopee-23399193375": "2026-11-28T15:43:39.946457+00:00"
+  "shopee-23399193375": "2026-11-28T15:43:39.946457+00:00",
+  "shopee-22799869594": "2026-11-28T19:50:01.344069+00:00",
+  "shopee-58214853079": "2026-11-28T19:50:01.344069+00:00",
+  "shopee-22693960720": "2026-11-28T19:50:01.344069+00:00",
+  "shopee-22892686035": "2026-11-28T19:50:01.344069+00:00"
  },
  "vitrine": [
+  {
+   "loja": "Shopee",
+   "id": "shopee-22799869594",
+   "titulo": "Fones de Ouvido Bluetooth 5.4 X55 com Visor LED, Hi-Fi Estéreo, Cancelamento de Ruído, Design à Prova d’Água para Graves",
+   "preco": 23.98,
+   "desconto": 74,
+   "comissao": 0.04,
+   "imagem": "https://cf.shopee.com.br/file/sg-11134201-825a9-mu36trol6akg59",
+   "link": "https://s.shopee.com.br/9fMmDvYnPu",
+   "vendas": 3751,
+   "nota": 4.7,
+   "shop": "EletroTop Store",
+   "links": {
+    "telegram": "https://s.shopee.com.br/9Kjyp4BxdF",
+    "whatsapp": "https://s.shopee.com.br/4qHZSnTR4O",
+    "instagram": "https://s.shopee.com.br/9078QSDEKG",
+    "pinterest": "https://s.shopee.com.br/3VmBsLcuYi",
+    "site": "https://s.shopee.com.br/40iSTGb0Yo"
+   },
+   "data": "2026-11-28",
+   "card": "docs/cards/shopee-22799869594.jpg",
+   "link_vitrine": "https://s.shopee.com.br/40iSTGb0Yo"
+  },
+  {
+   "loja": "Shopee",
+   "id": "shopee-58214853079",
+   "titulo": "Fone De Ouvido Sem Fio M10 TWS Bluetooth 5.3 display Led Touch",
+   "preco": 18.99,
+   "desconto": 73,
+   "comissao": 0.03,
+   "imagem": "https://cf.shopee.com.br/file/sg-11134201-8258z-mr0fi8bhfthid6",
+   "link": "https://s.shopee.com.br/5AuMrepvXb",
+   "vendas": 15448,
+   "nota": 4.7,
+   "shop": "DKVariedadesBrasil",
+   "links": {
+    "telegram": "https://s.shopee.com.br/114qtkmZ9v",
+    "whatsapp": "https://s.shopee.com.br/6L6NFYSGLQ",
+    "instagram": "https://s.shopee.com.br/6L6NFYWWZC",
+    "pinterest": "https://s.shopee.com.br/8AY1QvPXqj",
+    "site": "https://s.shopee.com.br/AKcW0uHMiQ"
+   },
+   "data": "2026-11-28",
+   "card": "docs/cards/shopee-58214853079.jpg",
+   "link_vitrine": "https://s.shopee.com.br/AKcW0uHMiQ"
+  },
+  {
+   "loja": "Shopee",
+   "id": "shopee-22693960720",
+   "titulo": "Bluetooth Sem fio Fone de ouvido Ergonômico TWS Suporte Orelha Pendurada Anti-queda",
+   "preco": 24.3,
+   "desconto": 70,
+   "comissao": 0.1,
+   "imagem": "https://cf.shopee.com.br/file/sg-11134201-7rdx3-mch5g12mgnkkac",
+   "link": "https://s.shopee.com.br/9V3M1cZQkr",
+   "vendas": 3569,
+   "nota": 4.7,
+   "shop": "MultiBrio",
+   "links": {
+    "telegram": "https://s.shopee.com.br/8fUI1qNi6C",
+    "whatsapp": "https://s.shopee.com.br/40iSTGf41e",
+    "instagram": "https://s.shopee.com.br/7fbkq0Vqe2",
+    "pinterest": "https://s.shopee.com.br/8pniE9RTYq",
+    "site": "https://s.shopee.com.br/1qdxtHs7la"
+   },
+   "data": "2026-11-28",
+   "card": "docs/cards/shopee-22693960720.jpg",
+   "link_vitrine": "https://s.shopee.com.br/1qdxtHs7la"
+  },
+  {
+   "loja": "Shopee",
+   "id": "shopee-22892686035",
+   "titulo": "Fone de Ouvido entrada lightning para Iphone Microfone Bluetooth",
+   "preco": 10.99,
+   "desconto": 65,
+   "comissao": 0.11,
+   "imagem": "https://cf.shopee.com.br/file/sg-11134201-7rbkc-lpcgfnwj651k1e",
+   "link": "https://s.shopee.com.br/qlNhh6QKr",
+   "vendas": 6679,
+   "nota": 4.7,
+   "shop": "ZSZ_SHOP",
+   "links": {
+    "telegram": "https://s.shopee.com.br/4qHZSngI6G",
+    "whatsapp": "https://s.shopee.com.br/7fbkq0aFQU",
+    "instagram": "https://s.shopee.com.br/AAJ5obQjNE",
+    "pinterest": "https://s.shopee.com.br/1LhhIMyMIj",
+    "site": "https://s.shopee.com.br/114qtkzcyt"
+   },
+   "data": "2026-11-28",
+   "card": "docs/cards/shopee-22892686035.jpg",
+   "link_vitrine": "https://s.shopee.com.br/114qtkzcyt"
+  },
   {
    "loja": "Shopee",
    "id": "shopee-58200515853",
@@ -322,28 +418,6 @@
   },
   {
    "loja": "Shopee",
-   "id": "shopee-18498281829",
-   "titulo": "Rastreador AirTag Smart Tag Localizador GPS para Mala-Automóveis-Pet-Criança Sem Limite de Distância",
-   "preco": 16.09,
-   "desconto": 82,
-   "comissao": 0.03,
-   "imagem": "https://cf.shopee.com.br/file/br-11134207-7r98o-mavc0e502q6145",
-   "link": "https://s.shopee.com.br/8fUGAwSU9i",
-   "vendas": 14012,
-   "nota": 4.7,
-   "links": {
-    "telegram": "https://s.shopee.com.br/2BGmQzzY47",
-    "whatsapp": "https://s.shopee.com.br/Lp8Fd6s7i",
-    "instagram": "https://s.shopee.com.br/8VApydbRDs",
-    "pinterest": "https://s.shopee.com.br/1qdw2O5d5p",
-    "site": "https://s.shopee.com.br/70M2BslY2v"
-   },
-   "data": "2026-11-27",
-   "card": "docs/cards/shopee-18498281829.jpg",
-   "link_vitrine": "https://s.shopee.com.br/70M2BslY2v"
-  },
-  {
-   "loja": "Shopee",
    "id": "shopee-22794275506",
    "titulo": "Kit 100 Forma de airfryer descartavel antiaderente de papel cozinha quadrado fritadeira cozimento",
    "preco": 16.98,
@@ -583,50 +657,6 @@
    "data": "2026-11-26",
    "card": "docs/cards/shopee-19899586753.jpg",
    "link_vitrine": "https://s.shopee.com.br/8fUF25h0C2"
-  },
-  {
-   "loja": "Shopee",
-   "id": "shopee-22792809253",
-   "titulo": "Fone de Ouvido Sem Fio  PRO5 airpods Com Cancelamento De Ruído Bluetooth Pop-Up para iOS e Android",
-   "preco": 42.98,
-   "desconto": 82,
-   "comissao": 0.03,
-   "imagem": "https://cf.shopee.com.br/file/br-11134207-7r98o-m712dqkqe0xc50",
-   "link": "https://s.shopee.com.br/8KrOdTds7W",
-   "vendas": 5552,
-   "nota": 4.7,
-   "links": {
-    "telegram": "https://s.shopee.com.br/9V3M1ciEHj",
-    "whatsapp": "https://s.shopee.com.br/3B9ITz6L98",
-    "instagram": "https://s.shopee.com.br/AUvtDSeYlY",
-    "pinterest": "https://s.shopee.com.br/2BGlI9A9B6",
-    "site": "https://s.shopee.com.br/30psHg6yV8"
-   },
-   "data": "2026-11-26",
-   "card": "docs/cards/shopee-22792809253.jpg",
-   "link_vitrine": "https://s.shopee.com.br/30psHg6yV8"
-  },
-  {
-   "loja": "Shopee",
-   "id": "shopee-22093823144",
-   "titulo": "Fone de Ouvido Sem Fio Airpods PRO 3 Com Cancelamento De Ruído Bluetooth Pop-Up para iOS e Android",
-   "preco": 42.98,
-   "desconto": 75,
-   "comissao": 0.03,
-   "imagem": "https://cf.shopee.com.br/file/sg-11134201-7rd3v-m70zchxbcirf93",
-   "link": "https://s.shopee.com.br/8AXyRAeVST",
-   "vendas": 5321,
-   "nota": 4.7,
-   "links": {
-    "telegram": "https://s.shopee.com.br/1CGiAMS2E",
-    "whatsapp": "https://s.shopee.com.br/5LDn3y2UVr",
-    "instagram": "https://s.shopee.com.br/7KyrRduwiV",
-    "pinterest": "https://s.shopee.com.br/AAJ2oqk9zo",
-    "site": "https://s.shopee.com.br/5LDn3y2Ynx"
-   },
-   "data": "2026-11-26",
-   "card": "docs/cards/shopee-22093823144.jpg",
-   "link_vitrine": "https://s.shopee.com.br/5LDn3y2Ynx"
   },
   {
    "loja": "Shopee",
