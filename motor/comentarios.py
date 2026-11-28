@@ -27,7 +27,7 @@ def rodar():
     posts = json.load(open(ig.POSTS))
     ARQ = "data/comentarios.json"
     feitos = json.load(open(ARQ)) if os.path.exists(ARQ) else {}
-    eu = ig.get("me", fields="id,username")
+    eu = ig.get(ig.conta(), fields="id,username")
     limite = datetime.now(timezone.utc) - timedelta(days=6)
     enviados = 0
     for mid, post in posts.items():
@@ -41,7 +41,13 @@ def rodar():
             if c["id"] in feitos or c.get("username") == eu.get("username") or not _gatilho(c.get("text"), cfg["palavras_gatilho"]):
                 continue
             try:
-                ig.post_json(f"{ig.conta()}/messages", {"recipient": {"comment_id": c["id"]}, "message": {"text": mensagem(post, cfg)}})
+                corpo = {"recipient": {"comment_id": c["id"]}, "message": {"text": mensagem(post, cfg)}}
+                try:
+                    ig.post_json(f"{ig.conta()}/messages", corpo)
+                except Exception as e1:
+                    # token do login unificado/Facebook: a resposta privada pode exigir o endpoint "me"
+                    print("Tentando endpoint alternativo de direct:", str(e1)[:120])
+                    ig.post_json("me/messages", corpo)
                 try:
                     ig.post(f"{c['id']}/replies", message=random.choice(cfg["resposta_publica"]))
                 except Exception as e:
