@@ -1,0 +1,76 @@
+<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><title>Vydescontos - artes dos posts</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@500;700;800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+<style>body{background:#111;color:#ccc;font-family:sans-serif;margin:20px}canvas{width:270px;height:338px;margin:6px;border:1px solid #333}</style></head>
+<body><p id="st">Gerando as artes...</p><div id="out"></div>
+<script>
+const POSTS={
+"desconto-falso":[
+ {tipo:"capa",kicker:"GUIA RÁPIDO",titulo:"5 sinais de que o desconto é falso",sub:"Arraste e não caia mais nessa →"},
+ {tipo:"item",n:"01",titulo:"O preço subiu antes da promoção",texto:"Muita loja aumenta o preço dias antes e depois \"dá\" 50% de desconto. Compare com o preço de semanas atrás."},
+ {tipo:"item",n:"02",titulo:"Poucas vendas e nenhuma avaliação",texto:"Produto bom vende. Desconfie de oferta incrível com menos de 100 vendas ou nota abaixo de 4,5."},
+ {tipo:"item",n:"03",titulo:"Frete que come o desconto",texto:"R$ 30 de economia não adianta se o frete custa R$ 35. Some tudo antes de fechar."},
+ {tipo:"item",n:"04",titulo:"\"Só hoje\" todo dia",texto:"Contador regressivo que reinicia toda vez que você entra é tática de pressão, não promoção."},
+ {tipo:"item",n:"05",titulo:"Marca famosa barata demais",texto:"Perfume importado por R$ 39? Quase sempre é réplica. A gente bloqueia esse tipo de anúncio."},
+ {tipo:"fim",titulo:"Salve para consultar antes da próxima compra",sub:"Siga @vydescontos: só desconto de verdade."}],
+"cupom-shopee":[
+ {tipo:"capa",kicker:"PASSO A PASSO",titulo:"Como juntar cupons na Shopee e pagar menos",sub:"Funciona no app, leva 1 minuto →"},
+ {tipo:"item",n:"01",titulo:"Resgate os cupons da página inicial",texto:"Toque em \"Cupons\" no topo do app e resgate todos os de frete grátis e de desconto do dia."},
+ {tipo:"item",n:"02",titulo:"Veja os cupons da loja",texto:"Dentro do anúncio, role até \"Cupons da loja\". Eles somam com os cupons da Shopee."},
+ {tipo:"item",n:"03",titulo:"Use moedas Shopee",texto:"No checkout, ative \"Usar moedas\". Cada moeda vale R$ 0,01 e elas acumulam a cada compra."},
+ {tipo:"item",n:"04",titulo:"Compre nos dias duplos",texto:"Datas como 12.12 têm cupons maiores. Deixe no carrinho e espere a data se não for urgente."},
+ {tipo:"fim",titulo:"Salve e mande para quem vive comprando na Shopee",sub:"Siga @vydescontos para mais dicas."}],
+"cyber-monday":[
+ {tipo:"capa",kicker:"CYBER MONDAY",titulo:"Antes de comprar hoje, faça estes 3 testes",sub:"Black Friday acabou, as pegadinhas não →"},
+ {tipo:"item",n:"01",titulo:"Pesquise o nome exato do produto",texto:"Copie o modelo e busque em outras lojas. Diferença acima de 20% merece uma segunda olhada."},
+ {tipo:"item",n:"02",titulo:"Leia as avaliações com foto",texto:"Fotos reais de clientes mostram se o produto chega igual ao anúncio."},
+ {tipo:"item",n:"03",titulo:"Confira o prazo de entrega",texto:"Presente de Natal com entrega em 30 dias pode chegar tarde. Veja a data antes de pagar."},
+ {tipo:"fim",titulo:"Achou útil? Salve e compartilhe",sub:"Siga @vydescontos."}],
+"checklist":[
+ {tipo:"capa",kicker:"CHECKLIST",titulo:"7 coisas para olhar antes de comprar online",sub:"Print essa lista →"},
+ {tipo:"lista",titulo:"Antes de pagar, confira:",itens:["Nota da loja acima de 4,6","Mais de 100 vendas do produto","Avaliações com foto","Frete e prazo de entrega","Cupons da loja e do app","Política de troca e devolução","Se a marca é vendida por loja oficial"]},
+ {tipo:"fim",titulo:"Salve e use sempre que for comprar",sub:"A gente aplica esses filtros nas ofertas que divulga."}],
+"12-12":[
+ {tipo:"capa",kicker:"12.12 ESTÁ CHEGANDO",titulo:"Como se preparar para a maior liquidação de dezembro",sub:"Dia 12/12 nas principais lojas online →"},
+ {tipo:"item",n:"01",titulo:"Monte o carrinho antes",texto:"Coloque hoje o que você quer comprar. No dia, é só conferir o preço e fechar."},
+ {tipo:"item",n:"02",titulo:"Anote o preço de hoje",texto:"Assim você descobre se o desconto do dia 12 é real ou se o preço só voltou ao normal."},
+ {tipo:"item",n:"03",titulo:"Fique de olho à meia-noite",texto:"As ofertas relâmpago mais fortes costumam sair nas primeiras horas do dia."},
+ {tipo:"item",n:"04",titulo:"Combine com os presentes de Natal",texto:"Comprando no dia 12, ainda dá tempo de chegar antes do dia 25."},
+ {tipo:"fim",titulo:"Ative as notificações do @vydescontos",sub:"Vamos mostrar as melhores ofertas do 12.12."}],
+"presentes-natal":[
+ {tipo:"capa",kicker:"NATAL",titulo:"Ideias de presente até R$ 50 que parecem caras",sub:"Arraste e anote →"},
+ {tipo:"lista",titulo:"Para quem gosta de se cuidar",itens:["Kit de skincare em miniatura","Escova secadora compacta","Perfume em formato travel","Kit de pincéis de maquiagem"]},
+ {tipo:"lista",titulo:"Para quem ama tecnologia",itens:["Fone bluetooth com estojo","Suporte de celular para mesa","Luminária LED de mesa","Smartwatch de entrada"]},
+ {tipo:"lista",titulo:"Para a casa",itens:["Garrafa térmica","Kit de organizadores","Acessórios de air fryer","Kit de utensílios de cozinha"]},
+ {tipo:"fim",titulo:"Salve para não esquecer na hora de comprar",sub:"Siga @vydescontos: ofertas de presente todo dia."}],
+"enquete":[
+ {tipo:"capa",kicker:"VOCÊ ESCOLHE",titulo:"Qual oferta você quer ver por aqui?",sub:"Responda nos comentários →"},
+ {tipo:"lista",titulo:"Comente o número:",itens:["1 · Beleza e skincare","2 · Eletrônicos e acessórios","3 · Casa e cozinha","4 · Moda e calçados","5 · Infantil e brinquedos","6 · Pet"]},
+ {tipo:"fim",titulo:"A categoria mais votada ganha um post especial",sub:"Siga @vydescontos para ver o resultado."}]
+};
+const W=1080,H=1350,C1='#22d3ee',C2='#a3e635',BG='#070b10',TX='#e8eef4',MU='#8a98a8',BD='#1c2733';
+function wrap(ctx,txt,max){const ws=txt.split(' ');const ls=[];let l='';for(const w of ws){const t=l?l+' '+w:w;if(ctx.measureText(t).width>max&&l){ls.push(l);l=w}else l=t}if(l)ls.push(l);return ls}
+function fundo(ctx){ctx.fillStyle=BG;ctx.fillRect(0,0,W,H);
+ ctx.strokeStyle='rgba(28,39,51,.7)';ctx.lineWidth=1;for(let x=0;x<=W;x+=54){ctx.beginPath();ctx.moveTo(x,0);ctx.lineTo(x,H);ctx.stroke()}for(let y=0;y<=H;y+=54){ctx.beginPath();ctx.moveTo(0,y);ctx.lineTo(W,y);ctx.stroke()}
+ const g=ctx.createRadialGradient(W*.85,-60,0,W*.85,-60,900);g.addColorStop(0,'rgba(34,211,238,.28)');g.addColorStop(.45,'rgba(163,230,53,.08)');g.addColorStop(1,'rgba(7,11,16,0)');ctx.fillStyle=g;ctx.fillRect(0,0,W,H);
+ const v=ctx.createLinearGradient(0,H*.55,0,H);v.addColorStop(0,'rgba(7,11,16,0)');v.addColorStop(1,'rgba(7,11,16,.85)');ctx.fillStyle=v;ctx.fillRect(0,0,W,H);}
+function grad(ctx,x,w){const g=ctx.createLinearGradient(x,0,x+w,0);g.addColorStop(0,C1);g.addColorStop(1,C2);return g}
+function topo(ctx,i,n){ctx.font='700 30px "JetBrains Mono",monospace';ctx.fillStyle=TX;ctx.fillText('VY',90,118);ctx.fillStyle=grad(ctx,135,240);ctx.fillText('DESCONTOS',137,118);
+ ctx.fillStyle=MU;ctx.font='500 26px "JetBrains Mono",monospace';ctx.textAlign='right';ctx.fillText(String(i).padStart(2,'0')+' / '+String(n).padStart(2,'0'),W-90,118);ctx.textAlign='left';
+ ctx.fillStyle=grad(ctx,90,180);ctx.fillRect(90,H-110,180,6);ctx.fillStyle=MU;ctx.font='500 26px "JetBrains Mono",monospace';ctx.fillText('@vydescontos',W-90-ctx.measureText('@vydescontos').width,H-98);}
+function texto(ctx,t,x,y,size,weight,color,max,lh){ctx.font=weight+' '+size+'px Inter,sans-serif';ctx.fillStyle=color;const ls=wrap(ctx,t,max);ls.forEach((l,k)=>ctx.fillText(l,x,y+k*size*lh));return y+ls.length*size*lh}
+function slide(s,i,n){const cv=document.createElement('canvas');cv.width=W;cv.height=H;const ctx=cv.getContext('2d');fundo(ctx);topo(ctx,i,n);const X=90,M=W-180;
+ if(s.tipo==='capa'){ctx.font='700 28px "JetBrains Mono",monospace';const kw=ctx.measureText(s.kicker).width;ctx.strokeStyle='rgba(34,211,238,.6)';ctx.lineWidth=2;ctx.beginPath();ctx.roundRect(X,330,kw+48,58,29);ctx.stroke();ctx.fillStyle=C1;ctx.fillText(s.kicker,X+24,369);
+   let y=texto(ctx,s.titulo,X,520,96,800,TX,M,1.08);ctx.fillStyle=grad(ctx,X,M);ctx.fillRect(X,y-30,140,8);texto(ctx,s.sub,X,y+60,38,500,MU,M,1.35);}
+ else if(s.tipo==='item'){ctx.font='700 210px "JetBrains Mono",monospace';ctx.fillStyle=grad(ctx,X,330);ctx.fillText(s.n,X-8,470);let y=texto(ctx,s.titulo,X,610,70,800,TX,M,1.12);texto(ctx,s.texto,X,y+40,40,500,'#b8c4d0',M,1.45);}
+ else if(s.tipo==='lista'){let y=texto(ctx,s.titulo,X,380,68,800,TX,M,1.12)+50;s.itens.forEach(t=>{ctx.fillStyle=BD;ctx.beginPath();ctx.roundRect(X,y-64,M,104,22);ctx.fill();ctx.fillStyle=grad(ctx,X+28,30);ctx.beginPath();ctx.arc(X+44,y-12,12,0,7);ctx.fill();ctx.font='600 42px Inter,sans-serif';ctx.fillStyle=TX;ctx.fillText(t,X+84,y);y+=128;});}
+ else{ctx.font='120px Inter,sans-serif';ctx.fillStyle=grad(ctx,X,120);ctx.fillText('♥',X,470);let y=texto(ctx,s.titulo,X,620,80,800,TX,M,1.1);texto(ctx,s.sub,X,y+40,40,500,MU,M,1.4);}
+ return cv;}
+(async()=>{
+ const p=new URLSearchParams(location.search);const nome=p.get('post')||'desconto-falso';const spec=POSTS[nome];
+ await document.fonts.load('800 40px Inter,sans-serif');await document.fonts.load('700 40px "JetBrains Mono",monospace');await document.fonts.load('500 40px Inter,sans-serif');await document.fonts.load('600 40px Inter,sans-serif');await document.fonts.load('500 40px "JetBrains Mono",monospace');
+ const cvs=spec.map((s,i)=>slide(s,i+1,spec.length));cvs.forEach(c=>document.getElementById('out').appendChild(c));
+ const out=[];for(let i=0;i<cvs.length;i++){const b=await new Promise(r=>cvs[i].toBlob(r,'image/jpeg',.92));out.push({id:nome+'-'+(i+1),buf:await b.arrayBuffer()});}
+ document.getElementById('st').textContent=out.length+' artes prontas ('+nome+').';
+ if(window.opener)window.opener.postMessage({vy:'artes',out},'https://www.instagram.com');
+})();
+</script></body></html>
