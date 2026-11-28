@@ -35,9 +35,105 @@
   "shopee-22799869594": "2026-11-28T19:50:01.344069+00:00",
   "shopee-58214853079": "2026-11-28T19:50:01.344069+00:00",
   "shopee-22693960720": "2026-11-28T19:50:01.344069+00:00",
-  "shopee-22892686035": "2026-11-28T19:50:01.344069+00:00"
+  "shopee-22892686035": "2026-11-28T19:50:01.344069+00:00",
+  "shopee-40584981252": "2026-11-28T20:29:51.499120+00:00",
+  "shopee-23094927615": "2026-11-28T20:29:51.499120+00:00",
+  "shopee-58250184742": "2026-11-28T20:29:51.499120+00:00",
+  "shopee-23697565475": "2026-11-28T20:29:51.499120+00:00"
  },
  "vitrine": [
+  {
+   "loja": "Shopee",
+   "id": "shopee-40584981252",
+   "titulo": "Borrifador Spray de Azeite 220ml em Vidro Óleo Vinagre Shoyu Pulverizador Air Fryer Cozinha Moderna",
+   "preco": 13.99,
+   "desconto": 67,
+   "comissao": 0.12,
+   "imagem": "https://cf.shopee.com.br/file/br-11134207-820l7-muf11hlp6c5eb6",
+   "link": "https://s.shopee.com.br/9KjyrnRhVR",
+   "vendas": 2302,
+   "nota": 4.9,
+   "shop": "TMZ UTILIDADES",
+   "links": {
+    "telegram": "https://s.shopee.com.br/114qwUjPRj",
+    "whatsapp": "https://s.shopee.com.br/5AuPu9U1pu",
+    "instagram": "https://s.shopee.com.br/W8aLZlnJp",
+    "pinterest": "https://s.shopee.com.br/qlQkBomrh",
+    "site": "https://s.shopee.com.br/1LhhL6msqy"
+   },
+   "data": "2026-11-28",
+   "card": "docs/cards/shopee-40584981252.jpg",
+   "link_vitrine": "https://s.shopee.com.br/1LhhL6msqy"
+  },
+  {
+   "loja": "Shopee",
+   "id": "shopee-23094927615",
+   "titulo": "Snack Cremoso Nutrisco Para Gatos e Cães Petisco Super Premium Sabores Variados 56g - Bem-me-Pet",
+   "preco": 12.39,
+   "desconto": 65,
+   "comissao": 0.07,
+   "imagem": "https://cf.shopee.com.br/file/br-11134207-820mb-mmaqdsi36ghwa5",
+   "link": "https://s.shopee.com.br/qlOqXwJ3T",
+   "vendas": 5860,
+   "nota": 5.0,
+   "shop": "MANADA ANIMAL COMÉRCIO",
+   "links": {
+    "telegram": "https://s.shopee.com.br/3g5c7OiT9X",
+    "whatsapp": "https://s.shopee.com.br/3qP2Jhhu6u",
+    "instagram": "https://s.shopee.com.br/2gD4vYmCwC",
+    "pinterest": "https://s.shopee.com.br/4fy9JEejRG",
+    "site": "https://s.shopee.com.br/4LLIucfWJ1"
+   },
+   "data": "2026-11-28",
+   "card": "docs/cards/shopee-23094927615.jpg",
+   "link_vitrine": "https://s.shopee.com.br/4LLIucfWJ1"
+  },
+  {
+   "loja": "Shopee",
+   "id": "shopee-58250184742",
+   "titulo": "Kit 100/200/300 Forro de Papel Descartável para Airfryer Antiaderente,Quadrado,Anti-Óleo Sem Limpeza",
+   "preco": 14.99,
+   "desconto": 62,
+   "comissao": 0.11,
+   "imagem": "https://cf.shopee.com.br/file/sg-11134201-821ee-mggvnhpoe5n07f",
+   "link": "https://s.shopee.com.br/4qHXbtKwUA",
+   "vendas": 3591,
+   "nota": 4.8,
+   "shop": "VidaBem",
+   "links": {
+    "telegram": "https://s.shopee.com.br/3g5c7Omrw7",
+    "whatsapp": "https://s.shopee.com.br/4qHZVXiMK1",
+    "instagram": "https://s.shopee.com.br/3VmBv5nR1t",
+    "pinterest": "https://s.shopee.com.br/9AQYfVRvnj",
+    "site": "https://s.shopee.com.br/2gD4vYqGSI"
+   },
+   "data": "2026-11-28",
+   "card": "docs/cards/shopee-58250184742.jpg",
+   "link_vitrine": "https://s.shopee.com.br/2gD4vYqGSI"
+  },
+  {
+   "loja": "Shopee",
+   "id": "shopee-23697565475",
+   "titulo": "Removedor De Cutículas E Lixa Eletrônica Portátil Lixadeira Unha Elétrica Profissional",
+   "preco": 14.88,
+   "desconto": 65,
+   "comissao": 0.03,
+   "imagem": "https://cf.shopee.com.br/file/br-11134207-7r98o-lvt2e8sm1r1o8c",
+   "link": "https://s.shopee.com.br/7fbhzFJ3Ap",
+   "vendas": 3494,
+   "nota": 4.7,
+   "shop": "ANA 1108  Loja Oficial",
+   "links": {
+    "telegram": "https://s.shopee.com.br/4LLIucojNm",
+    "whatsapp": "https://s.shopee.com.br/4qHZVXmPpC",
+    "instagram": "https://s.shopee.com.br/50azhqqf3b",
+    "pinterest": "https://s.shopee.com.br/60TWtgmmmT",
+    "site": "https://s.shopee.com.br/7fbkskgN9W"
+   },
+   "data": "2026-11-28",
+   "card": "docs/cards/shopee-23697565475.jpg",
+   "link_vitrine": "https://s.shopee.com.br/7fbkskgN9W"
+  },
   {
    "loja": "Shopee",
    "id": "shopee-22799869594",
