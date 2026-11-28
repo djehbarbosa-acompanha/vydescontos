@@ -1,0 +1,11 @@
+<!doctype html><meta charset="utf-8"><title>Vydescontos - envio de artes</title>
+<p style="font-family:sans-serif">Enviando as artes para o Instagram... pode fechar esta aba depois.</p>
+<script>
+(async()=>{
+  const p=new URLSearchParams(location.search);
+  const ids=(p.get('ids')||'capa').split(',').filter(x=>/^[\w-]+$/.test(x));
+  const out=[];
+  for(const id of ids){const r=await fetch('cards/'+id+'.jpg',{cache:'no-store'});out.push({id,buf:await r.arrayBuffer()});}
+  if(window.opener) window.opener.postMessage({vy:'artes',out},'https://www.instagram.com');
+})();
+</script>
