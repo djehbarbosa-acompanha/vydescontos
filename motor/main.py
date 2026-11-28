@@ -74,7 +74,7 @@ except Exception as e:
 # 5. Vitrine, histórico, rodada e limpeza de artes antigas
 for o in escolhidas:
     o["link_vitrine"] = o["links"]["site"]
-hist["vitrine"] = (escolhidas + [v for v in filtro.filtrar(hist["vitrine"], cfg.get("bloqueio_replicas")) if v["id"] not in {e["id"] for e in escolhidas}])[:60]
+hist["vitrine"] = (escolhidas + [v for v in filtro.filtrar(hist["vitrine"], cfg.get("bloqueio_replicas")) if v["id"] not in {e["id"] for e in escolhidas}])[:120]
 hist["publicadas"] = {k: v for k, v in hist["publicadas"].items() if datetime.fromisoformat(v) > agora - timedelta(days=30)}
 json.dump(hist, open(HIST, "w"), ensure_ascii=False, indent=1)
 json.dump({"ofertas": [o for o in escolhidas if o.get("card")]}, open("data/rodada.json", "w"), ensure_ascii=False, indent=1)
