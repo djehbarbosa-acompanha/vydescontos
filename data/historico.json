@@ -79,9 +79,101 @@
   "ml-9309ce21f681": "2026-11-29T19:20:00.854960+00:00",
   "ml-51b1d1d2221d": "2026-11-29T19:20:00.854960+00:00",
   "mg-cdc1d96786de": "2026-11-29T19:20:00.854960+00:00",
-  "mg-19f6a592e5bc": "2026-11-29T19:20:00.854960+00:00"
+  "mg-19f6a592e5bc": "2026-11-29T19:20:00.854960+00:00",
+  "ml-f7cb54b08709": "2026-11-29T22:37:07.419436+00:00",
+  "ml-d8f905146a0b": "2026-11-29T22:37:07.419436+00:00",
+  "mg-75607aab521f": "2026-11-29T22:37:07.419436+00:00",
+  "mg-dea91fca6d7f": "2026-11-29T22:37:07.419436+00:00"
  },
  "vitrine": [
+  {
+   "loja": "Mercado Livre",
+   "id": "ml-f7cb54b08709",
+   "titulo": "Extratora de Sujeira Portátil WAP Spot Cleaner W3 Borrifa Esfrega e Extrai 1450W de Potência e Bico de Autolim",
+   "preco": 526.41,
+   "desconto": 44,
+   "comissao": 0.0,
+   "imagem": "https://http2.mlstatic.com/D_Q_NP_2X_945436-MLA100025553119_122025-AB.webp",
+   "link": "https://meli.la/2y8MMu6",
+   "vendas": 50000,
+   "nota": 4.9,
+   "links": {
+    "telegram": "https://meli.la/2y8MMu6",
+    "whatsapp": "https://meli.la/2y8MMu6",
+    "instagram": "https://meli.la/2y8MMu6",
+    "pinterest": "https://meli.la/2y8MMu6",
+    "site": "https://meli.la/2y8MMu6"
+   },
+   "data": "2026-11-29",
+   "card": "docs/cards/ml-f7cb54b08709.jpg",
+   "link_vitrine": "https://meli.la/2y8MMu6"
+  },
+  {
+   "loja": "Mercado Livre",
+   "id": "ml-d8f905146a0b",
+   "titulo": "Câmera Inteligente Intelbras Im5sc Con Wi-fi Full Hd Branca",
+   "preco": 171.67,
+   "desconto": 42,
+   "comissao": 0.0,
+   "imagem": "https://http2.mlstatic.com/D_Q_NP_2X_956317-MLA99482016644_112025-AB.webp",
+   "link": "https://meli.la/1urqMxF",
+   "vendas": 100000,
+   "nota": 4.9,
+   "links": {
+    "telegram": "https://meli.la/1urqMxF",
+    "whatsapp": "https://meli.la/1urqMxF",
+    "instagram": "https://meli.la/1urqMxF",
+    "pinterest": "https://meli.la/1urqMxF",
+    "site": "https://meli.la/1urqMxF"
+   },
+   "data": "2026-11-29",
+   "card": "docs/cards/ml-d8f905146a0b.jpg",
+   "link_vitrine": "https://meli.la/1urqMxF"
+  },
+  {
+   "loja": "Magalu",
+   "id": "mg-75607aab521f",
+   "titulo": "Carrinho de Bebê Stillo Supremo",
+   "preco": 319.9,
+   "desconto": 60,
+   "comissao": 0.0,
+   "imagem": "https://a-static.mlcdn.com.br/400x400/carrinho-de-bebe-stillo-supremo-0-a-15kg/magazineluiza/227640100/67ecb45f8d8fb2747d08463b2915126d.jpg",
+   "link": "https://www.magazinevoce.com.br/magazinein_2469289/carrinho-de-bebe-stillo-supremo-0-a-15kg/p/227640100/bb/crrb/",
+   "vendas": 0,
+   "nota": 4.6,
+   "links": {
+    "telegram": "https://www.magazinevoce.com.br/magazinein_2469289/carrinho-de-bebe-stillo-supremo-0-a-15kg/p/227640100/bb/crrb/",
+    "whatsapp": "https://www.magazinevoce.com.br/magazinein_2469289/carrinho-de-bebe-stillo-supremo-0-a-15kg/p/227640100/bb/crrb/",
+    "instagram": "https://www.magazinevoce.com.br/magazinein_2469289/carrinho-de-bebe-stillo-supremo-0-a-15kg/p/227640100/bb/crrb/",
+    "pinterest": "https://www.magazinevoce.com.br/magazinein_2469289/carrinho-de-bebe-stillo-supremo-0-a-15kg/p/227640100/bb/crrb/",
+    "site": "https://www.magazinevoce.com.br/magazinein_2469289/carrinho-de-bebe-stillo-supremo-0-a-15kg/p/227640100/bb/crrb/"
+   },
+   "data": "2026-11-29",
+   "card": "docs/cards/mg-75607aab521f.jpg",
+   "link_vitrine": "https://www.magazinevoce.com.br/magazinein_2469289/carrinho-de-bebe-stillo-supremo-0-a-15kg/p/227640100/bb/crrb/"
+  },
+  {
+   "loja": "Magalu",
+   "id": "mg-dea91fca6d7f",
+   "titulo": "Caixa de Som Aiwa AWS-SP-04-LB Bluetooth Portátil 40W USB",
+   "preco": 398.0,
+   "desconto": 60,
+   "comissao": 0.0,
+   "imagem": "https://a-static.mlcdn.com.br/400x400/caixa-de-som-aiwa-aws-sp-04-lb-bluetooth-portatil-40w-usb/magazineluiza/240455200/3d4b4330d372815c62244e9dd7e0d1a7.jpg",
+   "link": "https://www.magazinevoce.com.br/magazinein_2469289/caixa-de-som-aiwa-aws-sp-04-lb-bluetooth-portatil-40w-usb/p/240455200/ea/easm/",
+   "vendas": 0,
+   "nota": 4.9,
+   "links": {
+    "telegram": "https://www.magazinevoce.com.br/magazinein_2469289/caixa-de-som-aiwa-aws-sp-04-lb-bluetooth-portatil-40w-usb/p/240455200/ea/easm/",
+    "whatsapp": "https://www.magazinevoce.com.br/magazinein_2469289/caixa-de-som-aiwa-aws-sp-04-lb-bluetooth-portatil-40w-usb/p/240455200/ea/easm/",
+    "instagram": "https://www.magazinevoce.com.br/magazinein_2469289/caixa-de-som-aiwa-aws-sp-04-lb-bluetooth-portatil-40w-usb/p/240455200/ea/easm/",
+    "pinterest": "https://www.magazinevoce.com.br/magazinein_2469289/caixa-de-som-aiwa-aws-sp-04-lb-bluetooth-portatil-40w-usb/p/240455200/ea/easm/",
+    "site": "https://www.magazinevoce.com.br/magazinein_2469289/caixa-de-som-aiwa-aws-sp-04-lb-bluetooth-portatil-40w-usb/p/240455200/ea/easm/"
+   },
+   "data": "2026-11-29",
+   "card": "docs/cards/mg-dea91fca6d7f.jpg",
+   "link_vitrine": "https://www.magazinevoce.com.br/magazinein_2469289/caixa-de-som-aiwa-aws-sp-04-lb-bluetooth-portatil-40w-usb/p/240455200/ea/easm/"
+  },
   {
    "loja": "Mercado Livre",
    "id": "ml-9309ce21f681",
