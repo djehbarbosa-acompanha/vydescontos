@@ -82,5 +82,13 @@ manter = {v.get("card") for v in hist["vitrine"]} | {"docs/cards/capa.jpg"}
 for f in os.listdir("docs/cards"):
     if f"docs/cards/{f}" not in manter:
         os.remove(f"docs/cards/{f}")
-vitrine.gerar(hist["vitrine"], cfg)
+loja_casa = []
+lp = cfg.get("loja_propria") or {}
+if lp.get("shop_id") and os.environ.get("SHOPEE_APP_ID"):
+    try:
+        loja_casa = shopee.buscar_loja(lp["shop_id"], lp.get("nome", "Loja"))
+        print(f"Loja própria: {len(loja_casa)} produtos")
+    except Exception as e:
+        print("Aviso: loja própria falhou", e)
+vitrine.gerar(hist["vitrine"], cfg, loja=loja_casa)
 print(f"{len(escolhidas)} ofertas na rodada; vitrine com {len(hist['vitrine'])} itens.")
