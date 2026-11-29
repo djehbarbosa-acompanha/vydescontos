@@ -47,9 +47,105 @@
   "shopee-22793133379": "2026-11-28T22:34:03.322173+00:00",
   "shopee-58254687998": "2026-11-28T22:34:03.322173+00:00",
   "shopee-22294419161": "2026-11-28T22:34:03.322173+00:00",
-  "shopee-20297809121": "2026-11-28T22:34:03.322173+00:00"
+  "shopee-20297809121": "2026-11-28T22:34:03.322173+00:00",
+  "shopee-22798465103": "2026-11-29T11:42:18.416464+00:00",
+  "shopee-12137039648": "2026-11-29T11:42:18.416464+00:00",
+  "shopee-18297829933": "2026-11-29T11:42:18.416464+00:00",
+  "shopee-20498269899": "2026-11-29T11:42:18.416464+00:00"
  },
  "vitrine": [
+  {
+   "loja": "Shopee",
+   "id": "shopee-22798465103",
+   "titulo": "Perfume Attracione Feminino by Attracione Woman Mulher",
+   "preco": 49.0,
+   "desconto": 72,
+   "comissao": 0.03,
+   "imagem": "https://cf.shopee.com.br/file/br-11134207-7r98o-m9g8de45a3w911",
+   "link": "https://s.shopee.com.br/5LDr77HYeq",
+   "vendas": 1819,
+   "nota": 4.8,
+   "shop": "Attracione Men & Attracione",
+   "links": {
+    "telegram": "https://s.shopee.com.br/5qA7i2XBUx",
+    "whatsapp": "https://s.shopee.com.br/5fqhVjXkZq",
+    "instagram": "https://s.shopee.com.br/AAJ6s0GcRl",
+    "pinterest": "https://s.shopee.com.br/AAJ6s0GgjE",
+    "site": "https://s.shopee.com.br/1CKlJtOML"
+   },
+   "data": "2026-11-29",
+   "card": "docs/cards/shopee-22798465103.jpg",
+   "link_vitrine": "https://s.shopee.com.br/1CKlJtOML"
+  },
+  {
+   "loja": "Shopee",
+   "id": "shopee-12137039648",
+   "titulo": "25 Balão Bexiga Black Friday Decoração de Loja Promoção 9 Polegadas",
+   "preco": 26.9,
+   "desconto": 66,
+   "comissao": 0.13,
+   "imagem": "https://cf.shopee.com.br/file/br-11134207-820lv-mscrfqfn277o2e",
+   "link": "https://s.shopee.com.br/7fbkZ52Pz6",
+   "vendas": 1162,
+   "nota": 4.8,
+   "shop": "Fest Day Balões e Artigos de Festa",
+   "links": {
+    "telegram": "https://s.shopee.com.br/5AuQuoe7eF",
+    "whatsapp": "https://s.shopee.com.br/5AuQuodi4o",
+    "instagram": "https://s.shopee.com.br/7VILh6VEuu",
+    "pinterest": "https://s.shopee.com.br/9pgGTOMHxI",
+    "site": "https://s.shopee.com.br/9zzgfhLJHF"
+   },
+   "data": "2026-11-29",
+   "card": "docs/cards/shopee-12137039648.jpg",
+   "link_vitrine": "https://s.shopee.com.br/9zzgfhLJHF"
+  },
+  {
+   "loja": "Shopee",
+   "id": "shopee-18297829933",
+   "titulo": "Perfume Grace Midnight Feminino Frasco Antigo Hinode 100ml",
+   "preco": 76.46,
+   "desconto": 55,
+   "comissao": 0.24,
+   "imagem": "https://cf.shopee.com.br/file/br-11134207-820mg-mspjvyi96xhh07",
+   "link": "https://s.shopee.com.br/60TXuLF1Iu",
+   "vendas": 2699,
+   "nota": 4.9,
+   "shop": "Hinode ",
+   "links": {
+    "telegram": "https://s.shopee.com.br/9fMqH5RSY2",
+    "whatsapp": "https://s.shopee.com.br/gS1YXzeYu",
+    "instagram": "https://s.shopee.com.br/7pvC5iYRGt",
+    "pinterest": "https://s.shopee.com.br/9zzgfhQ7du",
+    "site": "https://s.shopee.com.br/2BGpLIu0mH"
+   },
+   "data": "2026-11-29",
+   "card": "docs/cards/shopee-18297829933.jpg",
+   "link_vitrine": "https://s.shopee.com.br/2BGpLIu0mH"
+  },
+  {
+   "loja": "Shopee",
+   "id": "shopee-20498269899",
+   "titulo": "1 Kit feminino Body Splash Florat Red com gliter 200Ml + 1 Hidratante Corporal Florat Red 200ML",
+   "preco": 19.99,
+   "desconto": 60,
+   "comissao": 0.1,
+   "imagem": "https://cf.shopee.com.br/file/br-11134207-820lu-mmf69ukpd53431",
+   "link": "https://s.shopee.com.br/3g5d83Nu2l",
+   "vendas": 1155,
+   "nota": 4.7,
+   "shop": "LojaMaster01",
+   "links": {
+    "telegram": "https://s.shopee.com.br/AUvxGcScNP",
+    "whatsapp": "https://s.shopee.com.br/20xP8zyZ3I",
+    "instagram": "https://s.shopee.com.br/3qP3KMrveR",
+    "pinterest": "https://s.shopee.com.br/5fqhVjkbcU",
+    "site": "https://s.shopee.com.br/40iTWfrQt1"
+   },
+   "data": "2026-11-29",
+   "card": "docs/cards/shopee-20498269899.jpg",
+   "link_vitrine": "https://s.shopee.com.br/40iTWfrQt1"
+  },
   {
    "loja": "Shopee",
    "id": "shopee-22793133379",
