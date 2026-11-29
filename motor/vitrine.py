@@ -120,6 +120,7 @@ a{color:inherit;text-decoration:none}button{font:inherit;color:inherit;cursor:po
 .top nav .sv{border-color:var(--bd2);color:var(--tx)}
 .sv b{display:inline-block;min-width:18px;padding:0 5px;margin-left:4px;border-radius:9px;background:var(--c2);color:#0b1200;font-size:11px}
 .casa-sec{border:1px solid rgba(245,196,81,.35);border-radius:18px;padding:16px;background:linear-gradient(180deg,rgba(245,196,81,.06),transparent)}.casa{color:var(--gold);font-size:12px;margin-left:auto}
+.sp{font-size:15px!important;color:var(--c1)}
 /* hero */
 .hero{position:relative;overflow:hidden;border-bottom:1px solid var(--bd)}
 .hero:before{content:"";position:absolute;inset:0;background-image:linear-gradient(var(--bd) 1px,transparent 1px),linear-gradient(90deg,var(--bd) 1px,transparent 1px);background-size:44px 44px;mask-image:radial-gradient(ellipse 70% 80% at 50% 0%,#000 30%,transparent 75%);-webkit-mask-image:radial-gradient(ellipse 70% 80% at 50% 0%,#000 30%,transparent 75%);opacity:.55}
@@ -268,7 +269,7 @@ function card(i,velho){
   const eco=i.a?'<span class="eco">economia de '+fmt(i.a-i.p)+'</span>':'';
   a.innerHTML='<div class="ph"><img loading="lazy" alt="" src="'+i.img+'" onerror="this.style.opacity=0">'+(i.d?'<span class="off">-'+i.d+'%</span>':'')+(i.dt===D.hoje&&!i.casa?'<span class="new">● Novo hoje</span>':'')+'<button class="fav'+(sav[i.id]?' on':'')+'" aria-label="Salvar">'+(sav[i.id]?'♥':'♡')+'</button></div>'+
   '<div class="bd"><div class="meta"><span>'+i.l+'</span>'+(i.n?'<span class="st">★ '+i.n.toFixed(1)+'</span>':'')+'</div><p class="tt"></p>'+
-  '<div class="pr"><b>'+fmt(i.p)+'</b>'+(i.a?'<s>'+fmt(i.a)+'</s>':'')+'</div>'+eco+
+  (i.p?'<div class="pr"><b>'+fmt(i.p)+'</b>'+(i.a?'<s>'+fmt(i.a)+'</s>':'')+'</div>':'<div class="pr"><b class="sp">Ver preço na loja</b></div>')+eco+
   '<div class="ft"><span>'+vend(i.v)+'</span><span>'+(velho?'salvo em '+dia(i.dt):'desde '+dia(i.dt))+'</span></div><span class="go">Ver na loja →</span></div>';
   a.querySelector('.tt').textContent=i.t;
   a.querySelector('.fav').onclick=e=>{e.preventDefault();e.stopPropagation();
@@ -278,8 +279,8 @@ function card(i,velho){
 }
 function filtrar(lista){
   const t=norm(st.q.trim()),fp=FX.find(x=>x.k===st.preco).f;
-  let r=lista.filter(i=>(st.cat==='todos'||i.c===st.cat)&&(!fp||fp(i.p))&&(!t||norm(i.t).includes(t)));
-  const o=st.ord;r.sort((a,b)=>o==='off'?b.d-a.d:o==='vend'?b.v-a.v:o==='menor'?a.p-b.p:o==='novo'?b.dt.localeCompare(a.dt):rel(b)-rel(a));
+  let r=lista.filter(i=>(st.cat==='todos'||i.c===st.cat)&&(!fp||(i.p>0&&fp(i.p)))&&(!t||norm(i.t).includes(t)));
+  const o=st.ord;r.sort((a,b)=>o==='off'?b.d-a.d:o==='vend'?b.v-a.v:o==='menor'?(a.p||1e9)-(b.p||1e9):o==='novo'?b.dt.localeCompare(a.dt):rel(b)-rel(a));
   return r;
 }
 function secao(titulo,ico,lista,extra){
