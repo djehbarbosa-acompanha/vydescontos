@@ -71,9 +71,103 @@
   "ml-a48cd40613ef": "2026-11-29T17:51:45.572437+00:00",
   "ml-70e62dd34ff5": "2026-11-29T17:51:45.572437+00:00",
   "shopee-20997654582": "2026-11-29T17:51:45.572437+00:00",
-  "shopee-58255641529": "2026-11-29T17:51:45.572437+00:00"
+  "shopee-58255641529": "2026-11-29T17:51:45.572437+00:00",
+  "ml-5f6cb2ebe3b8": "2026-11-29T18:49:13.437490+00:00",
+  "ml-96c0eb9cb1b4": "2026-11-29T18:49:13.437490+00:00",
+  "shopee-22293844133": "2026-11-29T18:49:13.437490+00:00",
+  "shopee-23199528877": "2026-11-29T18:49:13.437490+00:00"
  },
  "vitrine": [
+  {
+   "loja": "Mercado Livre",
+   "id": "ml-5f6cb2ebe3b8",
+   "titulo": "Ômega 3 Omegafor Plus 240 Cápsulas Óleo de peixe - Vitafor",
+   "preco": 190.89,
+   "desconto": 54,
+   "comissao": 0.0,
+   "imagem": "https://http2.mlstatic.com/D_Q_NP_2X_833529-MLA99522251584_122025-AB.webp",
+   "link": "https://meli.la/2dd6VRU",
+   "vendas": 100000,
+   "nota": 4.9,
+   "links": {
+    "telegram": "https://meli.la/2dd6VRU",
+    "whatsapp": "https://meli.la/2dd6VRU",
+    "instagram": "https://meli.la/2dd6VRU",
+    "pinterest": "https://meli.la/2dd6VRU",
+    "site": "https://meli.la/2dd6VRU"
+   },
+   "data": "2026-11-29",
+   "card": "docs/cards/ml-5f6cb2ebe3b8.jpg",
+   "link_vitrine": "https://meli.la/2dd6VRU"
+  },
+  {
+   "loja": "Mercado Livre",
+   "id": "ml-96c0eb9cb1b4",
+   "titulo": "Smartphone Motorola Moto G06 - 64GB 4GB RAM + 8GB Ram Boost, Camera 50MP com AI, Bateria de 5200 mAh e Tela 6.",
+   "preco": 599.0,
+   "desconto": 53,
+   "comissao": 0.0,
+   "imagem": "https://http2.mlstatic.com/D_Q_NP_2X_605303-MLA116320601976_092026-AB.webp",
+   "link": "https://meli.la/1hAutZj",
+   "vendas": 10000,
+   "nota": 4.9,
+   "links": {
+    "telegram": "https://meli.la/1hAutZj",
+    "whatsapp": "https://meli.la/1hAutZj",
+    "instagram": "https://meli.la/1hAutZj",
+    "pinterest": "https://meli.la/1hAutZj",
+    "site": "https://meli.la/1hAutZj"
+   },
+   "data": "2026-11-29",
+   "card": "docs/cards/ml-96c0eb9cb1b4.jpg",
+   "link_vitrine": "https://meli.la/1hAutZj"
+  },
+  {
+   "loja": "Shopee",
+   "id": "shopee-22293844133",
+   "titulo": "Tênis Casual Feminino Premium Branco Plataforma Academia Conforto Macio",
+   "preco": 29.9,
+   "desconto": 70,
+   "comissao": 0.08,
+   "imagem": "https://cf.shopee.com.br/file/br-11134207-81z1k-mfn939o7xlvp9d",
+   "link": "https://s.shopee.com.br/5AuRAjFKof",
+   "vendas": 1914,
+   "nota": 4.9,
+   "shop": "ELITE SHOES ",
+   "links": {
+    "telegram": "https://s.shopee.com.br/1Lhip4pAH3",
+    "whatsapp": "https://s.shopee.com.br/4qHazVbhe8",
+    "instagram": "https://s.shopee.com.br/60TYNeXGI1",
+    "pinterest": "https://s.shopee.com.br/4fyAnCbzid",
+    "site": "https://s.shopee.com.br/6q2fNBU5cH"
+   },
+   "data": "2026-11-29",
+   "card": "docs/cards/shopee-22293844133.jpg",
+   "link_vitrine": "https://s.shopee.com.br/6q2fNBU5cH"
+  },
+  {
+   "loja": "Shopee",
+   "id": "shopee-23199528877",
+   "titulo": "Tênis Feminino Academia Esportivo Corrida e Caminhada Leve Macio Sapato Fitness Confortável",
+   "preco": 34.89,
+   "desconto": 65,
+   "comissao": 0.14,
+   "imagem": "https://cf.shopee.com.br/file/br-11134207-820le-mpwabid27s3n3f",
+   "link": "https://s.shopee.com.br/7pvCLd5BOv",
+   "vendas": 2746,
+   "nota": 4.7,
+   "shop": "Wesser zyon calçados",
+   "links": {
+    "telegram": "https://s.shopee.com.br/4B1uCHiIU4",
+    "whatsapp": "https://s.shopee.com.br/8VAtMFSHW3",
+    "instagram": "https://s.shopee.com.br/1Lhip4t5En",
+    "pinterest": "https://s.shopee.com.br/7AfVlnXDj3",
+    "site": "https://s.shopee.com.br/6L6OmGaOPw"
+   },
+   "data": "2026-11-29",
+   "card": "docs/cards/shopee-23199528877.jpg",
+   "link_vitrine": "https://s.shopee.com.br/6L6OmGaOPw"
+  },
   {
    "loja": "Mercado Livre",
    "id": "ml-a48cd40613ef",
