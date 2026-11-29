@@ -48,7 +48,7 @@ def _item(o, hoje):
     }
 
 
-def gerar(ofertas, cfg, caminho="docs/index.html"):
+def gerar(ofertas, cfg, caminho="docs/index.html", loja=None):
     agora = datetime.now(BRT)
     hoje = agora.date().isoformat()
     corte = (agora.date() - timedelta(days=DIAS_NO_AR)).isoformat()
@@ -63,7 +63,13 @@ def gerar(ofertas, cfg, caminho="docs/index.html"):
     insta = html.escape(cfg.get("instagram_url", "https://www.instagram.com/vydescontos/"))
     tele = cfg.get("telegram_url", "")
     botao_tele = f'<a class="btn ghost" href="{html.escape(tele)}" target="_blank" rel="noopener">Canal no Telegram</a>' if tele else ""
-    dados = json.dumps({"itens": itens, "cats": cats, "hoje": hoje}, ensure_ascii=False).replace("</", "<\\/")
+    lp = cfg.get("loja_propria") or {}
+    casa = []
+    for o in (loja or []):
+        it = _item(o, hoje); it["c"] = "casa"; it["casa"] = 1; casa.append(it)
+    if casa:
+        cats = [{"k": "casa", "n": lp.get("titulo", "Nossa loja"), "i": "✧"}] + cats
+    dados = json.dumps({"itens": itens + casa, "cats": cats, "hoje": hoje, "nota_casa": lp.get("nota", "")}, ensure_ascii=False).replace("</", "<\\/")
     aviso = html.escape(cfg["aviso_afiliado"])
     pagina = PAGINA
     for k, v in {
@@ -113,6 +119,7 @@ a{color:inherit;text-decoration:none}button{font:inherit;color:inherit;cursor:po
 .top nav a:hover,.top nav button:hover{color:var(--tx);background:var(--s1)}
 .top nav .sv{border-color:var(--bd2);color:var(--tx)}
 .sv b{display:inline-block;min-width:18px;padding:0 5px;margin-left:4px;border-radius:9px;background:var(--c2);color:#0b1200;font-size:11px}
+.casa-sec{border:1px solid rgba(245,196,81,.35);border-radius:18px;padding:16px;background:linear-gradient(180deg,rgba(245,196,81,.06),transparent)}.casa{color:var(--gold);font-size:12px;margin-left:auto}
 /* hero */
 .hero{position:relative;overflow:hidden;border-bottom:1px solid var(--bd)}
 .hero:before{content:"";position:absolute;inset:0;background-image:linear-gradient(var(--bd) 1px,transparent 1px),linear-gradient(90deg,var(--bd) 1px,transparent 1px);background-size:44px 44px;mask-image:radial-gradient(ellipse 70% 80% at 50% 0%,#000 30%,transparent 75%);-webkit-mask-image:radial-gradient(ellipse 70% 80% at 50% 0%,#000 30%,transparent 75%);opacity:.55}
@@ -259,7 +266,7 @@ const rel=i=>i.d*2+Math.min(i.v,5000)/250+(i.dt===D.hoje?30:0)+i.n*4;
 function card(i,velho){
   const a=document.createElement('a');a.className='card'+(velho?' velho':'');a.href=i.url;a.target='_blank';a.rel='nofollow sponsored noopener';
   const eco=i.a?'<span class="eco">economia de '+fmt(i.a-i.p)+'</span>':'';
-  a.innerHTML='<div class="ph"><img loading="lazy" alt="" src="'+i.img+'" onerror="this.style.opacity=0">'+(i.d?'<span class="off">-'+i.d+'%</span>':'')+(i.dt===D.hoje?'<span class="new">● Novo hoje</span>':'')+'<button class="fav'+(sav[i.id]?' on':'')+'" aria-label="Salvar">'+(sav[i.id]?'♥':'♡')+'</button></div>'+
+  a.innerHTML='<div class="ph"><img loading="lazy" alt="" src="'+i.img+'" onerror="this.style.opacity=0">'+(i.d?'<span class="off">-'+i.d+'%</span>':'')+(i.dt===D.hoje&&!i.casa?'<span class="new">● Novo hoje</span>':'')+'<button class="fav'+(sav[i.id]?' on':'')+'" aria-label="Salvar">'+(sav[i.id]?'♥':'♡')+'</button></div>'+
   '<div class="bd"><div class="meta"><span>'+i.l+'</span>'+(i.n?'<span class="st">★ '+i.n.toFixed(1)+'</span>':'')+'</div><p class="tt"></p>'+
   '<div class="pr"><b>'+fmt(i.p)+'</b>'+(i.a?'<s>'+fmt(i.a)+'</s>':'')+'</div>'+eco+
   '<div class="ft"><span>'+vend(i.v)+'</span><span>'+(velho?'salvo em '+dia(i.dt):'desde '+dia(i.dt))+'</span></div><span class="go">Ver na loja →</span></div>';
@@ -294,8 +301,8 @@ function render(){
     const agrupar=st.cat==='todos'&&!st.q.trim()&&st.ord==='rel';
     if(!agrupar){if(lista.length)L.appendChild(secao(st.cat==='todos'?'Resultados':D.cats.find(c=>c.k===st.cat).n,'⌕',lista));}
     else{
-      const novos=lista.filter(i=>i.dt===D.hoje);if(novos.length)L.appendChild(secao('Novos hoje','●',novos.slice(0,10)));
-      D.cats.forEach(c=>{const g=lista.filter(i=>i.c===c.k);if(g.length){const s=secao(c.n,c.i,g);s.id='cat-'+c.k;L.appendChild(s);}});
+      const novos=lista.filter(i=>i.dt===D.hoje&&!i.casa);if(novos.length)L.appendChild(secao('Novos hoje','●',novos.slice(0,10)));
+      D.cats.forEach(c=>{const g=lista.filter(i=>i.c===c.k);if(g.length){const s=secao(c.n,c.i,g,c.k==='casa'&&D.nota_casa?'<span class="casa"></span>':'');if(c.k==='casa'){s.classList.add('casa-sec');const x=s.querySelector('.casa');if(x)x.textContent=D.nota_casa;}s.id='cat-'+c.k;L.appendChild(s);}});
     }
   }
   document.getElementById('vazio').style.display=tot?'none':'block';
