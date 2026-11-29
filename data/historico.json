@@ -63,9 +63,105 @@
   "shopee-58256926114": "2026-11-29T15:41:39.831949+00:00",
   "shopee-18799900509": "2026-11-29T15:41:39.831949+00:00",
   "shopee-22895594531": "2026-11-29T15:41:39.831949+00:00",
-  "shopee-21099557497": "2026-11-29T15:41:39.831949+00:00"
+  "shopee-21099557497": "2026-11-29T15:41:39.831949+00:00",
+  "shopee-23793172388": "2026-11-29T16:35:10.028950+00:00",
+  "shopee-21869498082": "2026-11-29T16:35:10.028950+00:00",
+  "shopee-42524620494": "2026-11-29T16:35:10.028950+00:00",
+  "shopee-55352162696": "2026-11-29T16:35:10.028950+00:00"
  },
  "vitrine": [
+  {
+   "loja": "Shopee",
+   "id": "shopee-23793172388",
+   "titulo": "Relógio Smartwatch Original X9 Pro Série 45mm, GPS, NFC, Monitor de Pressão Arterial – São Paulo, Estoque Disponível",
+   "preco": 69.77,
+   "desconto": 65,
+   "comissao": 0.13,
+   "imagem": "https://cf.shopee.com.br/file/sg-11134201-7rdw5-ly4sik99nn6wf4",
+   "link": "https://s.shopee.com.br/AUvvwI9MtN",
+   "vendas": 1221,
+   "nota": 4.8,
+   "shop": "-BML-",
+   "links": {
+    "telegram": "https://s.shopee.com.br/8AY2oR4Tq5",
+    "whatsapp": "https://s.shopee.com.br/3qP3eTL77N",
+    "instagram": "https://s.shopee.com.br/8VAtD32rpe",
+    "pinterest": "https://s.shopee.com.br/9V3QOszPAd",
+    "site": "https://s.shopee.com.br/4qHaqJLhqs"
+   },
+   "data": "2026-11-29",
+   "card": "docs/cards/shopee-23793172388.jpg",
+   "link_vitrine": "https://s.shopee.com.br/4qHaqJLhqs"
+  },
+  {
+   "loja": "Shopee",
+   "id": "shopee-21869498082",
+   "titulo": "Pulseira Oceano Silicone Para Smart Watch e Iwo 38mm 40mm 41mm 42mm 44mm 45mm 49mm Ultra serie 8",
+   "preco": 10.99,
+   "desconto": 69,
+   "comissao": 0.03,
+   "imagem": "https://cf.shopee.com.br/file/br-11134201-22120-hqk2lecqgelv33",
+   "link": "https://s.shopee.com.br/7KyuATLQJW",
+   "vendas": 1490,
+   "nota": 4.8,
+   "shop": "Lily Space",
+   "links": {
+    "telegram": "https://s.shopee.com.br/qlS4xaS9v",
+    "whatsapp": "https://s.shopee.com.br/9pgGnV2fjR",
+    "instagram": "https://s.shopee.com.br/2LaFriV5RL",
+    "pinterest": "https://s.shopee.com.br/2LaFriZYRl",
+    "site": "https://s.shopee.com.br/4LLKFORwOT"
+   },
+   "data": "2026-11-29",
+   "card": "docs/cards/shopee-21869498082.jpg",
+   "link_vitrine": "https://s.shopee.com.br/4LLKFORwOT"
+  },
+  {
+   "loja": "Shopee",
+   "id": "shopee-42524620494",
+   "titulo": "smartwatch GPS BETTDOW Com Aplicativos AI Integrados , Resistência À Água De 3 ATM E display AMOLED",
+   "preco": 317.99,
+   "desconto": 60,
+   "comissao": 0.13,
+   "imagem": "https://cf.shopee.com.br/file/cn-11134207-820l4-mo6pfixw88aw29",
+   "link": "https://s.shopee.com.br/114qcpjXAe",
+   "vendas": 929,
+   "nota": 4.9,
+   "shop": "Bettdow mall.br",
+   "links": {
+    "telegram": "https://s.shopee.com.br/5qA829MIfD",
+    "whatsapp": "https://s.shopee.com.br/8AY2oRDLcc",
+    "instagram": "https://s.shopee.com.br/2BGpfPeWIs",
+    "pinterest": "https://s.shopee.com.br/1CL5QmuE3",
+    "site": "https://s.shopee.com.br/9AQa0HDs89"
+   },
+   "data": "2026-11-29",
+   "card": "docs/cards/shopee-42524620494.jpg",
+   "link_vitrine": "https://s.shopee.com.br/9AQa0HDs89"
+  },
+  {
+   "loja": "Shopee",
+   "id": "shopee-55352162696",
+   "titulo": "Smartwatch D20 Pró/ Coloca Foto na Tela Esportivo Bluetooth",
+   "preco": 20.99,
+   "desconto": 63,
+   "comissao": 0.03,
+   "imagem": "https://cf.shopee.com.br/file/sg-11134201-82257-mhjj53nyg2rqe3",
+   "link": "https://s.shopee.com.br/8AY1A0IFct",
+   "vendas": 988,
+   "nota": 4.6,
+   "shop": "MISULI_BR",
+   "links": {
+    "telegram": "https://s.shopee.com.br/gS1sekMt8",
+    "whatsapp": "https://s.shopee.com.br/2LaFrie1VY",
+    "instagram": "https://s.shopee.com.br/40iTqmXXcb",
+    "pinterest": "https://s.shopee.com.br/qlS4xnznC",
+    "site": "https://s.shopee.com.br/2LaFriiQGz"
+   },
+   "data": "2026-11-29",
+   "card": "docs/cards/shopee-55352162696.jpg",
+   "link_vitrine": "https://s.shopee.com.br/2LaFriiQGz"
+  },
   {
    "loja": "Shopee",
    "id": "shopee-58256926114",
