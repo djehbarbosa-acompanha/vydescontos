@@ -15,4 +15,5 @@ jobs:
           TELEGRAM_TOKEN: ${{ secrets.TELEGRAM_TOKEN }}
           IG_TOKEN: ${{ secrets.IG_TOKEN }}
           IG_USER_ID: ${{ secrets.IG_USER_ID }}
+          LOMADEE_API_KEY: ${{ secrets.LOMADEE_API_KEY }}
         run: python motor/teste.py
