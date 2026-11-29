@@ -1,0 +1,30 @@
+<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Vydescontos · logo</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@600;900&display=swap" rel="stylesheet">
+<style>body{margin:0;background:#070b10;color:#e8eef4;font-family:Inter,sans-serif;text-align:center;padding:20px}canvas{width:320px;height:320px;border-radius:50%}a{color:#22d3ee}</style></head>
+<body><p id="st">Gerando logo...</p><canvas id="c" width="1080" height="1080"></canvas><p><a id="dl" download="logo-vydescontos.jpg">Baixar JPG</a> · <a id="dp" download="logo-vydescontos.png">Baixar PNG</a></p>
+<script>
+(async()=>{
+await document.fonts.load('900 230px Inter');await document.fonts.load('600 95px Inter');
+const S=1080,c=document.getElementById('c'),x=c.getContext('2d');
+x.fillStyle='#070b10';x.fillRect(0,0,S,S);
+x.strokeStyle='rgb(20,30,40)';x.lineWidth=1.5;for(let i=0;i<S;i+=60){x.beginPath();x.moveTo(i,0);x.lineTo(i,S);x.stroke();x.beginPath();x.moveTo(0,i);x.lineTo(S,i);x.stroke();}
+const rg=x.createRadialGradient(540,540,0,540,540,520);rg.addColorStop(0,'rgba(20,120,140,.45)');rg.addColorStop(.55,'rgba(20,120,140,.22)');rg.addColorStop(1,'rgba(20,120,140,0)');x.fillStyle=rg;x.fillRect(0,0,S,S);
+const g=x.createLinearGradient(0,0,S,0);g.addColorStop(0,'#22d3ee');g.addColorStop(1,'#a3e635');
+const L=225,R=855,T=312.5,B=632.5,tip=115,k=25,my=(T+B)/2;
+const o=document.createElement('canvas');o.width=o.height=S;const y=o.getContext('2d');
+function rr(ctx,a,b,cc,d,r){ctx.beginPath();ctx.roundRect(a,b,cc-a,d-b,r);ctx.fill();}
+function tri(ctx,p){ctx.beginPath();ctx.moveTo(p[0][0],p[0][1]);ctx.lineTo(p[1][0],p[1][1]);ctx.lineTo(p[2][0],p[2][1]);ctx.closePath();ctx.fill();}
+y.fillStyle=g;rr(y,L+tip-20,T,R,B,35);tri(y,[[L+tip,T],[L+tip,B],[L,my]]);
+y.globalCompositeOperation='destination-out';y.fillStyle='#000';rr(y,L+tip-20+k,T+k,R-k,B-k,20);tri(y,[[L+tip+5,T+k],[L+tip+5,B-k],[L+k+22.5,my]]);
+y.globalCompositeOperation='source-over';y.fillStyle=g;y.beginPath();y.arc(L+tip-26.5,my,21,0,7);y.fill();
+y.font='900 230px Inter';const m=y.measureText('Vy');const cx=(L+tip+R)/2;const h=m.actualBoundingBoxAscent+m.actualBoundingBoxDescent;
+y.fillText('Vy',cx-(m.actualBoundingBoxRight-m.actualBoundingBoxLeft)/2+m.actualBoundingBoxLeft,my-14-h/2+m.actualBoundingBoxAscent);
+x.drawImage(o,0,0);
+x.font='600 95px Inter';x.fillStyle='rgb(220,232,240)';const t='descontos',n=x.measureText(t);
+x.fillText(t,S/2-(n.actualBoundingBoxRight-n.actualBoundingBoxLeft)/2+n.actualBoundingBoxLeft,B+32.5+n.actualBoundingBoxAscent);
+const jb=await new Promise(r=>c.toBlob(r,'image/jpeg',.92)),pb=await new Promise(r=>c.toBlob(r,'image/png'));
+document.getElementById('dl').href=URL.createObjectURL(jb);document.getElementById('dp').href=URL.createObjectURL(pb);
+document.getElementById('st').textContent='Logo pronta.';
+if(window.opener)window.opener.postMessage({vy:'logo',jpg:await jb.arrayBuffer(),png:await pb.arrayBuffer()},'*');
+})();
+</script></body></html>
