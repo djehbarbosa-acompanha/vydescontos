@@ -32,6 +32,10 @@ for p in palavras if tem_shopee else []:
     except Exception as e:
         print("Erro Shopee", p, e)
 candidatas += mercadolivre.carregar()
+try:
+    candidatas += mercadolivre.carregar_magalu(cfg.get("magalu", {}).get("loja", "magazinein_2469289"))
+except Exception as e:
+    print("Aviso: Magalu falhou", e)
 
 # 2. Filtro e pontuação (desconto, comissão e popularidade)
 boas = [o for o in candidatas if o["id"] not in recentes and (
@@ -44,6 +48,7 @@ for o in boas:
 unicas.sort(key=lambda o: (o["desconto"] * 2 + o["comissao"] * 100 + min(o["vendas"], 5000) / 500), reverse=True)
 # Reserva vagas para o Mercado Livre (lotes do Gerador oficial em data/ml)
 ml_reserva = [o for o in unicas if o["loja"] == "Mercado Livre"][: cfg.get("ml_por_rodada", 2)]
+ml_reserva += [o for o in unicas if o["loja"] == "Magalu"][: cfg.get("magalu_por_rodada", 2)]
 escolhidas = (ml_reserva + [o for o in unicas if o not in ml_reserva])[: cfg["ofertas_por_rodada"]]
 
 # 3. Links rastreados por canal (subId) e artes
