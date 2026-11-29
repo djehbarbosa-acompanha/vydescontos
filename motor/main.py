@@ -42,7 +42,9 @@ for o in boas:
     if o["id"] not in vistas:
         vistas.add(o["id"]); unicas.append(o)
 unicas.sort(key=lambda o: (o["desconto"] * 2 + o["comissao"] * 100 + min(o["vendas"], 5000) / 500), reverse=True)
-escolhidas = unicas[: cfg["ofertas_por_rodada"]]
+# Reserva vagas para o Mercado Livre (lotes do Gerador oficial em data/ml)
+ml_reserva = [o for o in unicas if o["loja"] == "Mercado Livre"][: cfg.get("ml_por_rodada", 2)]
+escolhidas = (ml_reserva + [o for o in unicas if o not in ml_reserva])[: cfg["ofertas_por_rodada"]]
 
 # 3. Links rastreados por canal (subId) e artes
 canais = ["telegram", "whatsapp", "instagram", "pinterest", "site"]
