@@ -84,6 +84,17 @@ manter = {v.get("card") for v in hist["vitrine"]} | {"docs/cards/capa.jpg"}
 for f in os.listdir("docs/cards"):
     if f"docs/cards/{f}" not in manter:
         os.remove(f"docs/cards/{f}")
+# Amazon (sem preço até liberar a Creators API): entra só na vitrine do site
+try:
+    import amazon
+    ids_vitrine = {v["id"] for v in hist["vitrine"]}
+    novos_amz = [a for a in amazon.carregar(cfg) if a["id"] not in ids_vitrine]
+    for a in novos_amz:
+        a["link_vitrine"] = a["link"]
+    hist["vitrine"] = (hist["vitrine"] + novos_amz)[:150]
+    print(f"Amazon: {len(novos_amz)} novas na vitrine")
+except Exception as e:
+    print("Aviso: Amazon falhou", e)
 loja_casa = []
 lp = cfg.get("loja_propria") or {}
 if lp.get("shop_id") and os.environ.get("SHOPEE_APP_ID"):
