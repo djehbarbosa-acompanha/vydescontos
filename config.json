@@ -213,5 +213,11 @@
       "MacBook",
       "iPad"
     ]
+  },
+  "loja_propria": {
+    "shop_id": 393802109,
+    "nome": "Vyra Semijoias",
+    "titulo": "Nossa loja: Vyra Semijoias",
+    "nota": "Loja da casa · peças com garantia de 3 meses no banho. Não passa pelos filtros de desconto do site."
   }
 }
