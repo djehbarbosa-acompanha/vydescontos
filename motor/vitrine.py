@@ -95,7 +95,7 @@ PAGINA = r'''<!doctype html><html lang="pt-BR"><head><meta charset="utf-8">
 <meta name="description" content="Vydescontos monitora milhares de produtos todos os dias e mostra só as ofertas com desconto real, boa avaliação e muitas vendas.">
 <meta property="og:title" content="Vydescontos · Só oferta com desconto real"><meta property="og:description" content="Até -__MAIOR__% hoje. Ofertas da Shopee e do Mercado Livre filtradas por nota, vendas e preço, atualizadas 3x ao dia."><meta property="og:site_name" content="Vydescontos"><meta property="og:type" content="website"><meta property="og:locale" content="pt_BR">
 <meta property="og:image" content="https://vydescontos.com.br/og.jpg?v=__VER__"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image"><meta property="og:url" content="https://vydescontos.com.br/">
-<meta name="theme-color" content="#070b10"><link rel="icon" href="__LOGO__">
+<meta name="theme-color" content="#070b10"><meta name="lomadee" content="2324685" /><link rel="icon" href="__LOGO__">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
 <style>
