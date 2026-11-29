@@ -93,7 +93,7 @@ PAGINA = r'''<!doctype html><html lang="pt-BR"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>__MARCA__ · Ofertas monitoradas em tempo real</title>
 <meta name="description" content="Vydescontos monitora milhares de produtos todos os dias e mostra só as ofertas com desconto real, boa avaliação e muitas vendas.">
-<meta property="og:title" content="Vydescontos · Só oferta com desconto real"><meta property="og:description" content="Até -__MAIOR__% hoje. Ofertas da Shopee e do Mercado Livre filtradas por nota, vendas e preço, atualizadas 3x ao dia."><meta property="og:site_name" content="Vydescontos"><meta property="og:type" content="website"><meta property="og:locale" content="pt_BR">
+<meta property="og:title" content="Vydescontos · Só oferta com desconto real"><meta property="og:description" content="Até -__MAIOR__% hoje. Ofertas da Shopee, Mercado Livre, Magalu e Amazon filtradas por nota, vendas e preço, atualizadas 3x ao dia."><meta property="og:site_name" content="Vydescontos"><meta property="og:type" content="website"><meta property="og:locale" content="pt_BR">
 <meta property="og:image" content="https://vydescontos.com.br/og.jpg?v=__VER__"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image"><meta property="og:url" content="https://vydescontos.com.br/">
 <meta name="theme-color" content="#070b10"><meta name="lomadee" content="2324685" /><link rel="icon" href="__LOGO__">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -212,7 +212,7 @@ footer .wrap{display:flex;gap:20px;justify-content:space-between;flex-wrap:wrap}
 <section class="hero"><div class="wrap">
 <span class="tag"><span class="dot"></span> Monitoramento automático de preços</span>
 <h1>Só oferta com <em>desconto real</em>.<br>Filtrada por dados, não por achismo.</h1>
-<p class="sub">Nosso sistema analisa milhares de produtos por dia na Shopee e no Mercado Livre e mostra só o que tem desconto de verdade, boa avaliação e muitas vendas.</p>
+<p class="sub">Nosso sistema analisa milhares de produtos por dia na Shopee, no Mercado Livre, na Magalu e na Amazon e mostra só o que tem desconto de verdade, boa avaliação e muitas vendas.</p>
 <div class="ctas"><a class="btn pri" href="#ofertas">Ver ofertas de hoje →</a><a class="btn ghost" href="__INSTA__" target="_blank" rel="noopener">Seguir @vydescontos</a>__TELE__</div>
 <div class="kpis mono">
 <div class="kpi"><b>__TOTAL__</b><small>ofertas no ar</small></div>
