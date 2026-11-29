@@ -40,6 +40,26 @@ def buscar(palavra, limite=30):
         })
     return ofertas
 
+def buscar_loja(shop_id, nome="Loja", maximo=200):
+    """Todos os produtos de uma loja (ex.: a loja própria), com link direto para o produto."""
+    campos = CAMPOS + " productLink"
+    itens, pagina = [], 1
+    while len(itens) < maximo:
+        q = "{productOfferV2(shopId:%d,sortType:2,page:%d,limit:50){nodes{%s} pageInfo{hasNextPage}}}" % (int(shop_id), pagina, campos)
+        d = _chamar(q)["productOfferV2"]
+        for n in d["nodes"]:
+            itens.append({
+                "loja": nome, "id": f"casa-{n['itemId']}", "titulo": n["productName"],
+                "preco": float(n["priceMin"]), "desconto": int(float(n.get("priceDiscountRate") or 0)),
+                "imagem": n["imageUrl"],
+                "link": n.get("productLink") or f"https://shopee.com.br/product/{int(shop_id)}/{n['itemId']}",
+                "vendas": int(n.get("sales") or 0), "nota": float(n.get("ratingStar") or 0),
+            })
+        if not (d.get("pageInfo") or {}).get("hasNextPage"):
+            break
+        pagina += 1
+    return itens
+
 def link_rastreado(url, canal):
     """Gera link curto com subId do canal (ex.: instagram), para medir de onde vêm as vendas."""
     try:
