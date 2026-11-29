@@ -15,6 +15,23 @@ if os.environ.get("IG_TOKEN"):
 else:
     print("IG_TOKEN não configurado.")
 
+if os.environ.get("LOMADEE_API_KEY"):
+    import json, urllib.request, urllib.parse
+    for termo in ["air fryer", "tenis"]:
+        try:
+            req = urllib.request.Request("https://api.lomadee.com.br/affiliate/products?" + urllib.parse.urlencode({"search": termo, "limit": 5}),
+                                         headers={"x-api-key": os.environ["LOMADEE_API_KEY"].strip(), "accept": "application/json"})
+            with urllib.request.urlopen(req, timeout=30) as r:
+                d = json.load(r)
+            print(f"Lomadee OK ({termo}): {d.get('count')} produtos")
+            for p in d.get("data", [])[:5]:
+                op = (p.get("options") or [{}])[0]; pr = (op.get("pricing") or [{}])[0]
+                print("-", p.get("name", "")[:60], "| R$", (pr.get("price") or 0) / 100, "| de", (pr.get("listPrice") or 0) / 100, "|", (p.get("url") or "")[:60])
+        except Exception as e:
+            print("Lomadee erro:", termo, e)
+else:
+    print("LOMADEE_API_KEY não configurado.")
+
 if not os.environ.get("SHOPEE_APP_ID") or not os.environ.get("SHOPEE_SECRET"):
     sys.exit("Faltam os Secrets SHOPEE_APP_ID e/ou SHOPEE_SECRET no GitHub.")
 try:
