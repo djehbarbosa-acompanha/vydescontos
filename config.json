@@ -223,5 +223,13 @@
   "ml_afiliado": {
     "matt_word": "db20251021132803",
     "matt_tool": "43474324"
+  },
+  "amazon": {
+    "tag": "vydescontos-20",
+    "api": false,
+    "obs": "Creators API exige 10 vendas qualificadas em 30 dias; sem API não exibir preço (Contrato Operacional)"
+  },
+  "lomadee": {
+    "canal": "vydescontos"
   }
 }
