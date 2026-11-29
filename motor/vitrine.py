@@ -66,9 +66,9 @@ def gerar(ofertas, cfg, caminho="docs/index.html", loja=None):
     lp = cfg.get("loja_propria") or {}
     casa = []
     for o in (loja or []):
-        it = _item(o, hoje); it["c"] = "casa"; it["casa"] = 1; casa.append(it)
+        it = _item(o, hoje); it["c"] = "nossaloja"; it["casa"] = 1; casa.append(it)
     if casa:
-        cats = [{"k": "casa", "n": lp.get("titulo", "Nossa loja"), "i": "✧"}] + cats
+        cats = [{"k": "nossaloja", "n": lp.get("titulo", "Nossa loja"), "i": "✧"}] + cats
     dados = json.dumps({"itens": itens + casa, "cats": cats, "hoje": hoje, "nota_casa": lp.get("nota", "")}, ensure_ascii=False).replace("</", "<\\/")
     aviso = html.escape(cfg["aviso_afiliado"])
     pagina = PAGINA
@@ -302,7 +302,7 @@ function render(){
     if(!agrupar){if(lista.length)L.appendChild(secao(st.cat==='todos'?'Resultados':D.cats.find(c=>c.k===st.cat).n,'⌕',lista));}
     else{
       const novos=lista.filter(i=>i.dt===D.hoje&&!i.casa);if(novos.length)L.appendChild(secao('Novos hoje','●',novos.slice(0,10)));
-      D.cats.forEach(c=>{const g=lista.filter(i=>i.c===c.k);if(g.length){const s=secao(c.n,c.i,g,c.k==='casa'&&D.nota_casa?'<span class="casa"></span>':'');if(c.k==='casa'){s.classList.add('casa-sec');const x=s.querySelector('.casa');if(x)x.textContent=D.nota_casa;}s.id='cat-'+c.k;L.appendChild(s);}});
+      D.cats.forEach(c=>{const g=lista.filter(i=>i.c===c.k);if(g.length){const s=secao(c.n,c.i,g,c.k==='nossaloja'&&D.nota_casa?'<span class="casa"></span>':'');if(c.k==='nossaloja'){s.classList.add('casa-sec');const x=s.querySelector('.casa');if(x)x.textContent=D.nota_casa;}s.id='cat-'+c.k;L.appendChild(s);}});
     }
   }
   document.getElementById('vazio').style.display=tot?'none':'block';
