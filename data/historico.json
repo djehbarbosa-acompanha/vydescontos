@@ -75,9 +75,101 @@
   "ml-5f6cb2ebe3b8": "2026-11-29T18:49:13.437490+00:00",
   "ml-96c0eb9cb1b4": "2026-11-29T18:49:13.437490+00:00",
   "shopee-22293844133": "2026-11-29T18:49:13.437490+00:00",
-  "shopee-23199528877": "2026-11-29T18:49:13.437490+00:00"
+  "shopee-23199528877": "2026-11-29T18:49:13.437490+00:00",
+  "ml-9309ce21f681": "2026-11-29T19:20:00.854960+00:00",
+  "ml-51b1d1d2221d": "2026-11-29T19:20:00.854960+00:00",
+  "mg-cdc1d96786de": "2026-11-29T19:20:00.854960+00:00",
+  "mg-19f6a592e5bc": "2026-11-29T19:20:00.854960+00:00"
  },
  "vitrine": [
+  {
+   "loja": "Mercado Livre",
+   "id": "ml-9309ce21f681",
+   "titulo": "Kit 10 Pote De Vidro Marmita Hermético 640ml Freezer Fitness Vitrex",
+   "preco": 92.99,
+   "desconto": 53,
+   "comissao": 0.0,
+   "imagem": "https://http2.mlstatic.com/D_Q_NP_2X_994871-MLA119301626806_112026-AB.webp",
+   "link": "https://meli.la/23gUSdF",
+   "vendas": 250000,
+   "nota": 4.9,
+   "links": {
+    "telegram": "https://meli.la/23gUSdF",
+    "whatsapp": "https://meli.la/23gUSdF",
+    "instagram": "https://meli.la/23gUSdF",
+    "pinterest": "https://meli.la/23gUSdF",
+    "site": "https://meli.la/23gUSdF"
+   },
+   "data": "2026-11-29",
+   "card": "docs/cards/ml-9309ce21f681.jpg",
+   "link_vitrine": "https://meli.la/23gUSdF"
+  },
+  {
+   "loja": "Mercado Livre",
+   "id": "ml-51b1d1d2221d",
+   "titulo": "Árvore De Natal Pinheiro Canadense Luxo 1,50m 450 Galhos Tradicional Verde Imperial Premium Grande Cheia Luvin",
+   "preco": 94.9,
+   "desconto": 52,
+   "comissao": 0.0,
+   "imagem": "https://http2.mlstatic.com/D_Q_NP_2X_853202-MLA121611001367_112026-AB.webp",
+   "link": "https://meli.la/18iZ3AV",
+   "vendas": 10000,
+   "nota": 4.9,
+   "links": {
+    "telegram": "https://meli.la/18iZ3AV",
+    "whatsapp": "https://meli.la/18iZ3AV",
+    "instagram": "https://meli.la/18iZ3AV",
+    "pinterest": "https://meli.la/18iZ3AV",
+    "site": "https://meli.la/18iZ3AV"
+   },
+   "data": "2026-11-29",
+   "card": "docs/cards/ml-51b1d1d2221d.jpg",
+   "link_vitrine": "https://meli.la/18iZ3AV"
+  },
+  {
+   "loja": "Magalu",
+   "id": "mg-cdc1d96786de",
+   "titulo": "Creatina Mono-hidratada Nutrify 100% Creatine em Pó 300g Natural",
+   "preco": 47.07,
+   "desconto": 64,
+   "comissao": 0.0,
+   "imagem": "https://a-static.mlcdn.com.br/400x400/creatina-mono-hidratada-nutrify-100-creatine-em-po-300g-natural/magazineluiza/237882100/b822df4d0a21e23bee0961c7b45ebf97.jpg",
+   "link": "https://www.magazinevoce.com.br/magazinein_2469289/creatina-mono-hidratada-nutrify-100-creatine-em-po-300g-natural/p/237882100/sa/sacr/",
+   "vendas": 0,
+   "nota": 4.8,
+   "links": {
+    "telegram": "https://www.magazinevoce.com.br/magazinein_2469289/creatina-mono-hidratada-nutrify-100-creatine-em-po-300g-natural/p/237882100/sa/sacr/",
+    "whatsapp": "https://www.magazinevoce.com.br/magazinein_2469289/creatina-mono-hidratada-nutrify-100-creatine-em-po-300g-natural/p/237882100/sa/sacr/",
+    "instagram": "https://www.magazinevoce.com.br/magazinein_2469289/creatina-mono-hidratada-nutrify-100-creatine-em-po-300g-natural/p/237882100/sa/sacr/",
+    "pinterest": "https://www.magazinevoce.com.br/magazinein_2469289/creatina-mono-hidratada-nutrify-100-creatine-em-po-300g-natural/p/237882100/sa/sacr/",
+    "site": "https://www.magazinevoce.com.br/magazinein_2469289/creatina-mono-hidratada-nutrify-100-creatine-em-po-300g-natural/p/237882100/sa/sacr/"
+   },
+   "data": "2026-11-29",
+   "card": "docs/cards/mg-cdc1d96786de.jpg",
+   "link_vitrine": "https://www.magazinevoce.com.br/magazinein_2469289/creatina-mono-hidratada-nutrify-100-creatine-em-po-300g-natural/p/237882100/sa/sacr/"
+  },
+  {
+   "loja": "Magalu",
+   "id": "mg-19f6a592e5bc",
+   "titulo": "Escova Secadora Mondial ES-02-BI 1200W",
+   "preco": 84.11,
+   "desconto": 62,
+   "comissao": 0.0,
+   "imagem": "https://a-static.mlcdn.com.br/400x400/escova-secadora-mondial-es-02-bi-1200w-3-niveis-de-temperatura-tourmaline-ion/magazineluiza/237252900/7903f76ed357412870a429dbdd75780c.jpg",
+   "link": "https://www.magazinevoce.com.br/magazinein_2469289/escova-secadora-mondial-es-02-bi-1200w-3-niveis-de-temperatura-tourmaline-ion/p/237252900/pf/esse/",
+   "vendas": 0,
+   "nota": 4.8,
+   "links": {
+    "telegram": "https://www.magazinevoce.com.br/magazinein_2469289/escova-secadora-mondial-es-02-bi-1200w-3-niveis-de-temperatura-tourmaline-ion/p/237252900/pf/esse/",
+    "whatsapp": "https://www.magazinevoce.com.br/magazinein_2469289/escova-secadora-mondial-es-02-bi-1200w-3-niveis-de-temperatura-tourmaline-ion/p/237252900/pf/esse/",
+    "instagram": "https://www.magazinevoce.com.br/magazinein_2469289/escova-secadora-mondial-es-02-bi-1200w-3-niveis-de-temperatura-tourmaline-ion/p/237252900/pf/esse/",
+    "pinterest": "https://www.magazinevoce.com.br/magazinein_2469289/escova-secadora-mondial-es-02-bi-1200w-3-niveis-de-temperatura-tourmaline-ion/p/237252900/pf/esse/",
+    "site": "https://www.magazinevoce.com.br/magazinein_2469289/escova-secadora-mondial-es-02-bi-1200w-3-niveis-de-temperatura-tourmaline-ion/p/237252900/pf/esse/"
+   },
+   "data": "2026-11-29",
+   "card": "docs/cards/mg-19f6a592e5bc.jpg",
+   "link_vitrine": "https://www.magazinevoce.com.br/magazinein_2469289/escova-secadora-mondial-es-02-bi-1200w-3-niveis-de-temperatura-tourmaline-ion/p/237252900/pf/esse/"
+  },
   {
    "loja": "Mercado Livre",
    "id": "ml-5f6cb2ebe3b8",
