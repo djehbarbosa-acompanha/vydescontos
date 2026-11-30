@@ -87,9 +87,101 @@
   "ml-198b916c262c": "2026-11-30T11:52:33.648349+00:00",
   "ml-caa83a61e9f5": "2026-11-30T11:52:33.648349+00:00",
   "mg-14bb9b67ff17": "2026-11-30T11:52:33.648349+00:00",
-  "mg-86957ac382f2": "2026-11-30T11:52:33.648349+00:00"
+  "mg-86957ac382f2": "2026-11-30T11:52:33.648349+00:00",
+  "ml-681605c213dc": "2026-11-30T15:59:25.669162+00:00",
+  "ml-8c60b02f7949": "2026-11-30T15:59:25.669162+00:00",
+  "mg-3c7755efcc90": "2026-11-30T15:59:25.669162+00:00",
+  "mg-5d99e22ec71b": "2026-11-30T15:59:25.669162+00:00"
  },
  "vitrine": [
+  {
+   "loja": "Mercado Livre",
+   "id": "ml-681605c213dc",
+   "titulo": "Aspirador Vertical WAP POWER SPEED MAX CI10 3 EM 1 1600W 127V",
+   "preco": 215.91,
+   "desconto": 40,
+   "comissao": 0.0,
+   "imagem": "https://http2.mlstatic.com/D_Q_NP_2X_773776-MLA106648864819_022026-AB.webp",
+   "link": "https://meli.la/1ZE2b6x",
+   "vendas": 10000,
+   "nota": 4.9,
+   "links": {
+    "telegram": "https://meli.la/1ZE2b6x",
+    "whatsapp": "https://meli.la/1ZE2b6x",
+    "instagram": "https://meli.la/1ZE2b6x",
+    "pinterest": "https://meli.la/1ZE2b6x",
+    "site": "https://meli.la/1ZE2b6x"
+   },
+   "data": "2026-11-30",
+   "card": "docs/cards/ml-681605c213dc.jpg",
+   "link_vitrine": "https://meli.la/1ZE2b6x"
+  },
+  {
+   "loja": "Mercado Livre",
+   "id": "ml-8c60b02f7949",
+   "titulo": "Ventilador de Mesa 40cm Arno X-TREME 7, 7 PÁS, 150W VE70",
+   "preco": 216.11,
+   "desconto": 36,
+   "comissao": 0.0,
+   "imagem": "https://http2.mlstatic.com/D_Q_NP_2X_796072-MLA100698006947_122025-AB.webp",
+   "link": "https://meli.la/225zyse",
+   "vendas": 50000,
+   "nota": 4.9,
+   "links": {
+    "telegram": "https://meli.la/225zyse",
+    "whatsapp": "https://meli.la/225zyse",
+    "instagram": "https://meli.la/225zyse",
+    "pinterest": "https://meli.la/225zyse",
+    "site": "https://meli.la/225zyse"
+   },
+   "data": "2026-11-30",
+   "card": "docs/cards/ml-8c60b02f7949.jpg",
+   "link_vitrine": "https://meli.la/225zyse"
+  },
+  {
+   "loja": "Magalu",
+   "id": "mg-3c7755efcc90",
+   "titulo": "Amaciante Concentrado Comfort Frescor Intenso 1L",
+   "preco": 20.99,
+   "desconto": 40,
+   "comissao": 0.0,
+   "imagem": "https://a-static.mlcdn.com.br/400x400/amaciante-concentrado-comfort-frescor-intenso-1l/magazineluiza/221313300/36ce3ce7c97bd0bdc859c114970dc245.jpg",
+   "link": "https://www.magazinevoce.com.br/magazinein_2469289/amaciante-concentrado-comfort-frescor-intenso-1l/p/221313300/me/amro/",
+   "vendas": 0,
+   "nota": 4.9,
+   "links": {
+    "telegram": "https://www.magazinevoce.com.br/magazinein_2469289/amaciante-concentrado-comfort-frescor-intenso-1l/p/221313300/me/amro/",
+    "whatsapp": "https://www.magazinevoce.com.br/magazinein_2469289/amaciante-concentrado-comfort-frescor-intenso-1l/p/221313300/me/amro/",
+    "instagram": "https://www.magazinevoce.com.br/magazinein_2469289/amaciante-concentrado-comfort-frescor-intenso-1l/p/221313300/me/amro/",
+    "pinterest": "https://www.magazinevoce.com.br/magazinein_2469289/amaciante-concentrado-comfort-frescor-intenso-1l/p/221313300/me/amro/",
+    "site": "https://www.magazinevoce.com.br/magazinein_2469289/amaciante-concentrado-comfort-frescor-intenso-1l/p/221313300/me/amro/"
+   },
+   "data": "2026-11-30",
+   "card": "docs/cards/mg-3c7755efcc90.jpg",
+   "link_vitrine": "https://www.magazinevoce.com.br/magazinein_2469289/amaciante-concentrado-comfort-frescor-intenso-1l/p/221313300/me/amro/"
+  },
+  {
+   "loja": "Magalu",
+   "id": "mg-5d99e22ec71b",
+   "titulo": "Bebida Láctea UHT YoPRO 15g de Proteínas",
+   "preco": 72.61,
+   "desconto": 39,
+   "comissao": 0.0,
+   "imagem": "https://a-static.mlcdn.com.br/400x400/bebida-lactea-uht-yopro-15g-de-proteinas-chocolate-250ml-12-unidades/magazineluiza/237083500/b54fcc0eaad2a997ab90638c09189059.jpg",
+   "link": "https://www.magazinevoce.com.br/magazinein_2469289/bebida-lactea-uht-yopro-15g-de-proteinas-chocolate-250ml-12-unidades/p/237083500/me/bebp/",
+   "vendas": 0,
+   "nota": 4.7,
+   "links": {
+    "telegram": "https://www.magazinevoce.com.br/magazinein_2469289/bebida-lactea-uht-yopro-15g-de-proteinas-chocolate-250ml-12-unidades/p/237083500/me/bebp/",
+    "whatsapp": "https://www.magazinevoce.com.br/magazinein_2469289/bebida-lactea-uht-yopro-15g-de-proteinas-chocolate-250ml-12-unidades/p/237083500/me/bebp/",
+    "instagram": "https://www.magazinevoce.com.br/magazinein_2469289/bebida-lactea-uht-yopro-15g-de-proteinas-chocolate-250ml-12-unidades/p/237083500/me/bebp/",
+    "pinterest": "https://www.magazinevoce.com.br/magazinein_2469289/bebida-lactea-uht-yopro-15g-de-proteinas-chocolate-250ml-12-unidades/p/237083500/me/bebp/",
+    "site": "https://www.magazinevoce.com.br/magazinein_2469289/bebida-lactea-uht-yopro-15g-de-proteinas-chocolate-250ml-12-unidades/p/237083500/me/bebp/"
+   },
+   "data": "2026-11-30",
+   "card": "docs/cards/mg-5d99e22ec71b.jpg",
+   "link_vitrine": "https://www.magazinevoce.com.br/magazinein_2469289/bebida-lactea-uht-yopro-15g-de-proteinas-chocolate-250ml-12-unidades/p/237083500/me/bebp/"
+  },
   {
    "loja": "Mercado Livre",
    "id": "ml-198b916c262c",
