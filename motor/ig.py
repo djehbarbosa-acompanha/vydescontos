@@ -36,3 +36,13 @@ def registrar_post(media_id, tipo, ofertas):
                    "ofertas": [{"titulo": o["titulo"][:70], "preco": o["preco"], "link": o["links"]["instagram"]} for o in ofertas]}
     d = dict(sorted(d.items(), key=lambda kv: kv[1]["data"], reverse=True)[:40])
     json.dump(d, open(POSTS, "w"), ensure_ascii=False, indent=1)
+
+
+def registrar(media_id, reg):
+    """Guarda o post no formato novo (insta.registro): ofertas com id/loja/link rastreado e link_busca do tema."""
+    from datetime import datetime, timezone
+    d = json.load(open(POSTS, encoding="utf-8")) if os.path.exists(POSTS) else {}
+    d[media_id] = {k: v for k, v in reg.items() if k not in ("legenda", "slides", "video")}
+    d[media_id]["data"] = datetime.now(timezone.utc).isoformat()
+    d = dict(sorted(d.items(), key=lambda kv: kv[1]["data"], reverse=True)[:60])
+    json.dump(d, open(POSTS, "w", encoding="utf-8"), ensure_ascii=False, indent=1)

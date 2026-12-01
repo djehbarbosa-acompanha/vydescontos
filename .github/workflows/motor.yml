@@ -2,8 +2,8 @@ name: Motor de ofertas
 on:
   schedule:
     - cron: "47 10 * * *"  # ~08h (Brasília); minuto "quebrado": o GitHub atrasa muito os agendamentos de hora cheia
-    - cron: "7 15 * * *"   # 12h07 (Reels: reels.py só publica a partir das 12h)
-    - cron: "41 21 * * *"  # ~19h (carrossel)
+    - cron: "7 15 * * *"   # 12h07 (Reels: reels.py só gera a partir das 12h)
+    - cron: "11 22 * * *"  # 19h11 (carrossel/educativo: ig_post.py só gera a partir das 19h)
   workflow_dispatch: {}
 concurrency: { group: vydescontos, cancel-in-progress: false }
 permissions:
@@ -27,11 +27,14 @@ jobs:
         with: { python-version: "3.12" }
       - run: |
           pip install pillow
-          which ffmpeg || (sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg)
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq fonts-inter fonts-jetbrains-mono
+          which ffmpeg || sudo apt-get install -y -qq ffmpeg
       - name: Buscar ofertas, gerar artes, Telegram e site
         run: |
           python motor/main.py
           python motor/reels.py
+          python motor/ig_post.py
       - name: Salvar (deixa as artes públicas)
         run: |
           git config user.name "motor-ofertas"

@@ -12,11 +12,17 @@ jobs:
     env:
       IG_TOKEN: ${{ secrets.IG_TOKEN }}
       IG_USER_ID: ${{ secrets.IG_USER_ID }}
+      TELEGRAM_TOKEN: ${{ secrets.TELEGRAM_TOKEN }}
+      TELEGRAM_MEU_CHAT: ${{ secrets.TELEGRAM_MEU_CHAT }}
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with: { python-version: "3.12" }
       - run: python motor/comentarios.py
+      - name: Pedidos de story pelo Telegram ("busca air fryer até 300")
+        run: |
+          pip install -q pillow
+          python motor/stories.py pedidos
       - run: |
           git config user.name "motor-ofertas"
           git config user.email "motor@users.noreply.github.com"

@@ -44,3 +44,39 @@ def resumo_para_mim(ofertas, campanha=None):
     texto = topo + "\n\n———\n\n".join(partes)
     dados = urllib.parse.urlencode({"chat_id": chat, "text": texto[:4000], "disable_web_page_preview": "true"}).encode()
     urllib.request.urlopen(urllib.request.Request(f"https://api.telegram.org/bot{token}/sendMessage", data=dados), timeout=30)
+
+
+def _api(metodo, campos=None, arquivo=None):
+    token = os.environ["TELEGRAM_TOKEN"]
+    url = f"https://api.telegram.org/bot{token}/{metodo}"
+    if arquivo:  # multipart: manda a arte do computador/runner, sem precisar estar pública
+        limite = "----vydescontos" + os.urandom(8).hex(); corpo = b""
+        for k, v in (campos or {}).items():
+            corpo += f"--{limite}\r\nContent-Disposition: form-data; name=\"{k}\"\r\n\r\n{v}\r\n".encode()
+        corpo += (f"--{limite}\r\nContent-Disposition: form-data; name=\"photo\"; filename=\"{os.path.basename(arquivo)}\"\r\n"
+                  "Content-Type: image/jpeg\r\n\r\n").encode() + open(arquivo, "rb").read() + f"\r\n--{limite}--\r\n".encode()
+        req = urllib.request.Request(url, data=corpo, headers={"Content-Type": f"multipart/form-data; boundary={limite}"})
+    else:
+        req = urllib.request.Request(url, data=urllib.parse.urlencode(campos or {}).encode())
+    with urllib.request.urlopen(req, timeout=60) as r:
+        res = json.load(r)
+    if not res.get("ok"):
+        raise RuntimeError(res)
+    return res.get("result")
+
+
+def foto_para_mim(arquivo, legenda):
+    """Manda uma arte (story) para o SEU Telegram, com o link na legenda."""
+    return _api("sendPhoto", {"chat_id": os.environ["TELEGRAM_MEU_CHAT"], "caption": legenda[:1000]}, arquivo)
+
+
+def mensagem_para_mim(texto):
+    return _api("sendMessage", {"chat_id": os.environ["TELEGRAM_MEU_CHAT"], "text": texto[:4000], "disable_web_page_preview": "true"})
+
+
+def atualizacoes(offset=None):
+    """Mensagens novas mandadas ao robô (para os pedidos 'busca ...')."""
+    campos = {"timeout": 0, "allowed_updates": json.dumps(["message"])}
+    if offset:
+        campos["offset"] = offset
+    return _api("getUpdates", campos) or []

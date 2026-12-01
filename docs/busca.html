@@ -234,4 +234,5 @@ fetch("/catalogo.json",{cache:"no-cache"}).then(r=>r.json()).then(d=>{CAT=d;idx(
   const q=new URLSearchParams(location.search).get("q");if(q){$("#q").value=q;executar(q)}
 }).catch(()=>{$("#info").textContent="Não foi possível carregar o catálogo agora. Tente de novo em instantes."});
 </script>
+<script src="/clique.js" defer></script>
 </body></html>

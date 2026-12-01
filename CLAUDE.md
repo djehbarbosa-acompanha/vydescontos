@@ -25,8 +25,15 @@ motor/                  Python 3.12, roda no GitHub Actions (só depende de pill
   catalogo.py           catálogo do buscador (1x/dia após 6h BRT) + histórico de preços
   vitrine.py            gera docs/index.html (home)
   cards.py, og.py       artes dos cards e capa de compartilhamento (docs/og.jpg)
-  reels.py, ig.py, social.py, telegram.py   redes sociais
-  comentarios.py        robô "Comenta LINK" no Instagram
+  insta.py              estratégia do Instagram: tema do dia, faixa de preço, seleção, legendas, UTM, direct
+  artes.py              artes do Instagram (visual do site: escuro, ciano→verde), feed 1080x1350 e vertical 1080x1920
+  reels.py              Reels "Procurei X até R$ Y" (12h) → docs/reels/ + data/reels_post.json
+  ig_post.py            carrossel temático ou educativo (19h) → docs/ig/AAAA-MM-DD/ + data/carrossel_post.json
+  educativos.json       conteúdo dos educativos (terça e sexta)
+  stories.py            stories 9h/13h/21h e pedidos "busca …" → artes + link no Telegram da Djeh
+  previa_ig.py          prévia de tudo SEM publicar (pasta previa_ig/, fora do git)
+  ig.py, social.py, telegram.py   publicação (social.py roda depois do push)
+  comentarios.py        robô "Comenta LINK" no Instagram (links do post + link de busca)
   teste.py              teste de conexões (Shopee, IG, Lomadee)
 data/                   estado versionado (o motor commita)
   ml/AAAA-MM-DD.csv     lotes Mercado Livre (valem 7 dias)
@@ -38,14 +45,17 @@ data/                   estado versionado (o motor commita)
   historico.json, rodada.json, posts_ig.json, comentarios.json
 docs/                   site publicado
   index.html            vitrine (gerada — não editar à mão, editar vitrine.py)
+  clique.js             conta cliques em "Ver na loja" (loja + origem UTM) no Worker → /cliques
+  ig/, reels/           artes e vídeos do Instagram (precisam estar públicos para a API)
   busca.html            buscador (estático, lê /catalogo.json)
   catalogo.json         gerado por catalogo.py: {data, gerado, lojas, itens:[{i,l,t,p,d,n,v,img,u,c,a?,m?,x?,h?}]}
   posts.html            artes de carrossel (?post=<nome>)
   logo.html, marca/     logo (gradiente ciano→verde)
 config.json             filtros, vagas por loja (ml_por_rodada, magalu_por_rodada), loja_propria, bloqueios
 .github/workflows/
-  motor.yml             08h, 12h, 19h BRT + manual (workflow_dispatch)
-  comentarios.yml       a cada 15 min
+  motor.yml             ~08h47, 12h07, 19h11 BRT + manual (workflow_dispatch)
+  stories.yml           9h03, 13h03, 21h03 BRT (stories para o Telegram da Djeh)
+  comentarios.yml       a cada 15 min (direct + pedidos de story pelo Telegram)
   teste.yml, instalar.yml
 ```
 Campos do catálogo: i=id, l=loja, t=título, p=preço, d=% desconto, n=nota, v=vendas, img, u=link afiliado, c=categoria, a=preço "de", m/x=mín/máx 30 dias, h=dias de histórico.
@@ -69,6 +79,21 @@ O motor faz commit em `data/` e `docs/`: sempre `git pull --rebase` antes de dar
 - **Amazon:** tag `vydescontos-20` → `https://www.amazon.com.br/dp/ASIN?tag=vydescontos-20`.
 - **Lomadee:** canal "vydescontos", Secret LOMADEE_API_KEY; deep link `lmdee.link/deep/vydescontos?url=…`; preço vem em reais. Por ora só lojas pequenas.
 
+## Instagram @vydescontos (estratégia desde 01/12/2026)
+Objetivo: levar gente ao site e fazer clicar numa oferta (métrica = cliques, não curtidas). Regras em `config.json → instagram_estrategia`.
+- **Bio:** link `busca.html?utm_source=instagram&utm_medium=bio` (texto em `instagram_estrategia.bio`; a Djeh troca no app).
+- **Reels 12h:** "Procurei X até R$ Y nas 4 lojas e achei isso" (mesma busca do site), 3–4 achados, fecha com "Busca o seu no link da bio".
+- **Feed 19h:** carrossel temático (capa "TEMA · ATÉ R$ Y", 5 produtos, último slide fixo do buscador). Terça e sexta: educativo.
+- **Stories 9h/13h/21h:** a API não põe figurinha de link nem enquete → arte + link vão para o Telegram da Djeh (TELEGRAM_MEU_CHAT) e ela posta.
+  Resposta da enquete: ela manda ao robô "busca air fryer até 300" e recebe a arte com o link (lido a cada 15 min).
+- **Rodízio:** seg casa e cozinha · ter educativo · qua beleza · qui tecnologia · sex educativo · sáb moda · dom mais vendidos. Campanhas substituem.
+- **Produtos:** até R$ 150 e preços parecidos no mesmo post (faixas 30/50/80/100/150); nota ≥4,6; ≥100 vendas (Magalu sem vendas no lote passa);
+  desconto real (≥15%); >70% só com histórico; Shopee, ML e Magalu (Amazon fora do Instagram); sem repetir em 14 dias; lista `evitar`.
+- **Textos:** gancho · lista (produto, preço, % OFF) · "💬 Comenta LINK…" · "🔎 Procure qualquer coisa no link da bio" · aviso · até 7 hashtags.
+- **Medição:** Shopee com subIds `instagram` + post (ex.: `car20261207`); links do site com `utm_*`; cliques em "Ver na loja" no Worker
+  (`/clique`, relatório em `/cliques?dias=30`, precisa do KV `CLIQUES`, ver `worker/LEIAME.md`). ML: etiqueta própria ainda não criada.
+- Testar sem publicar: `python motor/previa_ig.py --feed-dia 2026-12-07` (no Windows: `pip install pillow imageio-ffmpeg`).
+
 ## Lotes semanais (segunda de manhã)
 Use o comando `/lote-semanal` (arquivo `.claude/commands/lote-semanal.md`). Exige o Chrome da Djeh conectado (só **um** Chrome conectado).
 Critérios:
@@ -88,6 +113,7 @@ Critérios:
 - Proteção: marca e software no INPI (Djeh). PF por enquanto; CNPJ quando a renda justificar.
 
 ## Pendências do lado da Djeh
+Trocar a bio do Instagram · criar e vincular o KV `CLIQUES` no Worker e reimplantar `worker/busca.js` · etiqueta "instagram" no ML ·
 Afiliação às marcas na Lomadee · dados de pagamento no Influenciador Magalu (PIS, banco, endereço) · ativar Programa de Afiliados da Vyra na Shopee · registro INPI.
 
 ## Conhecidos

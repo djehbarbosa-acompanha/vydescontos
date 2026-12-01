@@ -1,5 +1,5 @@
 """Busca ofertas na API oficial de Afiliados da Shopee (Brasil)."""
-import hashlib, json, os, time, urllib.request
+import hashlib, json, os, re, time, urllib.request
 
 ENDPOINT = "https://open-api.affiliate.shopee.com.br/graphql"
 CAMPOS = "itemId productName priceMin priceMax priceDiscountRate commissionRate imageUrl offerLink shopName sales ratingStar"
@@ -60,10 +60,12 @@ def buscar_loja(shop_id, nome="Loja", maximo=200):
         pagina += 1
     return itens
 
-def link_rastreado(url, canal):
-    """Gera link curto com subId do canal (ex.: instagram), para medir de onde vêm as vendas."""
+def link_rastreado(url, canal, *extras):
+    """Gera link curto com subIds (canal + ex.: o post do Instagram), para medir de onde vêm as vendas.
+    A Shopee só aceita letras e números no subId."""
+    subs = [re.sub(r"[^A-Za-z0-9]", "", s)[:50] for s in (canal,) + extras if s]
     try:
-        q = 'mutation{generateShortLink(input:{originUrl:%s,subIds:[%s]}){shortLink}}' % (json.dumps(url), json.dumps(canal))
+        q = 'mutation{generateShortLink(input:{originUrl:%s,subIds:[%s]}){shortLink}}' % (json.dumps(url), ",".join(json.dumps(s) for s in subs))
         return _chamar(q)["generateShortLink"]["shortLink"] or url
     except Exception as e:
         print("Aviso: link rastreado falhou", canal, e)

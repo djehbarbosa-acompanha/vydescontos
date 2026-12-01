@@ -1,7 +1,7 @@
 // Teste do Worker sem chaves reais: simula as respostas da Shopee e da Lomadee.
 // Rodar: node worker/teste.mjs
 import assert from "node:assert/strict";
-import w, { assinaturaShopee, bloqueado, linkLomadee, categoria, lojaDoLink } from "./busca.js";
+import w, { chaveClique, assinaturaShopee, bloqueado, linkLomadee, categoria, lojaDoLink } from "./busca.js";
 assert.equal(lojaDoLink("https://www.magazinemateus.com.br/kit/p"), "magazinemateus.com.br");
 
 // assinatura igual à do motor/shopee.py: sha256(app_id + ts + payload + secret)
@@ -83,3 +83,21 @@ const r4 = await w.fetch(new Request("https://x.workers.dev/buscar?q=a"), env, c
 assert.equal(r4.status, 400);
 
 console.log("Worker: todos os testes passaram");
+
+// cliques em "Ver na loja": chave sem dado pessoal e KV em memória
+assert.equal(chaveClique({ l: "Shopee", s: "instagram", m: "story", c: "st20261202091" }, "2026-12-02"), "c|2026-12-02|Shopee|instagram|story|st20261202091");
+assert.equal(chaveClique({ l: "<script>", s: "" }, "2026-12-02"), "c|2026-12-02|outra|-|-|-");
+{
+  const kv = new Map();
+  const env2 = { ...env, CLIQUES: { get: async (k) => kv.get(k) ?? null, put: async (k, v) => kv.set(k, v),
+    list: async ({ prefix }) => ({ keys: [...kv.keys()].filter((k) => k.startsWith(prefix)).map((name) => ({ name })), list_complete: true }) } };
+  const post = () => new Request("https://w/clique", { method: "POST", headers: { Origin: "https://vydescontos.com.br" },
+    body: JSON.stringify({ l: "Mercado Livre", s: "instagram", m: "direct", c: "car20261207" }) });
+  assert.equal((await w.fetch(post(), env2, ctx)).status, 204);
+  await w.fetch(post(), env2, ctx);
+  const fora = new Request("https://w/clique", { method: "POST", headers: { Origin: "https://outro.com" }, body: "{}" });
+  await w.fetch(fora, env2, ctx);
+  const rel = await (await w.fetch(new Request("https://w/cliques?dias=7"), env2, ctx)).json();
+  assert.equal(rel.total, 2); assert.equal(rel.por_loja["Mercado Livre"], 2); assert.equal(rel.por_campanha["instagram/car20261207"], 2);
+  console.log("cliques: ok");
+}

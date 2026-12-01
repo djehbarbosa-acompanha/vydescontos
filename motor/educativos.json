@@ -1,0 +1,173 @@
+{
+  "checklist": {
+    "gancho": "7 coisas para olhar antes de comprar online. Salva para usar na próxima compra 👇",
+    "hashtags": [
+      "#dicasdecompras",
+      "#comprasonline",
+      "#compraconsciente"
+    ],
+    "slides": [
+      {
+        "tipo": "capa",
+        "kicker": "CHECKLIST",
+        "titulo": "7 coisas para olhar antes de comprar online",
+        "sub": "Print essa lista →"
+      },
+      {
+        "tipo": "lista",
+        "titulo": "Antes de pagar, confira:",
+        "itens": [
+          "Nota acima de 4,6",
+          "Mais de 100 vendas",
+          "Avaliações com foto",
+          "Frete e prazo de entrega",
+          "Cupons da loja e do app",
+          "Troca e devolução",
+          "Marca em loja oficial"
+        ]
+      },
+      {
+        "tipo": "fim",
+        "titulo": "O buscador já aplica esses filtros para você",
+        "sub": "Nota, vendas e desconto real, nas 4 lojas de uma vez."
+      }
+    ],
+    "chamada": "O buscador do link da bio já aplica esses filtros para você."
+  },
+  "desconto-falso": {
+    "gancho": "5 sinais de que o desconto é falso (e como não cair nessa) 👇",
+    "hashtags": [
+      "#descontofalso",
+      "#comprasonline",
+      "#dicasdecompras"
+    ],
+    "slides": [
+      {
+        "tipo": "capa",
+        "kicker": "GUIA RÁPIDO",
+        "titulo": "5 sinais de que o desconto é falso",
+        "sub": "Arraste e não caia mais nessa →"
+      },
+      {
+        "tipo": "item",
+        "n": "01",
+        "titulo": "O preço subiu antes da promoção",
+        "texto": "Muita loja aumenta o preço dias antes e depois \"dá\" 50% de desconto. Compare com o preço de semanas atrás."
+      },
+      {
+        "tipo": "item",
+        "n": "02",
+        "titulo": "Poucas vendas e nenhuma avaliação",
+        "texto": "Produto bom vende. Desconfie de oferta incrível com menos de 100 vendas ou nota abaixo de 4,6."
+      },
+      {
+        "tipo": "item",
+        "n": "03",
+        "titulo": "Frete que come o desconto",
+        "texto": "R$ 30 de economia não adianta se o frete custa R$ 35. Some tudo antes de fechar."
+      },
+      {
+        "tipo": "item",
+        "n": "04",
+        "titulo": "\"Só hoje\" todo dia",
+        "texto": "Contador que reinicia toda vez que você entra é tática de pressão, não promoção."
+      },
+      {
+        "tipo": "item",
+        "n": "05",
+        "titulo": "Marca famosa barata demais",
+        "texto": "Perfume importado por R$ 39? Quase sempre é réplica. O buscador bloqueia esse tipo de anúncio."
+      },
+      {
+        "tipo": "fim",
+        "titulo": "O buscador mostra o histórico de preço",
+        "sub": "Assim você vê se o desconto é de verdade."
+      }
+    ],
+    "chamada": "O buscador do link da bio mostra o histórico de preço e bloqueia réplica."
+  },
+  "cupom-shopee": {
+    "gancho": "Como juntar cupons na Shopee e pagar menos. Leva 1 minuto 👇",
+    "hashtags": [
+      "#cupomshopee",
+      "#shopee",
+      "#economia"
+    ],
+    "slides": [
+      {
+        "tipo": "capa",
+        "kicker": "PASSO A PASSO",
+        "titulo": "Como juntar cupons na Shopee e pagar menos",
+        "sub": "Funciona no app, leva 1 minuto →"
+      },
+      {
+        "tipo": "item",
+        "n": "01",
+        "titulo": "Resgate os cupons da página inicial",
+        "texto": "Toque em \"Cupons\" no topo do app e resgate os de frete grátis e de desconto do dia."
+      },
+      {
+        "tipo": "item",
+        "n": "02",
+        "titulo": "Veja os cupons da loja",
+        "texto": "Dentro do anúncio, role até \"Cupons da loja\". Eles somam com os cupons da Shopee."
+      },
+      {
+        "tipo": "item",
+        "n": "03",
+        "titulo": "Use moedas Shopee",
+        "texto": "No checkout, ative \"Usar moedas\". Cada moeda vale R$ 0,01 e elas acumulam a cada compra."
+      },
+      {
+        "tipo": "item",
+        "n": "04",
+        "titulo": "Compre nos dias duplos",
+        "texto": "Datas como 12.12 têm cupons maiores. Se não for urgente, deixe no carrinho e espere a data."
+      },
+      {
+        "tipo": "fim",
+        "titulo": "Antes de usar o cupom, compare o preço",
+        "sub": "O buscador mostra o mesmo produto em outras lojas."
+      }
+    ]
+  },
+  "comparar-precos": {
+    "gancho": "O mesmo produto pode custar o dobro de uma loja para outra. Veja como comparar rápido 👇",
+    "hashtags": [
+      "#compararprecos",
+      "#economia",
+      "#comprasonline"
+    ],
+    "slides": [
+      {
+        "tipo": "capa",
+        "kicker": "ECONOMIA",
+        "titulo": "Como comparar preço em 4 lojas sem abrir 4 apps",
+        "sub": "Arraste →"
+      },
+      {
+        "tipo": "item",
+        "n": "01",
+        "titulo": "Escreva o que procura e o valor",
+        "texto": "Exemplo: \"air fryer até 300\" ou \"tênis feminino até 150\". O valor já filtra o que passa do seu orçamento."
+      },
+      {
+        "tipo": "item",
+        "n": "02",
+        "titulo": "Olhe nota e vendas antes do preço",
+        "texto": "O mais barato nem sempre é o melhor. Nota acima de 4,6 e muitas vendas dizem mais que o desconto."
+      },
+      {
+        "tipo": "item",
+        "n": "03",
+        "titulo": "Confira o menor preço em 30 dias",
+        "texto": "Quando o preço de hoje é o menor do mês, o desconto é real. Se subiu antes da promoção, espere."
+      },
+      {
+        "tipo": "fim",
+        "titulo": "Faz isso no link da bio",
+        "sub": "Shopee, Mercado Livre, Magalu e Amazon numa busca só."
+      }
+    ]
+  }
+}

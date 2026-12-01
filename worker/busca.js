@@ -192,7 +192,7 @@ async function lomadee(q, env) {
 // ---------- HTTP ----------
 function cors(origem) {
   const ok = ORIGENS.includes(origem) ? origem : ORIGENS[0];
-  return { "Access-Control-Allow-Origin": ok, "Access-Control-Allow-Methods": "GET, OPTIONS", Vary: "Origin" };
+  return { "Access-Control-Allow-Origin": ok, "Access-Control-Allow-Methods": "GET, POST, OPTIONS", Vary: "Origin" };
 }
 
 function json(obj, status, origem, extra = {}) {
@@ -212,11 +212,55 @@ export async function buscar(q, env) {
   return { q, gerado: new Date().toISOString(), fontes, itens };
 }
 
+// ---------- cliques em "Ver na loja" ----------
+// Guardados no KV "CLIQUES" (painel Cloudflare → Workers → vydescontos-busca → Configurações → Vinculações).
+// Chave: c|AAAA-MM-DD|loja|origem|meio|campanha → número de cliques. Sem dado pessoal.
+const curto = (v, n = 40) => String(v || "").toLowerCase().replace(/[^a-z0-9 _.-]/g, "").trim().slice(0, n) || "-";
+export function chaveClique(d, hoje) {
+  const loja = ["Shopee", "Mercado Livre", "Magalu", "Amazon", "Lomadee"].includes(d.l) ? d.l : "outra";
+  return ["c", hoje, loja, curto(d.s), curto(d.m), curto(d.c)].join("|");
+}
+const hojeBRT = () => new Date(Date.now() - 3 * 3600e3).toISOString().slice(0, 10);
+
+async function clique(req, env, origem) {
+  if (!ORIGENS.includes(origem) || !env.CLIQUES) return new Response(null, { status: 204, headers: cors(origem) });
+  let d = {};
+  try { d = JSON.parse((await req.text()).slice(0, 600)); } catch (e) { return new Response(null, { status: 400 }); }
+  const k = chaveClique(d, hojeBRT());
+  const n = parseInt(await env.CLIQUES.get(k) || "0", 10) + 1;
+  await env.CLIQUES.put(k, String(n), { expirationTtl: 400 * 86400 });
+  return new Response(null, { status: 204, headers: cors(origem) });
+}
+
+// GET /cliques?dias=30 → totais por loja, por origem e por campanha (post)
+async function relatorio(url, env, origem) {
+  if (!env.CLIQUES) return json({ erro: "KV CLIQUES não vinculado" }, 503, origem);
+  const dias = Math.min(parseInt(url.searchParams.get("dias") || "30", 10) || 30, 400);
+  const desde = new Date(Date.now() - 3 * 3600e3 - (dias - 1) * 86400e3).toISOString().slice(0, 10);
+  const out = { desde, total: 0, por_loja: {}, por_origem: {}, por_campanha: {}, por_dia: {} };
+  let cursor;
+  do {
+    const r = await env.CLIQUES.list({ prefix: "c|", cursor });
+    for (const { name } of r.keys) {
+      const [, dia, loja, s, m, c] = name.split("|");
+      if (dia < desde) continue;
+      const n = parseInt(await env.CLIQUES.get(name) || "0", 10);
+      const soma = (o, k) => (o[k] = (o[k] || 0) + n);
+      out.total += n; soma(out.por_loja, loja); soma(out.por_origem, `${s}/${m}`); soma(out.por_dia, dia);
+      if (c !== "-") soma(out.por_campanha, `${s}/${c}`);
+    }
+    cursor = r.list_complete ? null : r.cursor;
+  } while (cursor);
+  return json(out, 200, origem);
+}
+
 export default {
   async fetch(req, env, ctx) {
     const url = new URL(req.url), origem = req.headers.get("Origin") || "";
     if (req.method === "OPTIONS") return new Response(null, { status: 204, headers: cors(origem) });
     if (url.pathname === "/") return json({ ok: true, servico: "Vydescontos busca ao vivo" }, 200, origem);
+    if (url.pathname === "/clique" && req.method === "POST") return clique(req, env, origem);
+    if (url.pathname === "/cliques" && req.method === "GET") return relatorio(url, env, origem);
     if (url.pathname !== "/buscar" || req.method !== "GET") return json({ erro: "não encontrado" }, 404, origem);
 
     const q = (url.searchParams.get("q") || "").trim().replace(/\s+/g, " ").slice(0, 80);

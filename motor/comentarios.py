@@ -3,7 +3,7 @@
 import json, os, random, sys
 from datetime import datetime, timedelta, timezone
 sys.path.insert(0, os.path.dirname(__file__))
-import ig
+import ig, insta
 
 def _brl(v):
     return "R$ " + f"{v:,.2f}".replace(",", "X").replace(".", ",").replace("X", ".")
@@ -13,18 +13,15 @@ def _gatilho(txt, palavras):
     return any(p in t for p in palavras)
 
 def mensagem(post, cfg):
-    linhas = ["Oi! Aqui estão os links dos achados 👇", ""]
-    for i, o in enumerate(post["ofertas"], 1):
-        linhas += [f"{i}. {o['titulo']} – {_brl(o['preco'])}", o["link"], ""]
-    linhas += ["Os preços mudam rápido, então aproveita! 😉", cfg["aviso_afiliado"]]
-    return "\n".join(linhas)[:990]
+    """Links dos produtos do post + link de busca do tema (insta.mensagem_direct)."""
+    return insta.mensagem_direct(post, cfg)
 
 def rodar():
     os.chdir(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
     if not os.environ.get("IG_TOKEN") or not os.path.exists(ig.POSTS):
         print("Sem token ou sem posts ainda."); return
     cfg = json.load(open("config.json", encoding="utf-8"))
-    posts = json.load(open(ig.POSTS))
+    posts = json.load(open(ig.POSTS, encoding="utf-8"))
     ARQ = "data/comentarios.json"
     feitos = json.load(open(ARQ)) if os.path.exists(ARQ) else {}
     eu = ig.get(ig.conta(), fields="id,username")

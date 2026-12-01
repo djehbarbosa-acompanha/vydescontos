@@ -34,10 +34,7 @@
   "ofertas_por_rodada": 4,
   "dias_sem_repetir": 7,
   "aviso_afiliado": "Link de afiliado: posso receber comissão pelas compras, sem custo a mais para você.",
-  "instagram_hora_minima": 18,
-  "instagram_itens": 5,
   "instagram_chamada": "Achados do dia que valem a pena",
-  "hashtags": "#achadinhos #achados #promoção #ofertas #desconto #vydescontos",
   "campanhas": [
     {
       "nome": "Black Friday",
@@ -50,6 +47,10 @@
         "air fryer",
         "smartwatch",
         "perfume"
+      ],
+      "frase": "Black Friday",
+      "hashtags": [
+        "#blackfriday"
       ]
     },
     {
@@ -62,6 +63,15 @@
         "maquiagem",
         "fone bluetooth",
         "utilidades casa"
+      ],
+      "faixa_max": 150,
+      "frase": "12.12",
+      "busca": "kit presente",
+      "gancho": "12.12: separei {n} ofertas até R$ {teto} que passaram no meu filtro 👇",
+      "hashtags": [
+        "#1212",
+        "#1212shopee",
+        "#promocao"
       ]
     },
     {
@@ -75,6 +85,15 @@
         "kit presente",
         "decoração natal",
         "perfume"
+      ],
+      "faixa_max": 100,
+      "frase": "presentes de Natal",
+      "busca": "presente",
+      "gancho": "Presentes de Natal até R$ {teto}: separei {n} com nota alta e muita venda 👇",
+      "hashtags": [
+        "#presentedenatal",
+        "#natal",
+        "#amigosecreto"
       ]
     },
     {
@@ -87,6 +106,12 @@
         "mochila",
         "estojo",
         "lancheira"
+      ],
+      "frase": "volta às aulas",
+      "busca": "material escolar",
+      "hashtags": [
+        "#voltaasaulas",
+        "#materialescolar"
       ]
     },
     {
@@ -99,6 +124,12 @@
         "semijoia",
         "skincare",
         "bolsa feminina"
+      ],
+      "frase": "presentes para mãe",
+      "busca": "presente",
+      "hashtags": [
+        "#diadasmaes",
+        "#presenteparamae"
       ]
     },
     {
@@ -111,10 +142,15 @@
         "perfume",
         "relógio",
         "kit presente"
+      ],
+      "frase": "presentes para o Dia dos Namorados",
+      "busca": "presente",
+      "hashtags": [
+        "#diadosnamorados",
+        "#presente"
       ]
     }
   ],
-  "cta_comentario": "💬 Comenta LINK que eu te mando todos os links no direct!",
   "palavras_gatilho": [
     "link",
     "links",
@@ -130,8 +166,6 @@
     "Enviado no seu direct 😉",
     "Corre lá no direct que tá lá! 🔥"
   ],
-  "reels_hora_minima": 12,
-  "reels_itens": 4,
   "bloqueio_replicas": {
     "ativo": true,
     "termos": [
@@ -231,5 +265,325 @@
   },
   "lomadee": {
     "canal": "vydescontos"
+  },
+  "instagram_estrategia": {
+    "_leia": "Estratégia do Instagram (dez/2026): levar gente ao site. Código em motor/insta.py.",
+    "bio": "Diga o que procura e o valor: eu comparo Shopee, Mercado Livre, Magalu e Amazon 👇",
+    "link_bio": "https://vydescontos.com.br/busca.html?utm_source=instagram&utm_medium=bio&utm_campaign=bio",
+    "lojas": [
+      "Shopee",
+      "Mercado Livre",
+      "Magalu"
+    ],
+    "faixa_max": 150,
+    "faixas": [
+      30,
+      50,
+      80,
+      100,
+      150
+    ],
+    "faixa_piso": 0.35,
+    "nota_minima": 4.6,
+    "vendas_minimas": 100,
+    "magalu_sem_vendas_ok": true,
+    "desconto_minimo": 15,
+    "desconto_max_sem_historico": 70,
+    "dias_historico_minimo": 14,
+    "carrossel_itens": 5,
+    "reels_itens": 4,
+    "dias_sem_repetir": 14,
+    "horarios": {
+      "reels": 12,
+      "carrossel": 19
+    },
+    "stories": {
+      "09": [
+        "oferta",
+        "oferta"
+      ],
+      "13": [
+        "enquete",
+        "oferta"
+      ],
+      "21": [
+        "buscador"
+      ]
+    },
+    "evitar": [
+      "cerveja",
+      "vinho",
+      "vodka",
+      "whisky",
+      "gin ",
+      "cachaca",
+      "licor",
+      "espumante",
+      "drink",
+      "alcool",
+      "replica",
+      "inspired",
+      "inspirado",
+      "1a linha",
+      "primeira linha",
+      "aaa",
+      "suplemento",
+      "emagrec",
+      "termogenico",
+      "detox",
+      "seca barriga",
+      "capsulas",
+      "cha para"
+    ],
+    "rodizio": {
+      "segunda": "casa",
+      "terca": "educativo",
+      "quarta": "beleza",
+      "quinta": "tecnologia",
+      "sexta": "educativo",
+      "sabado": "moda",
+      "domingo": "mais_vendidos"
+    },
+    "tema_apoio_educativo": "geral",
+    "temas": {
+      "casa": {
+        "nome": "Casa e cozinha",
+        "rotulo": "CASA E COZINHA",
+        "frase": "casa e cozinha",
+        "categorias": [
+          "casa"
+        ],
+        "busca": "cozinha",
+        "gancho": "Separei {n} achados de casa e cozinha até R$ {teto}, todos com nota alta e muita venda 👇",
+        "termos": [
+          "air fryer",
+          "organizador",
+          "garrafa térmica",
+          "pote hermético",
+          "panela",
+          "porta temperos",
+          "tábua de corte",
+          "mop",
+          "jogo de cama",
+          "toalha"
+        ],
+        "hashtags": [
+          "#casaecozinha",
+          "#cozinha",
+          "#utilidadesdomesticas",
+          "#casaorganizada"
+        ],
+        "excluir": [
+          "cães",
+          "cachorro",
+          "gato",
+          "gatos",
+          "pet",
+          "arranhador",
+          "ração",
+          "natal",
+          "balão",
+          "bexiga",
+          "black friday",
+          "festa",
+          "ano novo"
+        ],
+        "incluir": [
+          "cozinha",
+          "panela",
+          "frigideira",
+          "pote",
+          "garrafa",
+          "organizador",
+          "tapete",
+          "toalha",
+          "lençol",
+          "edredom",
+          "travesseiro",
+          "cortina",
+          "utensílio",
+          "tábua",
+          "faca",
+          "copo",
+          "xícara",
+          "caneca",
+          "escorredor",
+          "prateleira",
+          "cabide",
+          "air fryer",
+          "fritadeira",
+          "mop",
+          "vassoura",
+          "lixeira",
+          "luminária",
+          "porta",
+          "jarra",
+          "assadeira",
+          "forma",
+          "banheiro",
+          "box",
+          "varão",
+          "cesto",
+          "colcha",
+          "almofada",
+          "marmita",
+          "talher",
+          "pano"
+        ]
+      },
+      "beleza": {
+        "nome": "Beleza",
+        "rotulo": "BELEZA",
+        "frase": "beleza",
+        "categorias": [
+          "beleza"
+        ],
+        "busca": "maquiagem",
+        "gancho": "Separei {n} achados de beleza até R$ {teto}, todos com nota alta e muita venda 👇",
+        "termos": [
+          "perfume",
+          "sérum",
+          "protetor solar",
+          "maquiagem",
+          "escova secadora",
+          "hidratante",
+          "batom",
+          "máscara de cílios",
+          "chapinha"
+        ],
+        "hashtags": [
+          "#beleza",
+          "#skincare",
+          "#maquiagem",
+          "#achadinhosdebeleza"
+        ]
+      },
+      "tecnologia": {
+        "nome": "Tecnologia",
+        "rotulo": "TECNOLOGIA",
+        "frase": "tecnologia",
+        "categorias": [
+          "tech"
+        ],
+        "busca": "fone bluetooth",
+        "gancho": "Separei {n} achados de tecnologia até R$ {teto}, todos com nota alta e muita venda 👇",
+        "termos": [
+          "fone bluetooth",
+          "smartwatch",
+          "caixa de som",
+          "carregador",
+          "power bank",
+          "mouse",
+          "suporte celular",
+          "ring light",
+          "lâmpada"
+        ],
+        "hashtags": [
+          "#tecnologia",
+          "#eletronicos",
+          "#gadgets",
+          "#achadinhostech"
+        ],
+        "excluir": [
+          "natal",
+          "cortina",
+          "pisca"
+        ]
+      },
+      "moda": {
+        "nome": "Moda",
+        "rotulo": "MODA",
+        "frase": "moda",
+        "categorias": [
+          "moda"
+        ],
+        "busca": "tênis",
+        "gancho": "Separei {n} achados de moda até R$ {teto}, todos com nota alta e muita venda 👇",
+        "termos": [
+          "tênis",
+          "bolsa",
+          "vestido",
+          "óculos de sol",
+          "relógio",
+          "conjunto feminino",
+          "camiseta",
+          "chinelo"
+        ],
+        "hashtags": [
+          "#moda",
+          "#modafeminina",
+          "#lookdodia",
+          "#achadinhosdemoda"
+        ]
+      },
+      "mais_vendidos": {
+        "nome": "Mais vendidos",
+        "rotulo": "MAIS VENDIDOS",
+        "frase": "mais vendidos",
+        "categorias": [],
+        "ordem": "vendas",
+        "busca": "",
+        "gancho": "Os {n} mais vendidos até R$ {teto} que passaram pelo meu filtro 👇",
+        "termos": [
+          "fone bluetooth",
+          "organizador",
+          "garrafa térmica",
+          "perfume",
+          "tênis",
+          "carregador",
+          "hidratante",
+          "air fryer"
+        ],
+        "hashtags": [
+          "#maisvendidos",
+          "#achadinhosshopee",
+          "#compras"
+        ]
+      },
+      "geral": {
+        "nome": "Achados",
+        "rotulo": "ACHADOS",
+        "frase": "achados",
+        "categorias": [],
+        "busca": "",
+        "termos": [
+          "fone bluetooth",
+          "organizador",
+          "perfume",
+          "garrafa térmica",
+          "tênis",
+          "air fryer",
+          "smartwatch",
+          "hidratante",
+          "bolsa",
+          "panela"
+        ],
+        "hashtags": [
+          "#achadinhosshopee",
+          "#compras",
+          "#dicasdecompras"
+        ]
+      },
+      "educativo": {
+        "nome": "Educativo",
+        "rotulo": "GUIA",
+        "hashtags": [
+          "#dicasdecompras",
+          "#comprasonline",
+          "#economia",
+          "#compraconsciente"
+        ]
+      }
+    },
+    "hashtags_fixas": [
+      "#vydescontos",
+      "#achadinhos",
+      "#ofertas"
+    ],
+    "chamada_comentario": "💬 Comenta LINK que eu te mando no direct",
+    "chamada_bio": "🔎 Procure qualquer coisa no link da bio",
+    "chamada_educativo": "No link da bio eu comparo Shopee, Mercado Livre, Magalu e Amazon numa busca só.",
+    "direct_busca": "Não era isso? Busca aqui que eu comparo nas lojas:",
+    "aviso": "Link de afiliado: posso receber comissão, sem custo a mais para você. Preço do momento da publicação; pode mudar na loja."
   }
 }

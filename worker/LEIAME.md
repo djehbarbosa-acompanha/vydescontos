@@ -22,6 +22,16 @@ O Worker existe para **guardar as chaves**: elas ficam no Cloudflare, nunca no s
 - Teste: `https://vydescontos-busca.djehbarbosa.workers.dev/buscar?q=air fryer` deve mostrar
   `"fontes":{"Shopee":"ok","Lomadee":"ok"}`.
 
+## Cliques em "Ver na loja" (desde 01/12/2026)
+O site (`docs/clique.js`) avisa o Worker a cada clique para uma loja: `POST /clique` com loja + origem (utm_source/medium/campaign).
+Nada pessoal é guardado. Relatório: `https://vydescontos-busca.djehbarbosa.workers.dev/cliques?dias=30`
+(totais por loja, origem, campanha/post e dia).
+Para ligar (uma vez, no painel da Cloudflare):
+1. Workers e Pages → KV → Criar namespace `vydescontos-cliques`.
+2. Worker `vydescontos-busca` → Configurações → Vinculações → Adicionar → Namespace KV: nome da variável `CLIQUES`, namespace `vydescontos-cliques`.
+3. Editar código → colar o `worker/busca.js` novo → Implantar.
+Sem o KV, o `/clique` só responde 204 e não conta nada (o site não quebra).
+
 ## Quando mexer
 - Mudou `bloqueio_replicas` no `config.json` → atualizar a lista `BLOQ` em `busca.js` e reimplantar.
 - Teste sem chaves reais: `node worker/teste.mjs`.

@@ -1,0 +1,30 @@
+name: Stories do Instagram
+# A API do Instagram não põe figurinha de link: o motor manda a arte + o link para o Telegram da Djeh.
+on:
+  schedule:
+    - cron: "3 12 * * *"   # 9h03 (Brasília)
+    - cron: "3 16 * * *"   # 13h03
+    - cron: "3 0 * * *"    # 21h03
+  workflow_dispatch: {}
+concurrency: { group: vydescontos, cancel-in-progress: false }
+permissions:
+  contents: write
+jobs:
+  stories:
+    runs-on: ubuntu-latest
+    env:
+      TELEGRAM_TOKEN: ${{ secrets.TELEGRAM_TOKEN }}
+      TELEGRAM_MEU_CHAT: ${{ secrets.TELEGRAM_MEU_CHAT }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - run: |
+          pip install -q pillow
+          sudo apt-get update -qq && sudo apt-get install -y -qq fonts-inter fonts-jetbrains-mono
+      - run: python motor/stories.py
+      - run: |
+          git config user.name "motor-ofertas"
+          git config user.email "motor@users.noreply.github.com"
+          git add data
+          git diff --cached --quiet || (git commit -q -m "Stories enviados" && git pull --rebase -q && git push)
