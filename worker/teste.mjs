@@ -1,7 +1,7 @@
 // Teste do Worker sem chaves reais: simula as respostas da Shopee e da Lomadee.
 // Rodar: node worker/teste.mjs
 import assert from "node:assert/strict";
-import w, { chaveClique, assinaturaShopee, bloqueado, linkLomadee, categoria, lojaDoLink } from "./busca.js";
+import w, { passouDoLimite, chaveClique, assinaturaShopee, bloqueado, linkLomadee, categoria, lojaDoLink } from "./busca.js";
 assert.equal(lojaDoLink("https://www.magazinemateus.com.br/kit/p"), "magazinemateus.com.br");
 
 // assinatura igual à do motor/shopee.py: sha256(app_id + ts + payload + secret)
@@ -58,14 +58,14 @@ assert.match(auth, /^SHA256 Credential=123, Timestamp=\d+, Signature=[0-9a-f]{64
 assert.ok(!auth.includes("abc"));
 
 // sem chaves: responde 502 dizendo o que falta, sem quebrar
-const r2 = await w.fetch(new Request("https://x.workers.dev/buscar?q=fone"), {}, ctx);
+const r2 = await w.fetch(new Request("https://x.workers.dev/buscar?q=fone", { headers: { Origin: "https://vydescontos.com.br" } }), {}, ctx);
 assert.equal(r2.status, 502);
 assert.deepEqual((await r2.json()).fontes, { Shopee: "sem chave", Lomadee: "sem chave" });
 
 // uma loja caindo não derruba a outra
 globalThis.fetch = async (url) => String(url).includes("shopee") ? Promise.reject(new Error("System Error 10000"))
   : new Response(JSON.stringify({ data: [] }));
-const d3 = await (await w.fetch(new Request("https://x.workers.dev/buscar?q=fone"), env, ctx)).json();
+const d3 = await (await w.fetch(new Request("https://x.workers.dev/buscar?q=fone", { headers: { Origin: "https://vydescontos.com.br" } }), env, ctx)).json();
 assert.deepEqual(d3.fontes, { Shopee: "erro", Lomadee: "ok" });
 
 // "System Error 10000" na 1ª tentativa e sucesso na 2ª
@@ -76,11 +76,24 @@ globalThis.fetch = async (url) => {
   if (vezes === 1) return new Response(JSON.stringify({ errors: [{ message: "error [10000]: System Error", extensions: { code: 10000 } }] }));
   return new Response(JSON.stringify({ data: { productOfferV2: { nodes: [] } } }));
 };
-const d5 = await (await w.fetch(new Request("https://x.workers.dev/buscar?q=fone"), env, ctx)).json();
+const d5 = await (await w.fetch(new Request("https://x.workers.dev/buscar?q=fone", { headers: { Origin: "https://vydescontos.com.br" } }), env, ctx)).json();
 assert.equal(d5.fontes.Shopee, "ok"); assert.equal(vezes, 2);
 
-const r4 = await w.fetch(new Request("https://x.workers.dev/buscar?q=a"), env, ctx);
+const r4 = await w.fetch(new Request("https://x.workers.dev/buscar?q=a", { headers: { Origin: "https://vydescontos.com.br" } }), env, ctx);
 assert.equal(r4.status, 400);
+
+// sem Origin do site (curl, outro site): 403
+const r6 = await w.fetch(new Request("https://x.workers.dev/buscar?q=fone"), env, ctx);
+assert.equal(r6.status, 403);
+// relatório de cliques só com a chave
+const r7 = await w.fetch(new Request("https://x.workers.dev/cliques"), { ...env, RELATORIO_CHAVE: "x".repeat(20) }, ctx);
+assert.equal(r7.status, 401);
+// limite por minuto
+let bloq = false;
+for (let i = 0; i < 31; i++) bloq = passouDoLimite("1.2.3.4", "/buscar", 1000);
+assert.equal(bloq, true);
+assert.equal(passouDoLimite("1.2.3.4", "/buscar", 61000), false); // minuto seguinte libera
+assert.equal(passouDoLimite("5.6.7.8", "/buscar", 1000), false);
 
 console.log("Worker: todos os testes passaram");
 
@@ -89,7 +102,7 @@ assert.equal(chaveClique({ l: "Shopee", s: "instagram", m: "story", c: "st202612
 assert.equal(chaveClique({ l: "<script>", s: "" }, "2026-12-02"), "c|2026-12-02|outra|-|-|-");
 {
   const kv = new Map();
-  const env2 = { ...env, CLIQUES: { get: async (k) => kv.get(k) ?? null, put: async (k, v) => kv.set(k, v),
+  const env2 = { ...env, RELATORIO_CHAVE: "chave-de-teste-123456", CLIQUES: { get: async (k) => kv.get(k) ?? null, put: async (k, v) => kv.set(k, v),
     list: async ({ prefix }) => ({ keys: [...kv.keys()].filter((k) => k.startsWith(prefix)).map((name) => ({ name })), list_complete: true }) } };
   const post = () => new Request("https://w/clique", { method: "POST", headers: { Origin: "https://vydescontos.com.br" },
     body: JSON.stringify({ l: "Mercado Livre", s: "instagram", m: "direct", c: "car20261207" }) });
@@ -97,7 +110,7 @@ assert.equal(chaveClique({ l: "<script>", s: "" }, "2026-12-02"), "c|2026-12-02|
   await w.fetch(post(), env2, ctx);
   const fora = new Request("https://w/clique", { method: "POST", headers: { Origin: "https://outro.com" }, body: "{}" });
   await w.fetch(fora, env2, ctx);
-  const rel = await (await w.fetch(new Request("https://w/cliques?dias=7"), env2, ctx)).json();
+  const rel = await (await w.fetch(new Request("https://w/cliques?dias=7&chave=chave-de-teste-123456"), env2, ctx)).json();
   assert.equal(rel.total, 2); assert.equal(rel.por_loja["Mercado Livre"], 2); assert.equal(rel.por_campanha["instagram/car20261207"], 2);
   console.log("cliques: ok");
 }

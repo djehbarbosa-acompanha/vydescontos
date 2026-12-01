@@ -96,6 +96,8 @@ PAGINA = r'''<!doctype html><html lang="pt-BR"><head><meta charset="utf-8">
 <meta property="og:title" content="Vydescontos · Só oferta com desconto real"><meta property="og:description" content="Até -__MAIOR__% hoje. Ofertas da Shopee, Mercado Livre, Magalu e Amazon filtradas por nota, vendas e preço, atualizadas 3x ao dia."><meta property="og:site_name" content="Vydescontos"><meta property="og:type" content="website"><meta property="og:locale" content="pt_BR">
 <meta property="og:image" content="https://vydescontos.com.br/og.jpg?v=__VER__"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image"><meta property="og:url" content="https://vydescontos.com.br/">
 <meta name="theme-color" content="#070b10"><meta name="lomadee" content="2324685" /><link rel="icon" href="__LOGO__">
+<link rel="canonical" href="https://vydescontos.com.br/">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Organization","name":"Vydescontos","url":"https://vydescontos.com.br/","logo":"https://vydescontos.com.br/marca/logo-vy.jpg","sameAs":["https://www.instagram.com/vydescontos/"]}</script>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
 <style>
@@ -249,7 +251,7 @@ footer .wrap{display:flex;gap:20px;justify-content:space-between;flex-wrap:wrap}
 </main>
 
 <footer><div class="wrap"><div><b style="color:var(--tx)">Vydescontos</b> © __ANO__ · Ofertas monitoradas automaticamente.</div>
-<div style="max-width:640px">__AVISO__ Preços, cupons e estoque são definidos pelas lojas e podem mudar a qualquer momento.</div></div></footer>
+<div style="max-width:640px">__AVISO__ Preços, cupons e estoque são definidos pelas lojas e podem mudar a qualquer momento.<br><a href="/sobre.html" style="color:inherit">Como funciona</a> · <a href="/privacidade.html" style="color:inherit">Privacidade</a> · <a href="/termos.html" style="color:inherit">Termos de uso</a></div></div></footer>
 <div class="toast" id="toast"></div>
 
 <script>

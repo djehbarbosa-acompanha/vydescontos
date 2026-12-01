@@ -254,14 +254,41 @@ async function relatorio(url, env, origem) {
   return json(out, 200, origem);
 }
 
+// ---------- travas ----------
+// Limite por IP e por minuto (memória da instância: barra robôs e abuso; não é contabilidade exata).
+const LIMITES = { "/buscar": 30, "/clique": 60 };
+const janela = new Map();
+export function passouDoLimite(ip, rota, agora = Date.now()) {
+  const max = LIMITES[rota];
+  if (!max || !ip) return false;
+  const min = Math.floor(agora / 60000), k = `${rota}|${ip}`;
+  const v = janela.get(k);
+  if (!v || v.min !== min) { janela.set(k, { min, n: 1 }); if (janela.size > 5000) janela.clear(); return false; }
+  v.n++;
+  return v.n > max;
+}
+
+// Relatório de cliques só com a chave (Secret RELATORIO_CHAVE no Worker, criado pela Djeh).
+function chaveOk(url, env) {
+  const k = (env.RELATORIO_CHAVE || "").trim();
+  return k.length >= 16 && url.searchParams.get("chave") === k;
+}
+
 export default {
   async fetch(req, env, ctx) {
     const url = new URL(req.url), origem = req.headers.get("Origin") || "";
     if (req.method === "OPTIONS") return new Response(null, { status: 204, headers: cors(origem) });
     if (url.pathname === "/") return json({ ok: true, servico: "Vydescontos busca ao vivo" }, 200, origem);
+    const ip = req.headers.get("CF-Connecting-IP") || "";
+    if (passouDoLimite(ip, url.pathname)) return json({ erro: "muitas buscas seguidas; tente em 1 minuto" }, 429, origem, { "Retry-After": "60" });
     if (url.pathname === "/clique" && req.method === "POST") return clique(req, env, origem);
-    if (url.pathname === "/cliques" && req.method === "GET") return relatorio(url, env, origem);
+    if (url.pathname === "/cliques" && req.method === "GET") {
+      if (!chaveOk(url, env)) return json({ erro: "acesso restrito" }, 401, origem);
+      return relatorio(url, env, origem);
+    }
     if (url.pathname !== "/buscar" || req.method !== "GET") return json({ erro: "não encontrado" }, 404, origem);
+    // só o próprio site usa a busca (o navegador manda o Origin; outros sites e robôs ficam de fora)
+    if (!ORIGENS.includes(origem)) return json({ erro: "uso permitido só pelo site vydescontos.com.br" }, 403, origem);
 
     const q = (url.searchParams.get("q") || "").trim().replace(/\s+/g, " ").slice(0, 80);
     if (q.length < 2) return json({ erro: "busca muito curta" }, 400, origem);

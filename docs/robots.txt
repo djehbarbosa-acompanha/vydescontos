@@ -1,0 +1,12 @@
+# Vydescontos
+User-agent: *
+Allow: /
+# páginas de apoio, artes e vídeos (não são páginas para o Google)
+Disallow: /ponte.html
+Disallow: /posts.html
+Disallow: /logo.html
+Disallow: /cards/
+Disallow: /reels/
+Disallow: /ig/
+
+Sitemap: https://vydescontos.com.br/sitemap.xml
