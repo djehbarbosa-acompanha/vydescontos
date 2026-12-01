@@ -32,7 +32,7 @@ def main():
     rl = insta.montar_reels(itens, cfg, hoje, ids, termos)
     if rl:
         if not a.sem_video:
-            reels.video(rl, f"{S}/reels.mp4")
+            reels.video(rl, f"{S}/reels.mp4", insta.estrategia(cfg).get("jingle"))
         reg = insta.registro(rl)
         textos += ["===== REELS 12h — legenda =====", insta.legenda(cfg, rl), "",
                    "===== Direct de quem comentar LINK no Reels =====", insta.mensagem_direct(reg, cfg), ""]

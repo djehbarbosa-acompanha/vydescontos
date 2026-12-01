@@ -28,6 +28,7 @@ motor/                  Python 3.12, roda no GitHub Actions (só depende de pill
   insta.py              estratégia do Instagram: tema do dia, faixa de preço, seleção, legendas, UTM, direct
   artes.py              artes do Instagram (visual do site: escuro, ciano→verde), feed 1080x1350 e vertical 1080x1920
   reels.py              Reels "Procurei X até R$ Y" (12h) → docs/reels/ + data/reels_post.json
+  jingle.py             música própria do Reels (sintetizada, presa às trocas de tela)
   ig_post.py            carrossel temático ou educativo (19h) → docs/ig/AAAA-MM-DD/ + data/carrossel_post.json
   educativos.json       conteúdo dos educativos (terça e sexta)
   stories.py            stories 9h/13h/21h e pedidos "busca …" → artes + link no Telegram da Djeh
@@ -83,6 +84,8 @@ O motor faz commit em `data/` e `docs/`: sempre `git pull --rebase` antes de dar
 Objetivo: levar gente ao site e fazer clicar numa oferta (métrica = cliques, não curtidas). Regras em `config.json → instagram_estrategia`.
 - **Bio:** link `busca.html?utm_source=instagram&utm_medium=bio` (texto em `instagram_estrategia.bio`; a Djeh troca no app).
 - **Reels 12h:** "Procurei X até R$ Y nas 4 lojas e achei isso" (mesma busca do site), 3–4 achados, fecha com "Busca o seu no link da bio".
+  Música: jingle próprio gerado por `motor/jingle.py` (variante em `instagram_estrategia.jingle`, padrão "vitrine": piano elétrico suave,
+  batida leve que entra com a digitação e "plim" de sininho em cada troca de tela). Nunca usar música de terceiros.
 - **Feed 19h:** carrossel temático (capa "TEMA · ATÉ R$ Y", 5 produtos, último slide fixo do buscador). Terça e sexta: educativo.
 - **Stories 9h/13h/21h:** a API não põe figurinha de link nem enquete → arte + link vão para o Telegram da Djeh (TELEGRAM_MEU_CHAT) e ela posta.
   Resposta da enquete: ela manda ao robô "busca air fryer até 300" e recebe a arte com o link (lido a cada 15 min).

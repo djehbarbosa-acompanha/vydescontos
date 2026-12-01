@@ -19,7 +19,7 @@ def _ffmpeg():
     return imageio_ffmpeg.get_ffmpeg_exe()
 
 
-def video(post, saida):
+def video(post, saida, variante=None):
     tmp = tempfile.mkdtemp(prefix="reels"); telas = []
 
     def q(nome, dur):
@@ -31,11 +31,18 @@ def video(post, saida):
     passos = [consulta[:k] for k in range(3, len(consulta) + 1, max(1, len(consulta) // 6))]
     if passos[-1] != consulta:
         passos.append(consulta)
+    cenas, teclas = [(0.0, "intro")], []
     for k, parcial in enumerate(passos):
+        teclas.append(sum(d for _, d in telas))
+        if k == 0:
+            cenas.append((teclas[0], "digitacao"))
         artes.reels_busca(post, parcial, q(f"b{k}.jpg", 0.18))
+    cenas.append((sum(d for _, d in telas), "groove"))
     artes.reels_busca(post, consulta, q("b_res.jpg", 2.2), mostrar_resultados=True)
     for k, it in enumerate(post["itens"], 1):
+        cenas.append((sum(d for _, d in telas), "groove"))
         artes.reels_item(post, it, k, q(f"i{k}.jpg", 2.8))
+    cenas.append((sum(d for _, d in telas), "fim"))
     artes.reels_fim(q("fim.jpg", 3.0))
     lista = os.path.join(tmp, "lista.txt")
     with open(lista, "w") as f:
@@ -43,10 +50,15 @@ def video(post, saida):
             f.write(f"file '{p}'\nduration {dur}\n")
         f.write(f"file '{telas[-1][0]}'\n")
     os.makedirs(os.path.dirname(saida) or ".", exist_ok=True)
-    subprocess.run([_ffmpeg(), "-y", "-loglevel", "error", "-f", "concat", "-safe", "0", "-i", lista,
-                    "-f", "lavfi", "-i", "anullsrc=r=44100:cl=stereo",
+    total = sum(d for _, d in telas)
+    if variante:  # jingle próprio do Vydescontos, no tamanho exato do vídeo
+        import jingle
+        audio = ["-i", jingle.salvar(jingle.gerar(variante, total, cenas, teclas), os.path.join(tmp, "jingle.wav"))]
+    else:
+        audio = ["-f", "lavfi", "-i", "anullsrc=r=44100:cl=stereo"]
+    subprocess.run([_ffmpeg(), "-y", "-loglevel", "error", "-f", "concat", "-safe", "0", "-i", lista, *audio,
                     "-vf", "fps=30,format=yuv420p", "-c:v", "libx264", "-preset", "veryfast", "-crf", "23",
-                    "-c:a", "aac", "-shortest", "-movflags", "+faststart", saida], check=True)
+                    "-c:a", "aac", "-b:a", "160k", "-ac", "2", "-t", f"{total:.2f}", "-shortest", "-movflags", "+faststart", saida], check=True)
     shutil.rmtree(tmp, ignore_errors=True)
     return saida
 
@@ -75,7 +87,7 @@ def gerar(cfg, dia):
     if not post:
         print("Reels: nenhuma busca com 3 achados hoje."); return None
     saida = f"docs/reels/{dia.isoformat()}.mp4"
-    video(post, saida)
+    video(post, saida, insta.estrategia(cfg).get("jingle"))
     reg = insta.registro(post); reg.update({"termo": post["termo"], "data_post": dia.isoformat(),
                                              "legenda": insta.legenda(cfg, post), "video": saida})
     json.dump(reg, open(POST, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
