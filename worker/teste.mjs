@@ -1,7 +1,8 @@
 // Teste do Worker sem chaves reais: simula as respostas da Shopee e da Lomadee.
 // Rodar: node worker/teste.mjs
 import assert from "node:assert/strict";
-import w, { assinaturaShopee, bloqueado, linkLomadee, categoria } from "./busca.js";
+import w, { assinaturaShopee, bloqueado, linkLomadee, categoria, lojaDoLink } from "./busca.js";
+assert.equal(lojaDoLink("https://www.magazinemateus.com.br/kit/p"), "magazinemateus.com.br");
 
 // assinatura igual à do motor/shopee.py: sha256(app_id + ts + payload + secret)
 // (valor conferido com hashlib.sha256(b"12{}s") no Python)
@@ -21,14 +22,17 @@ globalThis.fetch = async (url, op = {}) => {
   pedidos.push({ url: String(url), op });
   if (String(url).includes("shopee")) {
     return new Response(JSON.stringify({ data: { productOfferV2: { nodes: [
-      { itemId: 1, shopId: 9, productName: "Kit Teclado e Mouse Sem Fio", priceMin: "79.90", priceDiscountRate: 30, imageUrl: "i1", offerLink: "https://s.shopee.com.br/a", shopName: "Tech", sales: 5000, ratingStar: 4.8 },
-      { itemId: 2, shopId: 9, productName: "Kit Teclado Mouse nota baixa", priceMin: "50", priceDiscountRate: 0, imageUrl: "i2", offerLink: "https://s.shopee.com.br/b", shopName: "X", sales: 9000, ratingStar: 3.9 },
-      { itemId: 3, shopId: 393802109, productName: "Colar Vyra", priceMin: "39.9", priceDiscountRate: 0, imageUrl: "i3", offerLink: "https://s.shopee.com.br/afiliado", productLink: "https://shopee.com.br/vyra/3", shopName: "Vyra", sales: 3, ratingStar: 0 },
+      { itemId: 1, productLink: "https://shopee.com.br/product/9/1", productName: "Kit Teclado e Mouse Sem Fio", priceMin: "79.90", priceDiscountRate: 30, imageUrl: "i1", offerLink: "https://s.shopee.com.br/a", shopName: "Tech", sales: 5000, ratingStar: 4.8 },
+      { itemId: 2, productLink: "https://shopee.com.br/product/9/2", productName: "Kit Teclado Mouse nota baixa", priceMin: "50", priceDiscountRate: 0, imageUrl: "i2", offerLink: "https://s.shopee.com.br/b", shopName: "X", sales: 9000, ratingStar: 3.9 },
+      { itemId: 3, shopName: "Vyra Semijoias", productName: "Colar Vyra", priceMin: "39.9", priceDiscountRate: 0, imageUrl: "i3", offerLink: "https://s.shopee.com.br/afiliado", productLink: "https://shopee.com.br/product/393802109/3", sales: 3, ratingStar: 0 },
     ] } } }));
   }
   return new Response(JSON.stringify({ count: 1, data: [
-    { id: "L1", name: "Combo Teclado e Mouse USB", url: "https://www.kabum.com.br/p/1", store: { name: "KaBuM!" },
-      options: [{ pricing: [{ price: 8990, listPrice: 12990 }], images: [{ url: "img" }] }] },
+    { id: "L1", available: true, name: "Combo Teclado e Mouse USB", url: "https://www.kabum.com.br/p/1", images: [{ url: "img" }],
+      options: [{ id: "o1", images: null, pricing: [{ price: 89.9, listPrice: 129.9 }] }] },
+    { id: "L1", available: true, name: "Combo Teclado e Mouse USB", url: "https://www.kabum.com.br/p/1", images: [{ url: "img" }],
+      options: [{ id: "o1", images: null, pricing: [{ price: 89.9, listPrice: 129.9 }] }] },
+    { id: "L2", available: false, name: "Teclado esgotado", url: "https://www.kabum.com.br/p/2", options: [{ pricing: [{ price: 10 }] }] },
   ] }));
 };
 
@@ -42,10 +46,10 @@ assert.deepEqual(d.fontes, { Shopee: "ok", Lomadee: "ok" });
 const ids = d.itens.map((x) => x.i);
 assert.deepEqual(ids, ["shopee-1", "casa-3", "lomadee-L1"]);
 const vyra = d.itens.find((x) => x.i === "casa-3");
-assert.equal(vyra.u, "https://shopee.com.br/vyra/3"); // sem afiliada
+assert.equal(vyra.u, "https://shopee.com.br/product/393802109/3"); // sem afiliada
 assert.equal(vyra.l, "Vyra Semijoias");
 const lom = d.itens.find((x) => x.i === "lomadee-L1");
-assert.equal(lom.p, 89.9); assert.equal(lom.a, 129.9); assert.equal(lom.d, 31); assert.equal(lom.l, "KaBuM!");
+assert.equal(lom.p, 89.9); assert.equal(lom.a, 129.9); assert.equal(lom.d, 31); assert.equal(lom.l, "kabum.com.br"); assert.equal(lom.img, "img");
 const sh = d.itens.find((x) => x.i === "shopee-1");
 assert.equal(sh.a, 114.14); assert.equal(sh.c, "tech");
 // cabeçalho de autorização no formato da Shopee, sem vazar o secret
@@ -63,6 +67,17 @@ globalThis.fetch = async (url) => String(url).includes("shopee") ? Promise.rejec
   : new Response(JSON.stringify({ data: [] }));
 const d3 = await (await w.fetch(new Request("https://x.workers.dev/buscar?q=fone"), env, ctx)).json();
 assert.deepEqual(d3.fontes, { Shopee: "erro", Lomadee: "ok" });
+
+// "System Error 10000" na 1ª tentativa e sucesso na 2ª
+let vezes = 0;
+globalThis.fetch = async (url) => {
+  if (!String(url).includes("shopee")) return new Response(JSON.stringify({ data: [] }));
+  vezes++;
+  if (vezes === 1) return new Response(JSON.stringify({ errors: [{ message: "error [10000]: System Error", extensions: { code: 10000 } }] }));
+  return new Response(JSON.stringify({ data: { productOfferV2: { nodes: [] } } }));
+};
+const d5 = await (await w.fetch(new Request("https://x.workers.dev/buscar?q=fone"), env, ctx)).json();
+assert.equal(d5.fontes.Shopee, "ok"); assert.equal(vezes, 2);
 
 const r4 = await w.fetch(new Request("https://x.workers.dev/buscar?q=a"), env, ctx);
 assert.equal(r4.status, 400);

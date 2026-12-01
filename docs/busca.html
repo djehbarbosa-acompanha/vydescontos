@@ -97,7 +97,7 @@ footer{border-top:1px solid var(--bd);margin-top:50px;padding:26px 0 40px;color:
 <script>
 // Busca ao vivo (Cloudflare Worker, pasta worker/). Vazio = só o catálogo diário.
 // Depois de publicar o Worker, colar aqui o endereço, ex.: "https://vydescontos-busca.SEU-USUARIO.workers.dev"
-const API="";
+const API="https://vydescontos-busca.djehbarbosa.workers.dev";
 const EXEMPLOS=["fone bluetooth até 150","air fryer","perfume feminino até 200","tênis masculino","creatina","smart tv","presente de natal até 100","organizador"];
 const SIN={fone:["fones","headphone","headset","earbuds","auricular"],celular:["smartphone"],smartphone:["celular"],tv:["televisao","televisor"],televisao:["tv"],notebook:["laptop"],tenis:["sneaker"],geladeira:["refrigerador"],relogio:["smartwatch"],garrafa:["squeeze"],bolsa:["mochila"],presente:["kit"],perfume:["colonia","fragrancia","eau"],airfryer:["air","fryer","fritadeira"],fritadeira:["air","fryer"]};
 const PARE=new Set("de da do das dos para pra pro com sem a o as os um uma uns umas e ou em no na nos nas que quero queria preciso procuro procurando busco algum alguma bom boa barato barata baratos baratas melhor melhores por favor tipo coisa me eu".split(" "));
@@ -126,13 +126,24 @@ function idx1(it){it._w=norm(it.t).split(/[^a-z0-9]+/).filter(Boolean).map(raiz)
 function idx(){CAT.itens.forEach(idx1)}
 function casa(w,ws){return ws.some(x=>x===w||(w.length>=4&&x.startsWith(w))||(x.length>=4&&w.startsWith(x)))}
 function bate(w,it){if(casa(w,it._w))return 1;const s=SIN[w];if(s&&s.some(x=>casa(raiz(x),it._w)))return .8;return 0}
+// "forma de silicone PARA fritadeira air fryer" é acessório: a palavra buscada só aparece depois do "para".
+// Se a própria busca tem "para" (ex.: "capa para iphone"), não rebaixa nada.
+const ACESS=/(^|[^a-z])(para|pra|p\/|compativel|ideal para)\s/;
+function acessorio(it,pal,q){
+  if(!pal.length||ACESS.test(" "+norm(q)+" "))return false;
+  const t=" "+norm(it.t);const m=t.match(ACESS);if(!m)return false;
+  const w=it._w.find(x=>casa(pal[0],[x]));if(!w)return false;
+  const re=new RegExp("(^|[^a-z0-9])"+w);const pw=t.search(re);
+  return pw>m.index}
+// o produto principal costuma vir no começo do título ("Fritadeira Air Fryer 4L…"); acessório vem depois ("Forma de silicone … air fryer")
+function inicio(it,pal){const k=it._w.findIndex(x=>casa(pal[0],[x]));return k>=0&&k<=2?2:0}
 function q100(it){return (it.n||0)/5*1.2+Math.log10((it.v||0)+1)*.45+Math.min(it.d||0,70)/60+(it.m&&it.p&&it.p<=it.m&&it.h>=5?.5:0)}
 function buscar(q){
   const e=entender(q); ULT=q;
   let base=CAT.itens.concat(EXTRA).filter(it=>(e.max==null||(it.p>0&&it.p<=e.max))&&(e.min==null||(it.p>0&&it.p>=e.min)));
   let res=[];
   if(e.pal.length){
-    for(const it of base){let s=0,ok=0;for(const w of e.pal){const b=bate(w,it);if(b){ok++;s+=b}}if(ok===e.pal.length)res.push([it,s*3+q100(it)])}
+    for(const it of base){let s=0,ok=0;for(const w of e.pal){const b=bate(w,it);if(b){ok++;s+=b}}if(ok===e.pal.length)res.push([it,s*3+q100(it)+inicio(it,e.pal)-(acessorio(it,e.pal,q)?4:0)])}
     if(!res.length&&e.pal.length>1){for(const it of base){let s=0,ok=0;for(const w of e.pal){const b=bate(w,it);if(b){ok++;s+=b}}if(ok>=Math.ceil(e.pal.length/2))res.push([it,s*2+q100(it)])}}
   } else res=base.map(it=>[it,q100(it)]);
   res.sort((a,b)=>b[1]-a[1]);
@@ -158,7 +169,9 @@ function render(e){
   const r=filtrados();shown=0;
   if(!R.length){$("#area").innerHTML=`${STATUS?`<div class="status">${STATUS}</div>`:""}<div class="vazio">Nada encontrado para “${esc(ULT)}”${e&&e.max?` até ${brl(e.max)}`:""}.<br>Tente uma palavra mais simples ou aumente o valor máximo.</div>`;return}
   const cont={};R.forEach(x=>cont[x.l]=(cont[x.l]||0)+1);
-  const top=R.slice(0,40),compra=top.filter(x=>x.p>0);
+  const top=R.slice(0,40),pal=entender(ULT).pal;
+  // "mais barato": entre os mais relevantes e, se houver, só os que são o produto em si (título começa com a busca)
+  let compra=R.slice(0,15).filter(x=>x.p>0);const principal=compra.filter(x=>pal.length&&inicio(x,pal));if(principal.length)compra=principal;
   const barato=compra.length?compra.reduce((a,b)=>b.p<a.p?b:a):null;
   const vendido=top.reduce((a,b)=>(b.v||0)>(a.v||0)?b:a);
   const nota=top.filter(x=>x.v>=100).reduce((a,b)=>((b.n||0)>(a.n||0)?b:a),top[0]);

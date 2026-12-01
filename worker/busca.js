@@ -23,6 +23,7 @@ const ORIGENS = [
 
 const CACHE_SEG = 30 * 60; // mesma busca em 30 min sai do cache (poupa a API)
 const POR_LOJA = 40;
+const POR_LOJA_SHOPEE = 50; // igual ao catálogo
 
 // Mesmo critério do catálogo (config.json: busca_nota_minima / busca_vendas_minimas)
 const NOTA_MIN = 4.5;
@@ -107,25 +108,33 @@ export async function assinaturaShopee(appId, ts, payload, secret) {
 async function shopee(q, env) {
   const appId = (env.SHOPEE_APP_ID || "").trim(), secret = (env.SHOPEE_SECRET || "").trim();
   if (!appId || !secret) return { status: "sem chave", itens: [] };
-  const campos = "itemId shopId productName priceMin priceMax priceDiscountRate imageUrl offerLink productLink shopName sales ratingStar";
-  const query = `{productOfferV2(keyword:${JSON.stringify(q)},sortType:2,page:1,limit:${POR_LOJA}){nodes{${campos}}}}`;
+  // mesmos campos do motor/shopee.py (CAMPOS), que funcionam
+  const campos = "itemId productName priceMin priceMax priceDiscountRate commissionRate imageUrl offerLink shopName sales ratingStar";
+  const query = `{productOfferV2(keyword:${JSON.stringify(q)},sortType:2,page:1,limit:${POR_LOJA_SHOPEE}){nodes{${campos}}}}`;
   const payload = JSON.stringify({ query });
-  const ts = String(Math.floor(Date.now() / 1000));
-  const sig = await assinaturaShopee(appId, ts, payload, secret);
-  const r = await fetch(SHOPEE_URL, {
-    method: "POST", body: payload,
-    headers: { "Content-Type": "application/json", Authorization: `SHA256 Credential=${appId}, Timestamp=${ts}, Signature=${sig}` },
-  });
-  const d = await r.json();
-  if (d.errors) throw new Error(JSON.stringify(d.errors).slice(0, 200));
+  // a Shopee às vezes devolve "System Error 10000" sem motivo: tenta até 3 vezes
+  let d;
+  for (let tentativa = 1; ; tentativa++) {
+    const ts = String(Math.floor(Date.now() / 1000));
+    const sig = await assinaturaShopee(appId, ts, payload, secret);
+    const r = await fetch(SHOPEE_URL, {
+      method: "POST", body: payload,
+      headers: { "Content-Type": "application/json", Authorization: `SHA256 Credential=${appId}, Timestamp=${ts}, Signature=${sig}` },
+    });
+    d = await r.json();
+    if (!d.errors) break;
+    const msg = JSON.stringify(d.errors).slice(0, 200);
+    if (tentativa >= 3 || !msg.includes("10000")) throw new Error(msg);
+    await new Promise((ok) => setTimeout(ok, 400 * tentativa));
+  }
   const itens = [];
   for (const n of d.data.productOfferV2.nodes || []) {
-    const propria = Number(n.shopId) === LOJA_PROPRIA;
+    const propria = /vyra/i.test(n.shopName || "");
     const o = {
       i: propria ? `casa-${n.itemId}` : `shopee-${n.itemId}`, l: propria ? "Vyra Semijoias" : "Shopee",
       t: n.productName, p: parseFloat(n.priceMin), d: Math.round(parseFloat(n.priceDiscountRate || 0)),
       n: parseFloat(n.ratingStar || 0), v: parseInt(n.sales || 0, 10), img: n.imageUrl, s: n.shopName || "",
-      u: propria ? (n.productLink || `https://shopee.com.br/product/${LOJA_PROPRIA}/${n.itemId}`) : n.offerLink,
+      u: propria ? `https://shopee.com.br/product/${LOJA_PROPRIA}/${n.itemId}` : n.offerLink,
     };
     if (!o.u || !(o.p > 0)) continue;
     if (!propria && (o.n < NOTA_MIN || o.v < VENDAS_MIN)) continue;
@@ -136,6 +145,11 @@ async function shopee(q, env) {
 }
 
 // ---------- Lomadee ----------
+// "https://www.magazinemateus.com.br/..." -> "magazinemateus.com.br"
+export function lojaDoLink(url) {
+  try { return new URL(url).hostname.replace(/^www\./, ""); } catch { return ""; }
+}
+
 export function linkLomadee(p) {
   // Se a API já devolver link de afiliado, usa; senão monta o deep link do canal.
   const pronto = p.link || p.deeplink || p.affiliateLink || p.trackingLink;
@@ -152,18 +166,23 @@ async function lomadee(q, env) {
     { headers: { "x-api-key": key, accept: "application/json" } });
   if (!r.ok) throw new Error(`HTTP ${r.status}`);
   const d = await r.json();
-  const itens = [];
+  const itens = [], vistos = new Set();
   for (const p of d.data || []) {
+    if (p.available === false) continue;
     const op = (p.options || [{}])[0] || {}, pr = (op.pricing || [{}])[0] || {};
-    const preco = (pr.price || 0) / 100, de = (pr.listPrice || 0) / 100; // Lomadee manda em centavos
-    const loja = (p.store && (p.store.name || p.store.title)) || p.storeName || "Lomadee";
+    const preco = Number(pr.price || 0), de = Number(pr.listPrice || 0); // Lomadee manda em reais
+    const loja = lojaDoLink(p.url) || "Loja parceira";
+    const id = `lomadee-${p.id || op.id || p._id}`;
+    if (vistos.has(id)) continue;
+    vistos.add(id);
     const o = {
-      i: `lomadee-${p.id || op.id || p.sku || p.name}`, l: loja, t: p.name || "", p: preco, a: de > preco ? de : 0,
+      i: id, l: loja, t: p.name || "", p: preco, a: de > preco ? de : 0,
       n: parseFloat(p.rating || p.rate || 0), v: parseInt(p.sales || 0, 10),
       img: (op.images && op.images[0] && (op.images[0].url || op.images[0])) || (p.images && p.images[0] && (p.images[0].url || p.images[0])) || p.thumbnail || "",
       u: linkLomadee(p), s: loja,
     };
     if (!o.u || !(o.p > 0) || !o.t) continue;
+    if (/(^|[.-])test|catalog\.yampi\.io$/.test(o.l)) continue; // lojas de teste da plataforma
     if (bloqueado(o.t, o.s)) continue;
     itens.push(item(o));
   }
@@ -212,7 +231,8 @@ export default {
     }
     const out = await buscar(q, env);
     const algumOk = Object.values(out.fontes).includes("ok");
-    if (cache && algumOk) {
+    const tudoOk = Object.values(out.fontes).every((v) => v === "ok");
+    if (cache && tudoOk) {  // com alguma loja falhando, não guarda: a próxima busca tenta de novo
       ctx.waitUntil(cache.put(chave, new Response(JSON.stringify(out), {
         headers: { "Content-Type": "application/json", "Cache-Control": `public, max-age=${CACHE_SEG}` },
       })));

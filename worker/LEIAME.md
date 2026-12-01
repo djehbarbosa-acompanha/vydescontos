@@ -14,19 +14,13 @@ O Worker existe para **guardar as chaves**: elas ficam no Cloudflare, nunca no s
 - Guarda cada busca por 30 min (não gasta a API à toa). Só responde ao site vydescontos.com.br.
 - Se uma loja falhar (ex.: "System Error 10000" da Shopee), a outra continua.
 
-## Publicar (Djeh, uma vez só)
-1. Criar a conta grátis em https://dash.cloudflare.com/sign-up (o e-mail, a senha e a verificação são seus).
-2. No painel: **Workers e Pages → Criar → Criar Worker**, nome `vydescontos-busca` → **Implantar**.
-3. **Editar código**: apagar o exemplo, colar o conteúdo de `worker/busca.js` → **Implantar**.
-4. **Configurações → Variáveis e Segredos → Adicionar**, tipo **Segredo**, um por vez:
-   `SHOPEE_APP_ID`, `SHOPEE_SECRET`, `LOMADEE_API_KEY` (os mesmos valores dos Secrets do GitHub).
-5. Copiar o endereço do Worker (algo como `https://vydescontos-busca.SEU-USUARIO.workers.dev`)
-   e me passar. Eu coloco em `docs/busca.html` (`const API=""`) e publico.
-
-Teste rápido no navegador: `https://vydescontos-busca.SEU-USUARIO.workers.dev/buscar?q=fone`
-deve mostrar `"fontes":{"Shopee":"ok","Lomadee":"ok"}`.
-
-Plano grátis da Cloudflare: 100 mil requisições por dia, sobra.
+## No ar
+- Endereço: https://vydescontos-busca.djehbarbosa.workers.dev (conta Cloudflare da Djeh, Worker `vydescontos-busca`).
+- Secrets cadastrados lá: `SHOPEE_APP_ID`, `SHOPEE_SECRET`, `LOMADEE_API_KEY`.
+- Para atualizar o código: painel Cloudflare → Workers e Pages → vydescontos-busca → Editar código →
+  colar o conteúdo de `worker/busca.js` → Implantar.
+- Teste: `https://vydescontos-busca.djehbarbosa.workers.dev/buscar?q=air fryer` deve mostrar
+  `"fontes":{"Shopee":"ok","Lomadee":"ok"}`.
 
 ## Quando mexer
 - Mudou `bloqueio_replicas` no `config.json` → atualizar a lista `BLOQ` em `busca.js` e reimplantar.
@@ -34,10 +28,10 @@ Plano grátis da Cloudflare: 100 mil requisições por dia, sobra.
 - Testar o site com um Worker local: `http://localhost:8000/busca.html?api=http://localhost:8787`
   (o `?api=` só vale em localhost).
 
-## A conferir na primeira busca real
-- **Lomadee:** o formato da resposta foi montado a partir do `motor/teste.py` (preço em centavos,
-  `options[0].pricing[0]`). Nome da loja, imagem e link vêm de campos que ainda não vimos ao vivo; se a
-  API não trouxer link de afiliado pronto, o Worker monta o deep link `lmdee.link/deep/vydescontos?url=…`.
-  Conferir que o clique cai na loja com o rastreio da Lomadee.
-- **Shopee:** usa o campo `shopId` para reconhecer a loja da Vyra. Se a API reclamar do campo, tirar
-  `shopId` da consulta.
+## O que aprendemos com as APIs reais (01/12/2026)
+- **Lomadee:** preço vem em **reais** (não centavos), em `options[0].pricing[0].price`/`listPrice`. Não vem nome
+  de loja: o Worker usa o domínio do `url` (ex.: `magazinemateus.com.br`). Imagem em `images[0].url`. Sem nota
+  nem vendas. Link: deep link `lmdee.link/deep/vydescontos?url=…`. Lojas de teste (`*.catalog.yampi.io`) são ignoradas.
+- **Shopee:** pedir o campo `shopId` dava "System Error 10000"; usar os mesmos campos do `motor/shopee.py`.
+  O erro 10000 também aparece de vez em quando (e sempre para a palavra "fone" sozinha): o Worker tenta 3 vezes
+  e não guarda no cache buscas em que a Shopee falhou.

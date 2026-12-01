@@ -78,13 +78,15 @@ Critérios:
 ## Roadmap (buscador estilo Skyscanner)
 - **Fase 1 (no ar 01/12/2026):** `docs/busca.html` + catálogo diário (~1.100 itens) + histórico de preços próprio.
   Pendente: ampliar `TERMOS` em catalogo.py (categorias fracas: panela, air fryer…) e lotes maiores de ML/Magalu; medir cliques.
-- **Fase 2:** busca ao vivo (Shopee + Lomadee) via Cloudflare Worker que guarda as chaves. **Depende da Djeh criar a conta Cloudflare.**
+- **Fase 2 (no ar 01/12/2026):** busca ao vivo (Shopee + Lomadee) via Cloudflare Worker `worker/busca.js`,
+  em https://vydescontos-busca.djehbarbosa.workers.dev (detalhes e como atualizar em `worker/LEIAME.md`).
+  O `docs/busca.html` junta o resultado ao vivo com o catálogo do dia. Teste: `node worker/teste.mjs`.
 - **Fase 3:** Amazon via API (após 10 vendas); busca conversando com IA; resumo de avaliações.
 - **Fase 4:** alertas de preço (WhatsApp/Telegram).
 - Proteção: marca e software no INPI (Djeh). PF por enquanto; CNPJ quando a renda justificar.
 
 ## Pendências do lado da Djeh
-Conta Cloudflare · afiliação às marcas na Lomadee · dados de pagamento no Influenciador Magalu (PIS, banco, endereço) · ativar Programa de Afiliados da Vyra na Shopee · registro INPI.
+Afiliação às marcas na Lomadee · dados de pagamento no Influenciador Magalu (PIS, banco, endereço) · ativar Programa de Afiliados da Vyra na Shopee · registro INPI.
 
 ## Conhecidos
 - Shopee às vezes devolve "System Error 10000" → o motor só pula a rodada.
