@@ -103,9 +103,101 @@
   "ml-417a6fa91bf1": "2026-12-01T11:42:11.398992+00:00",
   "ml-525389e6e3a4": "2026-12-01T11:42:11.398992+00:00",
   "mg-c7ce66b44cc2": "2026-12-01T11:42:11.398992+00:00",
-  "mg-4a43a5f5eb2d": "2026-12-01T11:42:11.398992+00:00"
+  "mg-4a43a5f5eb2d": "2026-12-01T11:42:11.398992+00:00",
+  "ml-1f79ed4234a0": "2026-12-01T13:03:08.620295+00:00",
+  "ml-f48088234972": "2026-12-01T13:03:08.620295+00:00",
+  "mg-5e1b86087c11": "2026-12-01T13:03:08.620295+00:00",
+  "mg-ab05d5c116e9": "2026-12-01T13:03:08.620295+00:00"
  },
  "vitrine": [
+  {
+   "loja": "Mercado Livre",
+   "id": "ml-1f79ed4234a0",
+   "titulo": "Whey Protein Concentrado 1kg Morango Dark Lab",
+   "preco": 123.21,
+   "desconto": 65,
+   "comissao": 0.0,
+   "imagem": "https://http2.mlstatic.com/D_Q_NP_2X_927988-MLA99469885866_112025-AB.webp",
+   "link": "https://meli.la/2ZLtDB9",
+   "vendas": 10000,
+   "nota": 4.9,
+   "links": {
+    "telegram": "https://meli.la/2ZLtDB9",
+    "whatsapp": "https://meli.la/2ZLtDB9",
+    "instagram": "https://meli.la/2ZLtDB9",
+    "pinterest": "https://meli.la/2ZLtDB9",
+    "site": "https://meli.la/2ZLtDB9"
+   },
+   "data": "2026-12-01",
+   "card": "docs/cards/ml-1f79ed4234a0.jpg",
+   "link_vitrine": "https://meli.la/2ZLtDB9"
+  },
+  {
+   "loja": "Mercado Livre",
+   "id": "ml-f48088234972",
+   "titulo": "O Boticário Quasar Blue Desodorante Colônia 100ml",
+   "preco": 68.36,
+   "desconto": 64,
+   "comissao": 0.0,
+   "imagem": "https://http2.mlstatic.com/D_Q_NP_2X_645686-MLA82876911341_032025-AB.webp",
+   "link": "https://meli.la/2ZDVaoX",
+   "vendas": 50000,
+   "nota": 4.9,
+   "links": {
+    "telegram": "https://meli.la/2ZDVaoX",
+    "whatsapp": "https://meli.la/2ZDVaoX",
+    "instagram": "https://meli.la/2ZDVaoX",
+    "pinterest": "https://meli.la/2ZDVaoX",
+    "site": "https://meli.la/2ZDVaoX"
+   },
+   "data": "2026-12-01",
+   "card": "docs/cards/ml-f48088234972.jpg",
+   "link_vitrine": "https://meli.la/2ZDVaoX"
+  },
+  {
+   "loja": "Magalu",
+   "id": "mg-5e1b86087c11",
+   "titulo": "Smart TV 65\" TCL 4K UHD QLED 65T6C Google TV 2026",
+   "preco": 3509.57,
+   "desconto": 58,
+   "comissao": 0.0,
+   "imagem": "https://a-static.mlcdn.com.br/400x400/smart-tv-65-tcl-4k-uhd-qled-65t6c-google-tv-2026/magazineluiza/241872900/a1cc0bfbffbfde3b77107eeb8d13beb7.jpg",
+   "link": "https://www.magazinevoce.com.br/magazinein_2469289/smart-tv-65-tcl-4k-uhd-qled-65t6c-google-tv-2026/p/241872900/et/elit/",
+   "vendas": 0,
+   "nota": 4.8,
+   "links": {
+    "telegram": "https://www.magazinevoce.com.br/magazinein_2469289/smart-tv-65-tcl-4k-uhd-qled-65t6c-google-tv-2026/p/241872900/et/elit/",
+    "whatsapp": "https://www.magazinevoce.com.br/magazinein_2469289/smart-tv-65-tcl-4k-uhd-qled-65t6c-google-tv-2026/p/241872900/et/elit/",
+    "instagram": "https://www.magazinevoce.com.br/magazinein_2469289/smart-tv-65-tcl-4k-uhd-qled-65t6c-google-tv-2026/p/241872900/et/elit/",
+    "pinterest": "https://www.magazinevoce.com.br/magazinein_2469289/smart-tv-65-tcl-4k-uhd-qled-65t6c-google-tv-2026/p/241872900/et/elit/",
+    "site": "https://www.magazinevoce.com.br/magazinein_2469289/smart-tv-65-tcl-4k-uhd-qled-65t6c-google-tv-2026/p/241872900/et/elit/"
+   },
+   "data": "2026-12-01",
+   "card": "docs/cards/mg-5e1b86087c11.jpg",
+   "link_vitrine": "https://www.magazinevoce.com.br/magazinein_2469289/smart-tv-65-tcl-4k-uhd-qled-65t6c-google-tv-2026/p/241872900/et/elit/"
+  },
+  {
+   "loja": "Magalu",
+   "id": "mg-ab05d5c116e9",
+   "titulo": "Aparador de Pelos Super Groom 10 BG-03 Mondial 6W Bivolt Preto e Azul",
+   "preco": 93.68,
+   "desconto": 55,
+   "comissao": 0.0,
+   "imagem": "https://a-static.mlcdn.com.br/400x400/aparador-de-pelos-super-groom-10-bg-03-mondial-6w-bivolt-preto-e-azul/magazineluiza/236570900/96ef4b1d5feef619dacab8cf3b1d3344.jpg",
+   "link": "https://www.magazinevoce.com.br/magazinein_2469289/aparador-de-pelos-super-groom-10-bg-03-mondial-6w-bivolt-preto-e-azul/p/236570900/pf/papp/",
+   "vendas": 0,
+   "nota": 4.8,
+   "links": {
+    "telegram": "https://www.magazinevoce.com.br/magazinein_2469289/aparador-de-pelos-super-groom-10-bg-03-mondial-6w-bivolt-preto-e-azul/p/236570900/pf/papp/",
+    "whatsapp": "https://www.magazinevoce.com.br/magazinein_2469289/aparador-de-pelos-super-groom-10-bg-03-mondial-6w-bivolt-preto-e-azul/p/236570900/pf/papp/",
+    "instagram": "https://www.magazinevoce.com.br/magazinein_2469289/aparador-de-pelos-super-groom-10-bg-03-mondial-6w-bivolt-preto-e-azul/p/236570900/pf/papp/",
+    "pinterest": "https://www.magazinevoce.com.br/magazinein_2469289/aparador-de-pelos-super-groom-10-bg-03-mondial-6w-bivolt-preto-e-azul/p/236570900/pf/papp/",
+    "site": "https://www.magazinevoce.com.br/magazinein_2469289/aparador-de-pelos-super-groom-10-bg-03-mondial-6w-bivolt-preto-e-azul/p/236570900/pf/papp/"
+   },
+   "data": "2026-12-01",
+   "card": "docs/cards/mg-ab05d5c116e9.jpg",
+   "link_vitrine": "https://www.magazinevoce.com.br/magazinein_2469289/aparador-de-pelos-super-groom-10-bg-03-mondial-6w-bivolt-preto-e-azul/p/236570900/pf/papp/"
+  },
   {
    "loja": "Mercado Livre",
    "id": "ml-417a6fa91bf1",
