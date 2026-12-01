@@ -100,6 +100,13 @@ try:
     print(f"Amazon: {len(novos_amz)} novas na vitrine")
 except Exception as e:
     print("Aviso: Amazon falhou", e)
+# Buscador: catálogo amplo + histórico próprio de preços (1x por dia, a partir das 6h)
+try:
+    import catalogo
+    if catalogo.precisa_atualizar() or os.environ.get("FORCAR_CATALOGO"):
+        catalogo.atualizar(cfg, hist["vitrine"])
+except Exception as e:
+    print("Aviso: catálogo falhou", e)
 loja_casa = []
 lp = cfg.get("loja_propria") or {}
 if lp.get("shop_id") and os.environ.get("SHOPEE_APP_ID"):
