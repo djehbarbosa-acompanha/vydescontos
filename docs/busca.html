@@ -58,6 +58,8 @@ select{background:var(--s1);border:1px solid var(--bd2);color:var(--tx);border-r
 .bd{padding:12px 13px 14px;display:flex;flex-direction:column;gap:6px;flex:1}
 .meta{display:flex;justify-content:space-between;font-size:11px;color:var(--mu)}.meta .st{color:var(--gold)}
 .lj2{font-weight:700;color:var(--tx)}
+.vivo{font-weight:600;font-size:10px;color:var(--c2);border:1px solid rgba(163,230,53,.35);border-radius:6px;padding:1px 5px;margin-left:3px}
+.status{font-size:12.5px;color:var(--mu);margin-top:14px}.status b{color:var(--c2)}
 .tt{font-size:13.5px;line-height:1.38;margin:0;color:#cfd8e2;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;min-height:37px}
 .pr{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap}.pr b{font-size:21px;letter-spacing:-.5px}.pr s{color:var(--mu);font-size:12px}
 .sp{font-size:15px!important;color:var(--c1)}
@@ -93,11 +95,16 @@ footer{border-top:1px solid var(--bd);margin-top:50px;padding:26px 0 40px;color:
 </div></footer>
 
 <script>
+// Busca ao vivo (Cloudflare Worker, pasta worker/). Vazio = só o catálogo diário.
+// Depois de publicar o Worker, colar aqui o endereço, ex.: "https://vydescontos-busca.SEU-USUARIO.workers.dev"
+const API="";
 const EXEMPLOS=["fone bluetooth até 150","air fryer","perfume feminino até 200","tênis masculino","creatina","smart tv","presente de natal até 100","organizador"];
 const SIN={fone:["fones","headphone","headset","earbuds","auricular"],celular:["smartphone"],smartphone:["celular"],tv:["televisao","televisor"],televisao:["tv"],notebook:["laptop"],tenis:["sneaker"],geladeira:["refrigerador"],relogio:["smartwatch"],garrafa:["squeeze"],bolsa:["mochila"],presente:["kit"],perfume:["colonia","fragrancia","eau"],airfryer:["air","fryer","fritadeira"],fritadeira:["air","fryer"]};
 const PARE=new Set("de da do das dos para pra pro com sem a o as os um uma uns umas e ou em no na nos nas que quero queria preciso procuro procurando busco algum alguma bom boa barato barata baratos baratas melhor melhores por favor tipo coisa me eu".split(" "));
 const $=s=>document.querySelector(s);
-let CAT=null,R=[],shown=0,FL=null,ORD="rel",ULT="";
+let CAT=null,R=[],shown=0,FL=null,ORD="rel",ULT="",EXTRA=[],VEZ=0;
+// para testar no computador: http://localhost:8000/busca.html?api=http://localhost:8787
+const APIURL=(()=>{try{const a=new URLSearchParams(location.search).get("api");if(a&&/^(localhost|127\.0\.0\.1)$/.test(location.hostname))return a.replace(/\/$/,"")}catch(e){}return API.replace(/\/$/,"")})();
 const norm=t=>(t||"").normalize("NFD").replace(/[̀-ͯ]/g,"").toLowerCase();
 const raiz=w=>w.length>4?w.replace(/(oes|aes|ais|eis|es|s)$/,""):w;
 const brl=v=>v.toLocaleString("pt-BR",{style:"currency",currency:"BRL"});
@@ -113,22 +120,23 @@ function entender(q){
   if(m){min=num(m[3]);t=t.replace(m[0]," ")}
   t=t.replace(/r\$\s*[\d.,]+/g," ").replace(/\breais\b/g," ");
   const pal=t.split(/[^a-z0-9]+/).filter(w=>w&&!PARE.has(w));
-  return {pal:pal.map(raiz),min,max};
+  return {pal:pal.map(raiz),min,max,txt:pal.join(" ")};
 }
-function idx(){CAT.itens.forEach(it=>{it._w=norm(it.t).split(/[^a-z0-9]+/).filter(Boolean).map(raiz)})}
+function idx1(it){it._w=norm(it.t).split(/[^a-z0-9]+/).filter(Boolean).map(raiz)}
+function idx(){CAT.itens.forEach(idx1)}
 function casa(w,ws){return ws.some(x=>x===w||(w.length>=4&&x.startsWith(w))||(x.length>=4&&w.startsWith(x)))}
 function bate(w,it){if(casa(w,it._w))return 1;const s=SIN[w];if(s&&s.some(x=>casa(raiz(x),it._w)))return .8;return 0}
 function q100(it){return (it.n||0)/5*1.2+Math.log10((it.v||0)+1)*.45+Math.min(it.d||0,70)/60+(it.m&&it.p&&it.p<=it.m&&it.h>=5?.5:0)}
 function buscar(q){
   const e=entender(q); ULT=q;
-  let base=CAT.itens.filter(it=>(e.max==null||(it.p>0&&it.p<=e.max))&&(e.min==null||(it.p>0&&it.p>=e.min)));
+  let base=CAT.itens.concat(EXTRA).filter(it=>(e.max==null||(it.p>0&&it.p<=e.max))&&(e.min==null||(it.p>0&&it.p>=e.min)));
   let res=[];
   if(e.pal.length){
     for(const it of base){let s=0,ok=0;for(const w of e.pal){const b=bate(w,it);if(b){ok++;s+=b}}if(ok===e.pal.length)res.push([it,s*3+q100(it)])}
     if(!res.length&&e.pal.length>1){for(const it of base){let s=0,ok=0;for(const w of e.pal){const b=bate(w,it);if(b){ok++;s+=b}}if(ok>=Math.ceil(e.pal.length/2))res.push([it,s*2+q100(it)])}}
   } else res=base.map(it=>[it,q100(it)]);
   res.sort((a,b)=>b[1]-a[1]);
-  R=res.map(x=>x[0]);FL=null;
+  R=res.map(x=>x[0]);
   return e;
 }
 function filtrados(){let r=FL?R.filter(x=>x.l===FL):R.slice();
@@ -143,18 +151,19 @@ function card(it){
   const hist=it.h>=2&&it.p>0?`<div class="hist">30 dias: de <em>${brl(it.m)}</em> a ${brl(it.x)}</div>`:"";
   const vend=it.v?`${it.v>=1000?(it.v/1000).toFixed(it.v>=10000?0:1).replace(".",",")+" mil":it.v} vendidos`:"";
   return `<a class="card" href="${esc(it.u)}" target="_blank" rel="noopener sponsored"><div class="ph"><img loading="lazy" src="${esc(it.img)}" alt="">${it.d>0&&it.p>0?`<span class="off mono">-${it.d}%</span>`:""}${low}</div>
-<div class="bd"><div class="meta"><span class="lj2">${esc(it.l)}</span><span>${it.n?`<span class="st">★ ${String(it.n).replace(".",",")}</span>`:""} ${vend}</span></div><p class="tt">${esc(it.t)}</p><div class="pr">${preco}</div>${hist}<span class="go">Ver na ${esc(it.l)} →</span></div></a>`}
+<div class="bd"><div class="meta"><span class="lj2">${esc(it.l)}${it.ao?` <span class="vivo" title="Preço consultado agora na loja">agora</span>`:""}</span><span>${it.n?`<span class="st">★ ${String(it.n).replace(".",",")}</span>`:""} ${vend}</span></div><p class="tt">${esc(it.t)}</p><div class="pr">${preco}</div>${hist}<span class="go">Ver na ${esc(it.l)} →</span></div></a>`}
 function destaque(rotulo,it){if(!it)return"";return `<a class="bx" href="${esc(it.u)}" target="_blank" rel="noopener sponsored"><img src="${esc(it.img)}" alt=""><div><small>${rotulo}</small><div class="t2">${esc(it.t)}</div><b>${it.p>0?brl(it.p):"Ver preço"}</b><span class="lj">${esc(it.l)}</span></div></a>`}
+let STATUS="";
 function render(e){
   const r=filtrados();shown=0;
-  if(!R.length){$("#area").innerHTML=`<div class="vazio">Nada encontrado para “${esc(ULT)}”${e&&e.max?` até ${brl(e.max)}`:""}.<br>Tente uma palavra mais simples ou aumente o valor máximo.</div>`;return}
+  if(!R.length){$("#area").innerHTML=`${STATUS?`<div class="status">${STATUS}</div>`:""}<div class="vazio">Nada encontrado para “${esc(ULT)}”${e&&e.max?` até ${brl(e.max)}`:""}.<br>Tente uma palavra mais simples ou aumente o valor máximo.</div>`;return}
   const cont={};R.forEach(x=>cont[x.l]=(cont[x.l]||0)+1);
   const top=R.slice(0,40),compra=top.filter(x=>x.p>0);
   const barato=compra.length?compra.reduce((a,b)=>b.p<a.p?b:a):null;
   const vendido=top.reduce((a,b)=>(b.v||0)>(a.v||0)?b:a);
   const nota=top.filter(x=>x.v>=100).reduce((a,b)=>((b.n||0)>(a.n||0)?b:a),top[0]);
   $("#area").innerHTML=`<div class="best">${destaque("Melhor escolha",R[0])}${destaque("Mais barato",barato)}${destaque("Mais vendido",vendido!==R[0]?vendido:nota)}</div>
-<div class="bar"><span class="res"><b>${R.length}</b> resultado${R.length>1?"s":""}${e&&(e.max||e.min)?` · ${e.min?"a partir de "+brl(e.min):""}${e.min&&e.max?" e ":""}${e.max?"até "+brl(e.max):""}`:""}</span>
+<div class="status" id="st">${STATUS}</div><div class="bar"><span class="res"><b>${R.length}</b> resultado${R.length>1?"s":""}${e&&(e.max||e.min)?` · ${e.min?"a partir de "+brl(e.min):""}${e.min&&e.max?" e ":""}${e.max?"até "+brl(e.max):""}`:""}</span>
 <select id="ord" aria-label="Ordenar"><option value="rel">Mais relevantes</option><option value="preco">Menor preço</option><option value="desc">Maior desconto</option><option value="vend">Mais vendidos</option><option value="nota">Melhor avaliados</option></select></div>
 <div class="chips" id="lojas"><button class="chip ${FL?"":"on"}" data-l="">Todas as lojas<span class="ct">${R.length}</span></button>${Object.keys(cont).sort().map(l=>`<button class="chip ${FL===l?"on":""}" data-l="${esc(l)}">${esc(l)}<span class="ct">${cont[l]}</span></button>`).join("")}</div>
 <div class="grid" id="g"></div><button class="mais" id="mais">Ver mais</button>`;
@@ -165,8 +174,26 @@ function render(e){
   mais(r);
 }
 function mais(r){const g=$("#g");g.insertAdjacentHTML("beforeend",r.slice(shown,shown+24).map(card).join(""));shown+=24;$("#mais").style.display=shown<r.length?"block":"none"}
+function aoVivo(q,e){
+  const vez=++VEZ;
+  if(!APIURL||!e.txt||e.txt.length<2){STATUS="";return}
+  const lojas=CAT.lojas.filter(l=>l!=="Shopee");
+  STATUS=`Consultando preços agora na Shopee e em lojas parceiras…`;
+  fetch(`${APIURL}/buscar?q=${encodeURIComponent(e.txt)}`).then(r=>r.json()).then(d=>{
+    if(vez!==VEZ)return;
+    const porId=new Map(CAT.itens.map(x=>[x.i,x]));let novos=0;
+    for(const it of d.itens||[]){
+      const c=porId.get(it.i);
+      if(c){Object.assign(c,{p:it.p,d:it.d,a:it.a,n:it.n||c.n,v:it.v||c.v,u:c.u||it.u,ao:1})}   // mantém histórico e link da vitrine
+      else if(!EXTRA.some(x=>x.i===it.i)){idx1(it);EXTRA.push(it);novos++}
+    }
+    const ok=Object.entries(d.fontes||{}).filter(([,v])=>v==="ok").map(([k])=>k==="Lomadee"?"lojas parceiras":k);
+    STATUS=ok.length?`Preços consultados agora em <b>${ok.join(" e ")}</b>${lojas.length?` · ${lojas.join(", ")} pelo catálogo do dia`:""}.`:"";
+    const fl=FL;buscar(q);FL=fl&&R.some(x=>x.l===fl)?fl:null;render(e);
+  }).catch(()=>{if(vez!==VEZ)return;STATUS="";const s=document.getElementById("st");if(s)s.textContent=""});
+}
 function executar(q){q=(q||"").trim();if(!CAT)return;
-  const e=buscar(q);render(e);
+  FL=null;let e=buscar(q);aoVivo(q,e);render(e);
   const u=new URL(location.href);if(q)u.searchParams.set("q",q);else u.searchParams.delete("q");history.replaceState(null,"",u);
   if(q)document.getElementById("area").scrollIntoView({behavior:"smooth",block:"start"})}
 $("#f").onsubmit=ev=>{ev.preventDefault();$("#q").blur();executar($("#q").value)};

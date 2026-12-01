@@ -1,0 +1,7 @@
+name = "vydescontos-busca"
+main = "busca.js"
+compatibility_date = "2026-11-01"
+
+# Chaves (cadastrar no painel da Cloudflare ou com `npx wrangler secret put NOME`):
+#   SHOPEE_APP_ID, SHOPEE_SECRET, LOMADEE_API_KEY
+# Nunca colocar as chaves neste arquivo.

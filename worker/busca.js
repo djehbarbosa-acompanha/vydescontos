@@ -1,0 +1,222 @@
+// Vydescontos · busca ao vivo (Cloudflare Worker)
+//
+// GET /buscar?q=kit+teclado+e+mouse
+//   -> {q, gerado, fontes:{Shopee:"ok"|"erro"|"sem chave", Lomadee:...}, itens:[...]}
+// Os itens seguem o formato do docs/catalogo.json (i,l,t,p,d,n,v,img,u,c,a?),
+// então o busca.html junta tudo com o catálogo e o histórico de preços.
+//
+// As chaves ficam como Secrets do Worker (quem cadastra é a Djeh):
+//   SHOPEE_APP_ID, SHOPEE_SECRET, LOMADEE_API_KEY
+// Nada de chave aqui no código.
+
+const SHOPEE_URL = "https://open-api.affiliate.shopee.com.br/graphql";
+const LOMADEE_URL = "https://api.lomadee.com.br/affiliate/products";
+const LOMADEE_CANAL = "vydescontos";
+const LOJA_PROPRIA = 393802109; // Vyra Semijoias: link direto, sem afiliada
+
+const ORIGENS = [
+  "https://vydescontos.com.br",
+  "https://www.vydescontos.com.br",
+  "http://localhost:8000",
+  "http://127.0.0.1:8000",
+];
+
+const CACHE_SEG = 30 * 60; // mesma busca em 30 min sai do cache (poupa a API)
+const POR_LOJA = 40;
+
+// Mesmo critério do catálogo (config.json: busca_nota_minima / busca_vendas_minimas)
+const NOTA_MIN = 4.5;
+const VENDAS_MIN = 50;
+
+// Cópia de config.json -> bloqueio_replicas (manter igual) + bebida alcoólica
+const BLOQ = {
+  termos: ["réplica", "replica", "1:1", "primeira linha", "linha premium", "inspirado", "inspirada", "inspired",
+    "contratipo", "similar ao", "similar a", "tipo original", "igual original", "estilo original", "first copy",
+    "copia", "cópia", "fake",
+    // sem bebida alcoólica
+    "cerveja", "vinho", "vodka", "whisky", "whiskey", "gin", "cachaça", "tequila", "rum", "licor", "espumante",
+    "champagne", "chopp", "saquê", "sake", "aperol", "bebida alcoólica", "destilado"],
+  marcas: ["Nike", "Adidas", "Puma", "New Balance", "Vans", "Converse", "Mizuno", "Asics", "Oakley", "Ray-Ban", "Rayban",
+    "Lacoste", "Tommy Hilfiger", "Ralph Lauren", "Calvin Klein", "Hugo Boss", "Armani", "Versace", "Gucci", "Prada",
+    "Louis Vuitton", "Chanel", "Dior", "Michael Kors", "Carolina Herrera", "Paco Rabanne", "Rabanne", "Lancôme",
+    "Lancome", "Givenchy", "Jean Paul Gaultier", "Azzaro", "Rolex", "Pandora", "Vivara", "AirPods", "iPhone",
+    "Apple Watch", "JBL", "Stanley", "Lululemon", "Crocs", "Havaianas", "Victoria's Secret", "Good Girl", "212 VIP",
+    "La Vie Est Belle", "Sauvage", "Invictus", "One Million", "1 Million", "Black XS", "Bleu de Chanel", "AirTag",
+    "Samsung Galaxy Watch", "MacBook", "iPad"],
+};
+
+// Mesmas categorias de motor/vitrine.py (resumidas)
+const CATEGORIAS = [
+  ["beleza", ["maquiagem", "pincel", "pinceis", "batom", "gloss", "blush", "cilios", "serum", "skincare", "protetor solar",
+    "perfume", "creme", "hidratante", "cabelo", "escova secadora", "chapinha", "unha", "esmalte", "iluminador", "splash",
+    "cleanser", "essence", "lifting", "facial", "massageador"]],
+  ["tech", ["fone", "bluetooth", "smartwatch", "smart watch", "celular", "carregador", "cabo", "caixa de som", "led", "usb",
+    "eletronico", "mouse", "teclado", "camera", "rastreador", "gps", "bateria", "pilha"]],
+  ["casa", ["organizador", "cozinha", "utilidade", "luminaria", "garrafa", "air fryer", "fritadeira", "panela", "toalha",
+    "cama", "decoracao", "tapete", "pote", "repelente", "limpeza", "banheiro", "ferramenta", "alicate", "forma"]],
+  ["moda", ["vestido", "conjunto", "camiseta", "blusa", "calca", "bolsa", "tenis", "sandalia", "chinelo", "saia", "jaqueta",
+    "short", "bone", "oculos", "relogio", "brinco", "colar", "pulseira", "semijoia"]],
+];
+
+export const norm = (t) => (t || "").normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase().replace(/\s+/g, " ");
+const esc = (s) => s.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+const tem = (texto, termo) => new RegExp("(?<![a-z0-9])" + esc(norm(termo)) + "(?![a-z0-9])").test(texto);
+
+export function bloqueado(titulo, loja) {
+  const t = norm(titulo), l = norm(loja);
+  if (BLOQ.termos.some((x) => tem(t, x))) return true;
+  const oficial = ["oficial", "official"].some((p) => tem(l, p));
+  for (const marca of BLOQ.marcas) {
+    const m = norm(marca);
+    if (!tem(t, m) || oficial || tem(l, m)) continue;
+    if (new RegExp("(para|compativel com|compativel|p/)\\s+(o |a )?" + esc(m)).test(t)) continue;
+    return true;
+  }
+  return false;
+}
+
+export function categoria(titulo) {
+  const t = norm(titulo);
+  for (const [k, ps] of CATEGORIAS) if (ps.some((p) => tem(t, p))) return k;
+  return "outros";
+}
+
+function item(o) {
+  const it = { i: o.i, l: o.l, t: (o.t || "").slice(0, 120), p: Math.round(o.p * 100) / 100, d: o.d || 0,
+    n: Math.round((o.n || 0) * 10) / 10, v: o.v || 0, img: o.img || "", u: o.u, c: categoria(o.t), ao: 1 };
+  if (o.a && o.a > it.p) {
+    it.a = Math.round(o.a * 100) / 100;
+    it.d = Math.round((1 - it.p / it.a) * 100);
+  } else if (it.p > 0 && it.d > 0 && it.d < 95) {
+    it.a = Math.round((it.p / (1 - it.d / 100)) * 100) / 100;
+  }
+  if (o.s) it.s = o.s.slice(0, 60);
+  return it;
+}
+
+// ---------- Shopee ----------
+async function sha256hex(txt) {
+  const b = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(txt));
+  return [...new Uint8Array(b)].map((x) => x.toString(16).padStart(2, "0")).join("");
+}
+
+export async function assinaturaShopee(appId, ts, payload, secret) {
+  return sha256hex(appId + ts + payload + secret);
+}
+
+async function shopee(q, env) {
+  const appId = (env.SHOPEE_APP_ID || "").trim(), secret = (env.SHOPEE_SECRET || "").trim();
+  if (!appId || !secret) return { status: "sem chave", itens: [] };
+  const campos = "itemId shopId productName priceMin priceMax priceDiscountRate imageUrl offerLink productLink shopName sales ratingStar";
+  const query = `{productOfferV2(keyword:${JSON.stringify(q)},sortType:2,page:1,limit:${POR_LOJA}){nodes{${campos}}}}`;
+  const payload = JSON.stringify({ query });
+  const ts = String(Math.floor(Date.now() / 1000));
+  const sig = await assinaturaShopee(appId, ts, payload, secret);
+  const r = await fetch(SHOPEE_URL, {
+    method: "POST", body: payload,
+    headers: { "Content-Type": "application/json", Authorization: `SHA256 Credential=${appId}, Timestamp=${ts}, Signature=${sig}` },
+  });
+  const d = await r.json();
+  if (d.errors) throw new Error(JSON.stringify(d.errors).slice(0, 200));
+  const itens = [];
+  for (const n of d.data.productOfferV2.nodes || []) {
+    const propria = Number(n.shopId) === LOJA_PROPRIA;
+    const o = {
+      i: propria ? `casa-${n.itemId}` : `shopee-${n.itemId}`, l: propria ? "Vyra Semijoias" : "Shopee",
+      t: n.productName, p: parseFloat(n.priceMin), d: Math.round(parseFloat(n.priceDiscountRate || 0)),
+      n: parseFloat(n.ratingStar || 0), v: parseInt(n.sales || 0, 10), img: n.imageUrl, s: n.shopName || "",
+      u: propria ? (n.productLink || `https://shopee.com.br/product/${LOJA_PROPRIA}/${n.itemId}`) : n.offerLink,
+    };
+    if (!o.u || !(o.p > 0)) continue;
+    if (!propria && (o.n < NOTA_MIN || o.v < VENDAS_MIN)) continue;
+    if (!propria && bloqueado(o.t, o.s)) continue;
+    itens.push(item(o));
+  }
+  return { status: "ok", itens };
+}
+
+// ---------- Lomadee ----------
+export function linkLomadee(p) {
+  // Se a API já devolver link de afiliado, usa; senão monta o deep link do canal.
+  const pronto = p.link || p.deeplink || p.affiliateLink || p.trackingLink;
+  if (pronto) return pronto;
+  if (!p.url) return "";
+  if (/lmdee\.link|lomadee/.test(p.url)) return p.url;
+  return `https://lmdee.link/deep/${LOMADEE_CANAL}?url=${encodeURIComponent(p.url)}`;
+}
+
+async function lomadee(q, env) {
+  const key = (env.LOMADEE_API_KEY || "").trim();
+  if (!key) return { status: "sem chave", itens: [] };
+  const r = await fetch(`${LOMADEE_URL}?${new URLSearchParams({ search: q, limit: String(POR_LOJA) })}`,
+    { headers: { "x-api-key": key, accept: "application/json" } });
+  if (!r.ok) throw new Error(`HTTP ${r.status}`);
+  const d = await r.json();
+  const itens = [];
+  for (const p of d.data || []) {
+    const op = (p.options || [{}])[0] || {}, pr = (op.pricing || [{}])[0] || {};
+    const preco = (pr.price || 0) / 100, de = (pr.listPrice || 0) / 100; // Lomadee manda em centavos
+    const loja = (p.store && (p.store.name || p.store.title)) || p.storeName || "Lomadee";
+    const o = {
+      i: `lomadee-${p.id || op.id || p.sku || p.name}`, l: loja, t: p.name || "", p: preco, a: de > preco ? de : 0,
+      n: parseFloat(p.rating || p.rate || 0), v: parseInt(p.sales || 0, 10),
+      img: (op.images && op.images[0] && (op.images[0].url || op.images[0])) || (p.images && p.images[0] && (p.images[0].url || p.images[0])) || p.thumbnail || "",
+      u: linkLomadee(p), s: loja,
+    };
+    if (!o.u || !(o.p > 0) || !o.t) continue;
+    if (bloqueado(o.t, o.s)) continue;
+    itens.push(item(o));
+  }
+  return { status: "ok", itens };
+}
+
+// ---------- HTTP ----------
+function cors(origem) {
+  const ok = ORIGENS.includes(origem) ? origem : ORIGENS[0];
+  return { "Access-Control-Allow-Origin": ok, "Access-Control-Allow-Methods": "GET, OPTIONS", Vary: "Origin" };
+}
+
+function json(obj, status, origem, extra = {}) {
+  return new Response(JSON.stringify(obj), {
+    status, headers: { "Content-Type": "application/json; charset=utf-8", ...cors(origem), ...extra },
+  });
+}
+
+export async function buscar(q, env) {
+  const fontes = {}, itens = [];
+  const res = await Promise.allSettled([shopee(q, env), lomadee(q, env)]);
+  ["Shopee", "Lomadee"].forEach((nome, k) => {
+    const r = res[k];
+    if (r.status === "fulfilled") { fontes[nome] = r.value.status; itens.push(...r.value.itens); }
+    else { fontes[nome] = "erro"; console.log(nome, "falhou:", String(r.reason)); }
+  });
+  return { q, gerado: new Date().toISOString(), fontes, itens };
+}
+
+export default {
+  async fetch(req, env, ctx) {
+    const url = new URL(req.url), origem = req.headers.get("Origin") || "";
+    if (req.method === "OPTIONS") return new Response(null, { status: 204, headers: cors(origem) });
+    if (url.pathname === "/") return json({ ok: true, servico: "Vydescontos busca ao vivo" }, 200, origem);
+    if (url.pathname !== "/buscar" || req.method !== "GET") return json({ erro: "não encontrado" }, 404, origem);
+
+    const q = (url.searchParams.get("q") || "").trim().replace(/\s+/g, " ").slice(0, 80);
+    if (q.length < 2) return json({ erro: "busca muito curta" }, 400, origem);
+
+    // cache por termo (independe da origem); CORS é aplicado na saída
+    const chave = new Request(`https://cache.vydescontos/buscar?q=${encodeURIComponent(norm(q))}`);
+    const cache = typeof caches !== "undefined" ? caches.default : null;
+    if (cache) {
+      const hit = await cache.match(chave);
+      if (hit) return json(await hit.json(), 200, origem, { "X-Cache": "HIT" });
+    }
+    const out = await buscar(q, env);
+    const algumOk = Object.values(out.fontes).includes("ok");
+    if (cache && algumOk) {
+      ctx.waitUntil(cache.put(chave, new Response(JSON.stringify(out), {
+        headers: { "Content-Type": "application/json", "Cache-Control": `public, max-age=${CACHE_SEG}` },
+      })));
+    }
+    return json(out, algumOk ? 200 : 502, origem, { "Cache-Control": "public, max-age=300" });
+  },
+};

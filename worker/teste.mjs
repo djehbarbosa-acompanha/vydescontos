@@ -1,0 +1,70 @@
+// Teste do Worker sem chaves reais: simula as respostas da Shopee e da Lomadee.
+// Rodar: node worker/teste.mjs
+import assert from "node:assert/strict";
+import w, { assinaturaShopee, bloqueado, linkLomadee, categoria } from "./busca.js";
+
+// assinatura igual à do motor/shopee.py: sha256(app_id + ts + payload + secret)
+// (valor conferido com hashlib.sha256(b"12{}s") no Python)
+assert.equal(await assinaturaShopee("1", "2", "{}", "s"), "2cc4036e3914ea971a10a6cb449528b81d70af5999de82bd661d8d63548f2ef6");
+
+assert.equal(bloqueado("Tênis Nike Air Max primeira linha", "Loja X"), true);
+assert.equal(bloqueado("Tênis estilo casual", "Loja X"), false);
+assert.equal(bloqueado("Capa para iPhone 15", "Loja X"), false);
+assert.equal(bloqueado("Tênis Nike Revolution", "Nike Store Oficial"), false);
+assert.equal(bloqueado("Kit Cerveja Artesanal 6 garrafas", "Loja X"), true);
+assert.equal(categoria("Kit Teclado e Mouse sem fio"), "tech");
+assert.match(linkLomadee({ url: "https://www.loja.com/p/1" }), /^https:\/\/lmdee\.link\/deep\/vydescontos\?url=https%3A/);
+assert.equal(linkLomadee({ url: "x", link: "https://lmdee.link/abc" }), "https://lmdee.link/abc");
+
+let pedidos = [];
+globalThis.fetch = async (url, op = {}) => {
+  pedidos.push({ url: String(url), op });
+  if (String(url).includes("shopee")) {
+    return new Response(JSON.stringify({ data: { productOfferV2: { nodes: [
+      { itemId: 1, shopId: 9, productName: "Kit Teclado e Mouse Sem Fio", priceMin: "79.90", priceDiscountRate: 30, imageUrl: "i1", offerLink: "https://s.shopee.com.br/a", shopName: "Tech", sales: 5000, ratingStar: 4.8 },
+      { itemId: 2, shopId: 9, productName: "Kit Teclado Mouse nota baixa", priceMin: "50", priceDiscountRate: 0, imageUrl: "i2", offerLink: "https://s.shopee.com.br/b", shopName: "X", sales: 9000, ratingStar: 3.9 },
+      { itemId: 3, shopId: 393802109, productName: "Colar Vyra", priceMin: "39.9", priceDiscountRate: 0, imageUrl: "i3", offerLink: "https://s.shopee.com.br/afiliado", productLink: "https://shopee.com.br/vyra/3", shopName: "Vyra", sales: 3, ratingStar: 0 },
+    ] } } }));
+  }
+  return new Response(JSON.stringify({ count: 1, data: [
+    { id: "L1", name: "Combo Teclado e Mouse USB", url: "https://www.kabum.com.br/p/1", store: { name: "KaBuM!" },
+      options: [{ pricing: [{ price: 8990, listPrice: 12990 }], images: [{ url: "img" }] }] },
+  ] }));
+};
+
+const env = { SHOPEE_APP_ID: "123", SHOPEE_SECRET: "abc", LOMADEE_API_KEY: "k" };
+const ctx = { waitUntil() {} };
+const r = await w.fetch(new Request("https://x.workers.dev/buscar?q=kit%20teclado%20e%20mouse", { headers: { Origin: "http://localhost:8000" } }), env, ctx);
+assert.equal(r.status, 200);
+assert.equal(r.headers.get("Access-Control-Allow-Origin"), "http://localhost:8000");
+const d = await r.json();
+assert.deepEqual(d.fontes, { Shopee: "ok", Lomadee: "ok" });
+const ids = d.itens.map((x) => x.i);
+assert.deepEqual(ids, ["shopee-1", "casa-3", "lomadee-L1"]);
+const vyra = d.itens.find((x) => x.i === "casa-3");
+assert.equal(vyra.u, "https://shopee.com.br/vyra/3"); // sem afiliada
+assert.equal(vyra.l, "Vyra Semijoias");
+const lom = d.itens.find((x) => x.i === "lomadee-L1");
+assert.equal(lom.p, 89.9); assert.equal(lom.a, 129.9); assert.equal(lom.d, 31); assert.equal(lom.l, "KaBuM!");
+const sh = d.itens.find((x) => x.i === "shopee-1");
+assert.equal(sh.a, 114.14); assert.equal(sh.c, "tech");
+// cabeçalho de autorização no formato da Shopee, sem vazar o secret
+const auth = pedidos.find((x) => x.url.includes("shopee")).op.headers.Authorization;
+assert.match(auth, /^SHA256 Credential=123, Timestamp=\d+, Signature=[0-9a-f]{64}$/);
+assert.ok(!auth.includes("abc"));
+
+// sem chaves: responde 502 dizendo o que falta, sem quebrar
+const r2 = await w.fetch(new Request("https://x.workers.dev/buscar?q=fone"), {}, ctx);
+assert.equal(r2.status, 502);
+assert.deepEqual((await r2.json()).fontes, { Shopee: "sem chave", Lomadee: "sem chave" });
+
+// uma loja caindo não derruba a outra
+globalThis.fetch = async (url) => String(url).includes("shopee") ? Promise.reject(new Error("System Error 10000"))
+  : new Response(JSON.stringify({ data: [] }));
+const d3 = await (await w.fetch(new Request("https://x.workers.dev/buscar?q=fone"), env, ctx)).json();
+assert.deepEqual(d3.fontes, { Shopee: "erro", Lomadee: "ok" });
+
+const r4 = await w.fetch(new Request("https://x.workers.dev/buscar?q=a"), env, ctx);
+assert.equal(r4.status, 400);
+
+console.log("Worker: todos os testes passaram");
