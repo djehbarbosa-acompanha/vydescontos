@@ -107,9 +107,101 @@
   "ml-1f79ed4234a0": "2026-12-01T13:03:08.620295+00:00",
   "ml-f48088234972": "2026-12-01T13:03:08.620295+00:00",
   "mg-5e1b86087c11": "2026-12-01T13:03:08.620295+00:00",
-  "mg-ab05d5c116e9": "2026-12-01T13:03:08.620295+00:00"
+  "mg-ab05d5c116e9": "2026-12-01T13:03:08.620295+00:00",
+  "ml-4cbff4a7a5b0": "2026-12-01T23:51:35.564065+00:00",
+  "ml-a563f60ca80b": "2026-12-01T23:51:35.564065+00:00",
+  "mg-f2ed25d4753c": "2026-12-01T23:51:35.564065+00:00",
+  "mg-d2ee1e9da5cf": "2026-12-01T23:51:35.564065+00:00"
  },
  "vitrine": [
+  {
+   "loja": "Mercado Livre",
+   "id": "ml-4cbff4a7a5b0",
+   "titulo": "Auxiliar de Partida Carregador Bateria Com Compressor De Ar Portátil Veicular",
+   "preco": 156.51,
+   "desconto": 60,
+   "comissao": 0.0,
+   "imagem": "https://http2.mlstatic.com/D_Q_NP_2X_705638-MLA117768512089_092026-AB.webp",
+   "link": "https://meli.la/1YbgLhb",
+   "vendas": 5000,
+   "nota": 4.8,
+   "links": {
+    "telegram": "https://meli.la/1YbgLhb",
+    "whatsapp": "https://meli.la/1YbgLhb",
+    "instagram": "https://meli.la/1YbgLhb",
+    "pinterest": "https://meli.la/1YbgLhb",
+    "site": "https://meli.la/1YbgLhb"
+   },
+   "data": "2026-12-01",
+   "card": "docs/cards/ml-4cbff4a7a5b0.jpg",
+   "link_vitrine": "https://meli.la/1YbgLhb"
+  },
+  {
+   "loja": "Mercado Livre",
+   "id": "ml-a563f60ca80b",
+   "titulo": "Celular Samsung Galaxy S25 Ultra 5g, 256gb, 12gb, Câm. Quád. Titanium Black",
+   "preco": 4798.0,
+   "desconto": 54,
+   "comissao": 0.0,
+   "imagem": "https://http2.mlstatic.com/D_Q_NP_2X_642017-MLA119565999344_112026-AB.webp",
+   "link": "https://meli.la/1AdgFPe",
+   "vendas": 10000,
+   "nota": 4.9,
+   "links": {
+    "telegram": "https://meli.la/1AdgFPe",
+    "whatsapp": "https://meli.la/1AdgFPe",
+    "instagram": "https://meli.la/1AdgFPe",
+    "pinterest": "https://meli.la/1AdgFPe",
+    "site": "https://meli.la/1AdgFPe"
+   },
+   "data": "2026-12-01",
+   "card": "docs/cards/ml-a563f60ca80b.jpg",
+   "link_vitrine": "https://meli.la/1AdgFPe"
+  },
+  {
+   "loja": "Magalu",
+   "id": "mg-f2ed25d4753c",
+   "titulo": "Jogo FC25 EA Sports para PS5",
+   "preco": 208.99,
+   "desconto": 54,
+   "comissao": 0.0,
+   "imagem": "https://a-static.mlcdn.com.br/400x400/jogo-fc25-ea-sports-para-ps5/magazineluiza/238658900/9292ea393521ca64b3d1ad6cf7b6ba23.jpg",
+   "link": "https://www.magazinevoce.com.br/magazinein_2469289/jogo-fc25-ea-sports-para-ps5/p/238658900/ga/jgpn/",
+   "vendas": 0,
+   "nota": 4.7,
+   "links": {
+    "telegram": "https://www.magazinevoce.com.br/magazinein_2469289/jogo-fc25-ea-sports-para-ps5/p/238658900/ga/jgpn/",
+    "whatsapp": "https://www.magazinevoce.com.br/magazinein_2469289/jogo-fc25-ea-sports-para-ps5/p/238658900/ga/jgpn/",
+    "instagram": "https://www.magazinevoce.com.br/magazinein_2469289/jogo-fc25-ea-sports-para-ps5/p/238658900/ga/jgpn/",
+    "pinterest": "https://www.magazinevoce.com.br/magazinein_2469289/jogo-fc25-ea-sports-para-ps5/p/238658900/ga/jgpn/",
+    "site": "https://www.magazinevoce.com.br/magazinein_2469289/jogo-fc25-ea-sports-para-ps5/p/238658900/ga/jgpn/"
+   },
+   "data": "2026-12-01",
+   "card": "docs/cards/mg-f2ed25d4753c.jpg",
+   "link_vitrine": "https://www.magazinevoce.com.br/magazinein_2469289/jogo-fc25-ea-sports-para-ps5/p/238658900/ga/jgpn/"
+  },
+  {
+   "loja": "Magalu",
+   "id": "mg-d2ee1e9da5cf",
+   "titulo": "Celular Samsung Galaxy S25 5G 256GB Galaxy AI Azul 6,2\" 12GB RAM Câm. Tripla 50+12+10MP Bateria 4000mAh Dual Chip",
+   "preco": 3887.78,
+   "desconto": 48,
+   "comissao": 0.0,
+   "imagem": "https://a-static.mlcdn.com.br/400x400/celular-samsung-galaxy-s25-5g-256gb-galaxy-ai-azul-62-12gb-ram-cam-tripla-50-12-10mp-bateria-4000mah-dual-chip/magazineluiza/238922700/ffd2cfec8b28e92f5e95b20940bb46e2.jpg",
+   "link": "https://www.magazinevoce.com.br/magazinein_2469289/celular-samsung-galaxy-s25-5g-256gb-galaxy-ai-azul-62-12gb-ram-cam-tripla-50-12-10mp-bateria-4000mah-dual-chip/p/238922700/te/gs25/",
+   "vendas": 0,
+   "nota": 4.8,
+   "links": {
+    "telegram": "https://www.magazinevoce.com.br/magazinein_2469289/celular-samsung-galaxy-s25-5g-256gb-galaxy-ai-azul-62-12gb-ram-cam-tripla-50-12-10mp-bateria-4000mah-dual-chip/p/238922700/te/gs25/",
+    "whatsapp": "https://www.magazinevoce.com.br/magazinein_2469289/celular-samsung-galaxy-s25-5g-256gb-galaxy-ai-azul-62-12gb-ram-cam-tripla-50-12-10mp-bateria-4000mah-dual-chip/p/238922700/te/gs25/",
+    "instagram": "https://www.magazinevoce.com.br/magazinein_2469289/celular-samsung-galaxy-s25-5g-256gb-galaxy-ai-azul-62-12gb-ram-cam-tripla-50-12-10mp-bateria-4000mah-dual-chip/p/238922700/te/gs25/",
+    "pinterest": "https://www.magazinevoce.com.br/magazinein_2469289/celular-samsung-galaxy-s25-5g-256gb-galaxy-ai-azul-62-12gb-ram-cam-tripla-50-12-10mp-bateria-4000mah-dual-chip/p/238922700/te/gs25/",
+    "site": "https://www.magazinevoce.com.br/magazinein_2469289/celular-samsung-galaxy-s25-5g-256gb-galaxy-ai-azul-62-12gb-ram-cam-tripla-50-12-10mp-bateria-4000mah-dual-chip/p/238922700/te/gs25/"
+   },
+   "data": "2026-12-01",
+   "card": "docs/cards/mg-d2ee1e9da5cf.jpg",
+   "link_vitrine": "https://www.magazinevoce.com.br/magazinein_2469289/celular-samsung-galaxy-s25-5g-256gb-galaxy-ai-azul-62-12gb-ram-cam-tripla-50-12-10mp-bateria-4000mah-dual-chip/p/238922700/te/gs25/"
+  },
   {
    "loja": "Mercado Livre",
    "id": "ml-1f79ed4234a0",
