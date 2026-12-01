@@ -100,20 +100,26 @@ try:
     print(f"Amazon: {len(novos_amz)} novas na vitrine")
 except Exception as e:
     print("Aviso: Amazon falhou", e)
+# Loja própria (Vyra): API de afiliados + lista data/vyra.csv (a API só traz peças inscritas no Programa de Afiliados)
+loja_casa = []
+lp = cfg.get("loja_propria") or {}
+if lp.get("shop_id"):
+    import vyra
+    api_casa = []
+    if os.environ.get("SHOPEE_APP_ID"):
+        try:
+            api_casa = shopee.buscar_loja(lp["shop_id"], lp.get("nome", "Loja"))
+        except Exception as e:
+            print("Aviso: loja própria (API) falhou", e)
+    lista_casa = vyra.carregar(lp["shop_id"], lp.get("nome", "Loja"))
+    loja_casa = vyra.juntar(api_casa, lista_casa)
+    print(f"Loja própria: {len(loja_casa)} produtos ({len(api_casa)} pela API, {len(lista_casa)} na lista)")
 # Buscador: catálogo amplo + histórico próprio de preços (1x por dia, a partir das 6h)
 try:
     import catalogo
     if catalogo.precisa_atualizar() or os.environ.get("FORCAR_CATALOGO"):
-        catalogo.atualizar(cfg, hist["vitrine"])
+        catalogo.atualizar(cfg, hist["vitrine"] + loja_casa)
 except Exception as e:
     print("Aviso: catálogo falhou", e)
-loja_casa = []
-lp = cfg.get("loja_propria") or {}
-if lp.get("shop_id") and os.environ.get("SHOPEE_APP_ID"):
-    try:
-        loja_casa = shopee.buscar_loja(lp["shop_id"], lp.get("nome", "Loja"))
-        print(f"Loja própria: {len(loja_casa)} produtos")
-    except Exception as e:
-        print("Aviso: loja própria falhou", e)
 vitrine.gerar(hist["vitrine"], cfg, loja=loja_casa)
 print(f"{len(escolhidas)} ofertas na rodada; vitrine com {len(hist['vitrine'])} itens.")

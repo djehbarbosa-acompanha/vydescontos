@@ -1,9 +1,9 @@
 name: Motor de ofertas
 on:
   schedule:
-    - cron: "0 11 * * *"   # 08h (Brasília)
-    - cron: "0 15 * * *"   # 12h (Reels)
-    - cron: "0 22 * * *"   # 19h (carrossel)
+    - cron: "47 10 * * *"  # ~08h (Brasília); minuto "quebrado": o GitHub atrasa muito os agendamentos de hora cheia
+    - cron: "7 15 * * *"   # 12h07 (Reels: reels.py só publica a partir das 12h)
+    - cron: "41 21 * * *"  # ~19h (carrossel)
   workflow_dispatch: {}
 concurrency: { group: vydescontos, cancel-in-progress: false }
 permissions:

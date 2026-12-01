@@ -33,6 +33,8 @@ data/                   estado versionado (o motor commita)
   magalu/AAAA-MM-DD.csv lotes Magalu (valem 7 dias)
   amazon/AAAA-MM-DD.csv lotes Amazon (valem 7 dias)
   precos.json           histórico próprio {id: [[data, preço], ...]}, 90 dias
+  vyra.csv              peças da Vyra (item_id;titulo;preco;imagem;desconto). A API de afiliados só traz peças
+                        inscritas no Programa de Afiliados; motor/vyra.py junta as duas fontes. Atualizar quando mudar o catálogo da loja.
   historico.json, rodada.json, posts_ig.json, comentarios.json
 docs/                   site publicado
   index.html            vitrine (gerada — não editar à mão, editar vitrine.py)
