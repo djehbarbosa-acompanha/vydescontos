@@ -206,14 +206,14 @@ footer .wrap{display:flex;gap:20px;justify-content:space-between;flex-wrap:wrap}
 <header class="top"><div class="wrap">
 <a class="brand" href="#"><img src="__LOGO__" alt="">Vy<span>descontos</span></a>
 <div class="live"><span class="dot"></span><span>Atualizado __ATUAL__ · próxima atualização __PROX__</span></div>
-<nav><a href="#ofertas">Ofertas</a><a href="#como">Como funciona</a><button class="sv" id="btnSalvos">♡ Salvos<b id="nSalvos">0</b></button></nav>
+<nav><a href="/busca.html">Buscador</a><a href="#ofertas">Ofertas</a><a href="#como">Como funciona</a><button class="sv" id="btnSalvos">♡ Salvos<b id="nSalvos">0</b></button></nav>
 </div></header>
 
 <section class="hero"><div class="wrap">
 <span class="tag"><span class="dot"></span> Monitoramento automático de preços</span>
 <h1>Só oferta com <em>desconto real</em>.<br>Filtrada por dados, não por achismo.</h1>
 <p class="sub">Nosso sistema analisa milhares de produtos por dia na Shopee, no Mercado Livre, na Magalu e na Amazon e mostra só o que tem desconto de verdade, boa avaliação e muitas vendas.</p>
-<div class="ctas"><a class="btn pri" href="#ofertas">Ver ofertas de hoje →</a><a class="btn ghost" href="__INSTA__" target="_blank" rel="noopener">Seguir @vydescontos</a>__TELE__</div>
+<div class="ctas"><a class="btn pri" href="#ofertas">Ver ofertas de hoje →</a><a class="btn ghost" href="/busca.html">Comparar preços nas lojas</a><a class="btn ghost" href="__INSTA__" target="_blank" rel="noopener">Seguir @vydescontos</a>__TELE__</div>
 <div class="kpis mono">
 <div class="kpi"><b>__TOTAL__</b><small>ofertas no ar</small></div>
 <div class="kpi"><b>-__MAIOR__%</b><small>maior desconto</small></div>
