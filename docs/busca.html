@@ -66,7 +66,12 @@ select{background:var(--s1);border:1px solid var(--bd2);color:var(--tx);border-r
 .hist{font-size:11px;color:var(--mu)}.hist em{font-style:normal;color:var(--c2)}
 .go{margin-top:auto;display:flex;justify-content:center;align-items:center;gap:6px;background:var(--s2);border:1px solid var(--bd2);border-radius:10px;padding:10px;font-size:13px;font-weight:700}
 .card:hover .go{background:linear-gradient(90deg,var(--c1),var(--c2));color:#06121a;border-color:transparent}
-.vazio{text-align:center;color:var(--mu);padding:50px 0}
+.vazio{text-align:center;color:var(--mu);padding:50px 0 20px}
+.lojas{margin-top:18px;background:var(--s1);border:1px solid var(--bd);border-radius:16px;padding:14px 16px}
+.lojas p{margin:0 0 10px;font-size:13px;color:var(--mu)}.lojas p b{color:var(--tx)}
+.lojas div{display:flex;gap:10px;flex-wrap:wrap}
+.lojas a{flex:1 1 160px;display:flex;justify-content:space-between;align-items:center;gap:8px;background:var(--s2);border:1px solid var(--bd2);border-radius:12px;padding:11px 14px;font-weight:700;font-size:14px}
+.lojas a:hover{border-color:var(--c1)}.lojas a span{color:var(--mu);font-weight:500;font-size:12px}
 .mais{display:block;margin:22px auto 0;background:var(--s1);border:1px solid var(--bd2);border-radius:12px;padding:12px 22px;font-weight:700}
 footer{border-top:1px solid var(--bd);margin-top:50px;padding:26px 0 40px;color:var(--mu);font-size:12px;line-height:1.7}
 @media(max-width:800px){.best{grid-template-columns:1fr}}
@@ -120,7 +125,9 @@ function entender(q){
   if(m){min=num(m[3]);t=t.replace(m[0]," ")}
   t=t.replace(/r\$\s*[\d.,]+/g," ").replace(/\breais\b/g," ");
   const pal=t.split(/[^a-z0-9]+/).filter(w=>w&&!PARE.has(w));
-  return {pal:pal.map(raiz),min,max,txt:pal.join(" ")};
+  // texto como a pessoa digitou (com acento), sem a parte do preço: vai para a busca das lojas
+  const orig=q.replace(/\b(entre|at[eé]|abaixo de|menos de|no m[aá]ximo|m[aá]x(imo)?|acima de|a partir de|mais de|m[ií]nimo)\s*(r\$\s*)?[\d.,]+\s*(mil|k|reais)?(\s*e\s*(r\$\s*)?[\d.,]+\s*(mil|k|reais)?)?/gi," ").replace(/r\$\s*[\d.,]+/gi," ").replace(/\s+/g," ").trim();
+  return {pal:pal.map(raiz),min,max,txt:pal.join(" "),orig};
 }
 function idx1(it){it._w=norm(it.t).split(/[^a-z0-9]+/).filter(Boolean).map(raiz)}
 function idx(){CAT.itens.forEach(idx1)}
@@ -156,6 +163,15 @@ function filtrados(){let r=FL?R.filter(x=>x.l===FL):R.slice();
   else if(ORD==="vend")r.sort((a,b)=>(b.v||0)-(a.v||0));
   else if(ORD==="nota")r.sort((a,b)=>(b.n||0)-(a.n||0)||(b.v||0)-(a.v||0));
   return r}
+// Lojas sem busca ao vivo liberada (sem API): levamos a pessoa à busca da própria loja, com o link de afiliada.
+const ML_AF="matt_word=db20251021132803&matt_tool=43474324", MAGALU_LOJA="magazinein_2469289", AMZ_TAG="vydescontos-20";
+function nasLojas(txt){
+  if(!txt)return"";
+  const ml=`https://lista.mercadolivre.com.br/${encodeURIComponent(txt.trim().replace(/\s+/g,"-"))}?${ML_AF}`;
+  const mg=`https://www.magazinevoce.com.br/${MAGALU_LOJA}/busca/${encodeURIComponent(txt.trim()).replace(/%20/g,"+")}/`;
+  const az=`https://www.amazon.com.br/s?k=${encodeURIComponent(txt.trim())}&tag=${AMZ_TAG}`;
+  const b=(u,n)=>`<a href="${esc(u)}" target="_blank" rel="noopener sponsored">${n}<span>ver →</span></a>`;
+  return `<div class="lojas"><p>Veja também “<b>${esc(txt)}</b>” direto nas lojas (abre a busca da própria loja):</p><div>${b(ml,"Mercado Livre")}${b(mg,"Magalu")}${b(az,"Amazon")}</div></div>`}
 function card(it){
   const preco=it.p>0?`<b>${brl(it.p)}</b>${it.a?`<s>${brl(it.a)}</s>`:""}`:`<b class="sp">Ver preço na loja</b>`;
   const low=it.h>=5&&it.p>0&&it.p<=it.m?`<span class="low">Menor preço em 30 dias</span>`:"";
@@ -167,7 +183,8 @@ function destaque(rotulo,it){if(!it)return"";return `<a class="bx" href="${esc(i
 let STATUS="";
 function render(e){
   const r=filtrados();shown=0;
-  if(!R.length){$("#area").innerHTML=`${STATUS?`<div class="status">${STATUS}</div>`:""}<div class="vazio">Nada encontrado para “${esc(ULT)}”${e&&e.max?` até ${brl(e.max)}`:""}.<br>Tente uma palavra mais simples ou aumente o valor máximo.</div>`;return}
+  const lojasTxt=nasLojas(e&&(e.orig||e.txt));
+  if(!R.length){$("#area").innerHTML=`${STATUS?`<div class="status">${STATUS}</div>`:""}<div class="vazio">Nada encontrado aqui para “${esc(ULT)}”${e&&e.max?` até ${brl(e.max)}`:""}.<br>Tente uma palavra mais simples ou aumente o valor máximo.</div>${lojasTxt}`;return}
   const cont={};R.forEach(x=>cont[x.l]=(cont[x.l]||0)+1);
   const top=R.slice(0,40),pal=entender(ULT).pal;
   // "mais barato": entre os mais relevantes e, se houver, só os que são o produto em si (título começa com a busca)
@@ -175,7 +192,7 @@ function render(e){
   const barato=compra.length?compra.reduce((a,b)=>b.p<a.p?b:a):null;
   const vendido=top.reduce((a,b)=>(b.v||0)>(a.v||0)?b:a);
   const nota=top.filter(x=>x.v>=100).reduce((a,b)=>((b.n||0)>(a.n||0)?b:a),top[0]);
-  $("#area").innerHTML=`<div class="best">${destaque("Melhor escolha",R[0])}${destaque("Mais barato",barato)}${destaque("Mais vendido",vendido!==R[0]?vendido:nota)}</div>
+  $("#area").innerHTML=`<div class="best">${destaque("Melhor escolha",R[0])}${destaque("Mais barato",barato)}${destaque("Mais vendido",vendido!==R[0]?vendido:nota)}</div>${lojasTxt}
 <div class="status" id="st">${STATUS}</div><div class="bar"><span class="res"><b>${R.length}</b> resultado${R.length>1?"s":""}${e&&(e.max||e.min)?` · ${e.min?"a partir de "+brl(e.min):""}${e.min&&e.max?" e ":""}${e.max?"até "+brl(e.max):""}`:""}</span>
 <select id="ord" aria-label="Ordenar"><option value="rel">Mais relevantes</option><option value="preco">Menor preço</option><option value="desc">Maior desconto</option><option value="vend">Mais vendidos</option><option value="nota">Melhor avaliados</option></select></div>
 <div class="chips" id="lojas"><button class="chip ${FL?"":"on"}" data-l="">Todas as lojas<span class="ct">${R.length}</span></button>${Object.keys(cont).sort().map(l=>`<button class="chip ${FL===l?"on":""}" data-l="${esc(l)}">${esc(l)}<span class="ct">${cont[l]}</span></button>`).join("")}</div>
