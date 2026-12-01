@@ -99,9 +99,101 @@
   "ml-6cad3e9e63d5": "2026-12-01T01:09:09.644276+00:00",
   "ml-ded90eb8853d": "2026-12-01T01:09:09.644276+00:00",
   "mg-e67d6ea180c1": "2026-12-01T01:09:09.644276+00:00",
-  "mg-a991e7dd36e4": "2026-12-01T01:09:09.644276+00:00"
+  "mg-a991e7dd36e4": "2026-12-01T01:09:09.644276+00:00",
+  "ml-417a6fa91bf1": "2026-12-01T11:42:11.398992+00:00",
+  "ml-525389e6e3a4": "2026-12-01T11:42:11.398992+00:00",
+  "mg-c7ce66b44cc2": "2026-12-01T11:42:11.398992+00:00",
+  "mg-4a43a5f5eb2d": "2026-12-01T11:42:11.398992+00:00"
  },
  "vitrine": [
+  {
+   "loja": "Mercado Livre",
+   "id": "ml-417a6fa91bf1",
+   "titulo": "Cascata Natal Com 8 Funções 400 Leds 10 Metros 110v Branco Quente Extensível",
+   "preco": 66.39,
+   "desconto": 67,
+   "comissao": 0.0,
+   "imagem": "https://http2.mlstatic.com/D_Q_NP_2X_820930-MLA117133373939_092026-AB.webp",
+   "link": "https://meli.la/1PDDMJo",
+   "vendas": 10000,
+   "nota": 4.8,
+   "links": {
+    "telegram": "https://meli.la/1PDDMJo",
+    "whatsapp": "https://meli.la/1PDDMJo",
+    "instagram": "https://meli.la/1PDDMJo",
+    "pinterest": "https://meli.la/1PDDMJo",
+    "site": "https://meli.la/1PDDMJo"
+   },
+   "data": "2026-12-01",
+   "card": "docs/cards/ml-417a6fa91bf1.jpg",
+   "link_vitrine": "https://meli.la/1PDDMJo"
+  },
+  {
+   "loja": "Mercado Livre",
+   "id": "ml-525389e6e3a4",
+   "titulo": "Árvore de Natal Pinheiro 210 cm Com 1200 Galhos Realistas e 9 Bolas Vermelhas Gr",
+   "preco": 217.0,
+   "desconto": 69,
+   "comissao": 0.0,
+   "imagem": "https://http2.mlstatic.com/D_Q_NP_2X_964949-MLA120495175135_102026-AB.webp",
+   "link": "https://meli.la/18orQm7",
+   "vendas": 1000,
+   "nota": 4.9,
+   "links": {
+    "telegram": "https://meli.la/18orQm7",
+    "whatsapp": "https://meli.la/18orQm7",
+    "instagram": "https://meli.la/18orQm7",
+    "pinterest": "https://meli.la/18orQm7",
+    "site": "https://meli.la/18orQm7"
+   },
+   "data": "2026-12-01",
+   "card": "docs/cards/ml-525389e6e3a4.jpg",
+   "link_vitrine": "https://meli.la/18orQm7"
+  },
+  {
+   "loja": "Magalu",
+   "id": "mg-c7ce66b44cc2",
+   "titulo": "Smart TV 43\" AOC Full HD DLED 43S5155/78G Roku TV 2025",
+   "preco": 1549.0,
+   "desconto": 62,
+   "comissao": 0.0,
+   "imagem": "https://a-static.mlcdn.com.br/400x400/smart-tv-43-aoc-full-hd-dled-43s5155-78g-roku-tv-2025/magazineluiza/241309100/a4248cccad013b3a384e58d067206d28.jpg",
+   "link": "https://www.magazinevoce.com.br/magazinein_2469289/smart-tv-43-aoc-full-hd-dled-43s5155-78g-roku-tv-2025/p/241309100/et/elit/",
+   "vendas": 0,
+   "nota": 4.8,
+   "links": {
+    "telegram": "https://www.magazinevoce.com.br/magazinein_2469289/smart-tv-43-aoc-full-hd-dled-43s5155-78g-roku-tv-2025/p/241309100/et/elit/",
+    "whatsapp": "https://www.magazinevoce.com.br/magazinein_2469289/smart-tv-43-aoc-full-hd-dled-43s5155-78g-roku-tv-2025/p/241309100/et/elit/",
+    "instagram": "https://www.magazinevoce.com.br/magazinein_2469289/smart-tv-43-aoc-full-hd-dled-43s5155-78g-roku-tv-2025/p/241309100/et/elit/",
+    "pinterest": "https://www.magazinevoce.com.br/magazinein_2469289/smart-tv-43-aoc-full-hd-dled-43s5155-78g-roku-tv-2025/p/241309100/et/elit/",
+    "site": "https://www.magazinevoce.com.br/magazinein_2469289/smart-tv-43-aoc-full-hd-dled-43s5155-78g-roku-tv-2025/p/241309100/et/elit/"
+   },
+   "data": "2026-12-01",
+   "card": "docs/cards/mg-c7ce66b44cc2.jpg",
+   "link_vitrine": "https://www.magazinevoce.com.br/magazinein_2469289/smart-tv-43-aoc-full-hd-dled-43s5155-78g-roku-tv-2025/p/241309100/et/elit/"
+  },
+  {
+   "loja": "Magalu",
+   "id": "mg-4a43a5f5eb2d",
+   "titulo": "Caixa de Som Amplificada Bluetooth Vivensis Vibe Sound V7 Fire 1800W USB",
+   "preco": 1234.04,
+   "desconto": 59,
+   "comissao": 0.0,
+   "imagem": "https://a-static.mlcdn.com.br/400x400/caixa-de-som-amplificada-bluetooth-vivensis-vibe-sound-v7-fire-1800w-usb/magazineluiza/238850000/a1b7e71dde858403ed2add2c2071dc60.jpg",
+   "link": "https://www.magazinevoce.com.br/magazinein_2469289/caixa-de-som-amplificada-bluetooth-vivensis-vibe-sound-v7-fire-1800w-usb/p/238850000/ea/easm/",
+   "vendas": 0,
+   "nota": 4.6,
+   "links": {
+    "telegram": "https://www.magazinevoce.com.br/magazinein_2469289/caixa-de-som-amplificada-bluetooth-vivensis-vibe-sound-v7-fire-1800w-usb/p/238850000/ea/easm/",
+    "whatsapp": "https://www.magazinevoce.com.br/magazinein_2469289/caixa-de-som-amplificada-bluetooth-vivensis-vibe-sound-v7-fire-1800w-usb/p/238850000/ea/easm/",
+    "instagram": "https://www.magazinevoce.com.br/magazinein_2469289/caixa-de-som-amplificada-bluetooth-vivensis-vibe-sound-v7-fire-1800w-usb/p/238850000/ea/easm/",
+    "pinterest": "https://www.magazinevoce.com.br/magazinein_2469289/caixa-de-som-amplificada-bluetooth-vivensis-vibe-sound-v7-fire-1800w-usb/p/238850000/ea/easm/",
+    "site": "https://www.magazinevoce.com.br/magazinein_2469289/caixa-de-som-amplificada-bluetooth-vivensis-vibe-sound-v7-fire-1800w-usb/p/238850000/ea/easm/"
+   },
+   "data": "2026-12-01",
+   "card": "docs/cards/mg-4a43a5f5eb2d.jpg",
+   "link_vitrine": "https://www.magazinevoce.com.br/magazinein_2469289/caixa-de-som-amplificada-bluetooth-vivensis-vibe-sound-v7-fire-1800w-usb/p/238850000/ea/easm/"
+  },
   {
    "loja": "Mercado Livre",
    "id": "ml-6cad3e9e63d5",
