@@ -2,91 +2,91 @@
  "ofertas": [
   {
    "loja": "Mercado Livre",
-   "id": "ml-be48232b705a",
-   "titulo": "Impressora Multifuncional HP Smart Tank 589 Tanque de Tinta Colorida Wi-Fi, USB",
-   "preco": 686.1,
-   "desconto": 44,
+   "id": "ml-4f89d24843a7",
+   "titulo": "Smart TV Philco 60\" P60VIK 4K UHD LED Roku Dolby Audio Wi-Fi HDR10",
+   "preco": 2649.0,
+   "desconto": 47,
    "comissao": 0.0,
-   "imagem": "https://http2.mlstatic.com/D_Q_NP_2X_696371-MLA119752928842_112026-AB.webp",
-   "link": "https://meli.la/1gTRiKC",
-   "vendas": 5000,
-   "nota": 4.9,
+   "imagem": "https://http2.mlstatic.com/D_Q_NP_2X_749790-MLA114385704722_082026-AB.webp",
+   "link": "https://meli.la/1MPsVTz",
+   "vendas": 1000,
+   "nota": 4.8,
    "links": {
-    "telegram": "https://meli.la/1gTRiKC",
-    "whatsapp": "https://meli.la/1gTRiKC",
-    "instagram": "https://meli.la/1gTRiKC",
-    "pinterest": "https://meli.la/1gTRiKC",
-    "site": "https://meli.la/1gTRiKC"
+    "telegram": "https://meli.la/1MPsVTz",
+    "whatsapp": "https://meli.la/1MPsVTz",
+    "instagram": "https://meli.la/1MPsVTz",
+    "pinterest": "https://meli.la/1MPsVTz",
+    "site": "https://meli.la/1MPsVTz"
    },
    "data": "2026-12-02",
-   "card": "docs/cards/ml-be48232b705a.jpg",
-   "link_vitrine": "https://meli.la/1gTRiKC"
+   "card": "docs/cards/ml-4f89d24843a7.jpg",
+   "link_vitrine": "https://meli.la/1MPsVTz"
   },
   {
    "loja": "Mercado Livre",
-   "id": "ml-a0fb8b9bced8",
-   "titulo": "Celular Samsung Galaxy A17 5G Com IA, 128gb, 4gb Ram, Câm De 50mp, Tela De 6.7\"",
-   "preco": 1044.0,
-   "desconto": 44,
+   "id": "ml-e9d159011a47",
+   "titulo": "Cafeteira Nescafé Dolce Gusto Mini Me 2.0",
+   "preco": 359.94,
+   "desconto": 40,
    "comissao": 0.0,
-   "imagem": "https://http2.mlstatic.com/D_Q_NP_2X_864503-MLA118251143201_092026-AB.webp",
-   "link": "https://meli.la/2NynHFN",
-   "vendas": 50000,
-   "nota": 4.8,
-   "links": {
-    "telegram": "https://meli.la/2NynHFN",
-    "whatsapp": "https://meli.la/2NynHFN",
-    "instagram": "https://meli.la/2NynHFN",
-    "pinterest": "https://meli.la/2NynHFN",
-    "site": "https://meli.la/2NynHFN"
-   },
-   "data": "2026-12-02",
-   "card": "docs/cards/ml-a0fb8b9bced8.jpg",
-   "link_vitrine": "https://meli.la/2NynHFN"
-  },
-  {
-   "loja": "Magalu",
-   "id": "mg-a00e542120eb",
-   "titulo": "Notebook Samsung Galaxy Book4 NP750XGK-LG3BR Intel Core 5 8GB RAM 512GB SSD 15,6\" Full HD Windows 11",
-   "preco": 3887.78,
-   "desconto": 44,
-   "comissao": 0.0,
-   "imagem": "https://a-static.mlcdn.com.br/400x400/notebook-samsung-galaxy-book4-np750xgk-lg3br-intel-core-5-8gb-ram-512gb-ssd-156-full-hd-windows-11/magazineluiza/242119800/97a5c34f4284a3cfa152f147921464fa.jpg",
-   "link": "https://www.magazinevoce.com.br/magazinein_2469289/notebook-samsung-galaxy-book4-np750xgk-lg3br-intel-core-5-8gb-ram-512gb-ssd-156-full-hd-windows-11/p/242119800/in/nsbo/",
-   "vendas": 0,
-   "nota": 4.7,
-   "links": {
-    "telegram": "https://www.magazinevoce.com.br/magazinein_2469289/notebook-samsung-galaxy-book4-np750xgk-lg3br-intel-core-5-8gb-ram-512gb-ssd-156-full-hd-windows-11/p/242119800/in/nsbo/",
-    "whatsapp": "https://www.magazinevoce.com.br/magazinein_2469289/notebook-samsung-galaxy-book4-np750xgk-lg3br-intel-core-5-8gb-ram-512gb-ssd-156-full-hd-windows-11/p/242119800/in/nsbo/",
-    "instagram": "https://www.magazinevoce.com.br/magazinein_2469289/notebook-samsung-galaxy-book4-np750xgk-lg3br-intel-core-5-8gb-ram-512gb-ssd-156-full-hd-windows-11/p/242119800/in/nsbo/",
-    "pinterest": "https://www.magazinevoce.com.br/magazinein_2469289/notebook-samsung-galaxy-book4-np750xgk-lg3br-intel-core-5-8gb-ram-512gb-ssd-156-full-hd-windows-11/p/242119800/in/nsbo/",
-    "site": "https://www.magazinevoce.com.br/magazinein_2469289/notebook-samsung-galaxy-book4-np750xgk-lg3br-intel-core-5-8gb-ram-512gb-ssd-156-full-hd-windows-11/p/242119800/in/nsbo/"
-   },
-   "data": "2026-12-02",
-   "card": "docs/cards/mg-a00e542120eb.jpg",
-   "link_vitrine": "https://www.magazinevoce.com.br/magazinein_2469289/notebook-samsung-galaxy-book4-np750xgk-lg3br-intel-core-5-8gb-ram-512gb-ssd-156-full-hd-windows-11/p/242119800/in/nsbo/"
-  },
-  {
-   "loja": "Magalu",
-   "id": "mg-fb991db19dac",
-   "titulo": "Kit Mala Viagem 3Pçs P/M/G 15 23 e 30Kg",
-   "preco": 558.9,
-   "desconto": 44,
-   "comissao": 0.0,
-   "imagem": "https://a-static.mlcdn.com.br/400x400/kit-mala-viagem-3pcs-p-m-g-15-23-e-30kg/magazineluiza/241090600/9995aada8d4077e8f0f281e1fe247393.jpg",
-   "link": "https://www.magazinevoce.com.br/magazinein_2469289/kit-mala-viagem-3pcs-p-m-g-15-23-e-30kg/p/241090600/md/csmn/",
-   "vendas": 0,
+   "imagem": "https://http2.mlstatic.com/D_Q_NP_2X_789077-MLA118811585732_102026-AB.webp",
+   "link": "https://meli.la/2PAjWYb",
+   "vendas": 1000,
    "nota": 4.9,
    "links": {
-    "telegram": "https://www.magazinevoce.com.br/magazinein_2469289/kit-mala-viagem-3pcs-p-m-g-15-23-e-30kg/p/241090600/md/csmn/",
-    "whatsapp": "https://www.magazinevoce.com.br/magazinein_2469289/kit-mala-viagem-3pcs-p-m-g-15-23-e-30kg/p/241090600/md/csmn/",
-    "instagram": "https://www.magazinevoce.com.br/magazinein_2469289/kit-mala-viagem-3pcs-p-m-g-15-23-e-30kg/p/241090600/md/csmn/",
-    "pinterest": "https://www.magazinevoce.com.br/magazinein_2469289/kit-mala-viagem-3pcs-p-m-g-15-23-e-30kg/p/241090600/md/csmn/",
-    "site": "https://www.magazinevoce.com.br/magazinein_2469289/kit-mala-viagem-3pcs-p-m-g-15-23-e-30kg/p/241090600/md/csmn/"
+    "telegram": "https://meli.la/2PAjWYb",
+    "whatsapp": "https://meli.la/2PAjWYb",
+    "instagram": "https://meli.la/2PAjWYb",
+    "pinterest": "https://meli.la/2PAjWYb",
+    "site": "https://meli.la/2PAjWYb"
    },
    "data": "2026-12-02",
-   "card": "docs/cards/mg-fb991db19dac.jpg",
-   "link_vitrine": "https://www.magazinevoce.com.br/magazinein_2469289/kit-mala-viagem-3pcs-p-m-g-15-23-e-30kg/p/241090600/md/csmn/"
+   "card": "docs/cards/ml-e9d159011a47.jpg",
+   "link_vitrine": "https://meli.la/2PAjWYb"
+  },
+  {
+   "loja": "Magalu",
+   "id": "mg-6791a46eac31",
+   "titulo": "Creatina Mono-hidratada Black Skull Turbo em Pó 300g sem Sabor",
+   "preco": 31.0,
+   "desconto": 44,
+   "comissao": 0.0,
+   "imagem": "https://a-static.mlcdn.com.br/400x400/creatina-mono-hidratada-black-skull-turbo-em-po-300g-sem-sabor/magazineluiza/230942500/c9327c18381fe3fb3b1a29b807f0f9af.jpg",
+   "link": "https://www.magazinevoce.com.br/magazinein_2469289/creatina-mono-hidratada-black-skull-turbo-em-po-300g-sem-sabor/p/230942500/sa/sacr/",
+   "vendas": 0,
+   "nota": 4.8,
+   "links": {
+    "telegram": "https://www.magazinevoce.com.br/magazinein_2469289/creatina-mono-hidratada-black-skull-turbo-em-po-300g-sem-sabor/p/230942500/sa/sacr/",
+    "whatsapp": "https://www.magazinevoce.com.br/magazinein_2469289/creatina-mono-hidratada-black-skull-turbo-em-po-300g-sem-sabor/p/230942500/sa/sacr/",
+    "instagram": "https://www.magazinevoce.com.br/magazinein_2469289/creatina-mono-hidratada-black-skull-turbo-em-po-300g-sem-sabor/p/230942500/sa/sacr/",
+    "pinterest": "https://www.magazinevoce.com.br/magazinein_2469289/creatina-mono-hidratada-black-skull-turbo-em-po-300g-sem-sabor/p/230942500/sa/sacr/",
+    "site": "https://www.magazinevoce.com.br/magazinein_2469289/creatina-mono-hidratada-black-skull-turbo-em-po-300g-sem-sabor/p/230942500/sa/sacr/"
+   },
+   "data": "2026-12-02",
+   "card": "docs/cards/mg-6791a46eac31.jpg",
+   "link_vitrine": "https://www.magazinevoce.com.br/magazinein_2469289/creatina-mono-hidratada-black-skull-turbo-em-po-300g-sem-sabor/p/230942500/sa/sacr/"
+  },
+  {
+   "loja": "Magalu",
+   "id": "mg-ecb2feacb9ed",
+   "titulo": "Mala de Bordo Viagem 15Kg Rod 360 Cabine",
+   "preco": 168.9,
+   "desconto": 44,
+   "comissao": 0.0,
+   "imagem": "https://a-static.mlcdn.com.br/400x400/mala-de-bordo-viagem-15kg-rod-360-cabine/magazineluiza/241090500/7fe78aebc3a92a9ae06965a94491c89b.jpg",
+   "link": "https://www.magazinevoce.com.br/magazinein_2469289/mala-de-bordo-viagem-15kg-rod-360-cabine/p/241090500/md/mlvu/",
+   "vendas": 0,
+   "nota": 4.5,
+   "links": {
+    "telegram": "https://www.magazinevoce.com.br/magazinein_2469289/mala-de-bordo-viagem-15kg-rod-360-cabine/p/241090500/md/mlvu/",
+    "whatsapp": "https://www.magazinevoce.com.br/magazinein_2469289/mala-de-bordo-viagem-15kg-rod-360-cabine/p/241090500/md/mlvu/",
+    "instagram": "https://www.magazinevoce.com.br/magazinein_2469289/mala-de-bordo-viagem-15kg-rod-360-cabine/p/241090500/md/mlvu/",
+    "pinterest": "https://www.magazinevoce.com.br/magazinein_2469289/mala-de-bordo-viagem-15kg-rod-360-cabine/p/241090500/md/mlvu/",
+    "site": "https://www.magazinevoce.com.br/magazinein_2469289/mala-de-bordo-viagem-15kg-rod-360-cabine/p/241090500/md/mlvu/"
+   },
+   "data": "2026-12-02",
+   "card": "docs/cards/mg-ecb2feacb9ed.jpg",
+   "link_vitrine": "https://www.magazinevoce.com.br/magazinein_2469289/mala-de-bordo-viagem-15kg-rod-360-cabine/p/241090500/md/mlvu/"
   }
  ]
 }
