@@ -111,9 +111,101 @@
   "ml-4cbff4a7a5b0": "2026-12-01T23:51:35.564065+00:00",
   "ml-a563f60ca80b": "2026-12-01T23:51:35.564065+00:00",
   "mg-f2ed25d4753c": "2026-12-01T23:51:35.564065+00:00",
-  "mg-d2ee1e9da5cf": "2026-12-01T23:51:35.564065+00:00"
+  "mg-d2ee1e9da5cf": "2026-12-01T23:51:35.564065+00:00",
+  "ml-a41a52d57d6c": "2026-12-02T12:24:13.484933+00:00",
+  "ml-c4e6fc452ec3": "2026-12-02T12:24:13.484933+00:00",
+  "mg-12405ccf5e80": "2026-12-02T12:24:13.484933+00:00",
+  "mg-a3e92d92c4eb": "2026-12-02T12:24:13.484933+00:00"
  },
  "vitrine": [
+  {
+   "loja": "Mercado Livre",
+   "id": "ml-a41a52d57d6c",
+   "titulo": "Celular Samsung Galaxy A57 5g 128gb, 8gb Ram, Câmera 50mp, Ip68, Super Amoled",
+   "preco": 1799.0,
+   "desconto": 53,
+   "comissao": 0.0,
+   "imagem": "https://http2.mlstatic.com/D_Q_NP_2X_621426-MLA117326270324_102026-AB.webp",
+   "link": "https://meli.la/1EMyaME",
+   "vendas": 10000,
+   "nota": 4.9,
+   "links": {
+    "telegram": "https://meli.la/1EMyaME",
+    "whatsapp": "https://meli.la/1EMyaME",
+    "instagram": "https://meli.la/1EMyaME",
+    "pinterest": "https://meli.la/1EMyaME",
+    "site": "https://meli.la/1EMyaME"
+   },
+   "data": "2026-12-02",
+   "card": "docs/cards/ml-a41a52d57d6c.jpg",
+   "link_vitrine": "https://meli.la/1EMyaME"
+  },
+  {
+   "loja": "Mercado Livre",
+   "id": "ml-c4e6fc452ec3",
+   "titulo": "Smart Tv Samsung 32 Ls32h5000fgxzd Hd Led Wifi Hdmi 110/220v",
+   "preco": 1002.0,
+   "desconto": 50,
+   "comissao": 0.0,
+   "imagem": "https://http2.mlstatic.com/D_Q_NP_2X_896538-MLA118637745827_102026-AB.webp",
+   "link": "https://meli.la/1zbkPkV",
+   "vendas": 50000,
+   "nota": 4.8,
+   "links": {
+    "telegram": "https://meli.la/1zbkPkV",
+    "whatsapp": "https://meli.la/1zbkPkV",
+    "instagram": "https://meli.la/1zbkPkV",
+    "pinterest": "https://meli.la/1zbkPkV",
+    "site": "https://meli.la/1zbkPkV"
+   },
+   "data": "2026-12-02",
+   "card": "docs/cards/ml-c4e6fc452ec3.jpg",
+   "link_vitrine": "https://meli.la/1zbkPkV"
+  },
+  {
+   "loja": "Magalu",
+   "id": "mg-12405ccf5e80",
+   "titulo": "Caixa de Som LG Xboom RNC7 Multi Bluetooth 8” com Tweeter 2 USB Optical Iluminação Colorida Party Mode Le",
+   "preco": 1199.0,
+   "desconto": 48,
+   "comissao": 0.0,
+   "imagem": "https://a-static.mlcdn.com.br/400x400/caixa-de-som-lg-xboom-rnc7-multi-bluetooth-8-com-tweeter-2-usb-optical-iluminacao-colorida-party-mode-le/magazineluiza/237451000/70b8db6cc7262eaeed1b97bac72c4161.jpg",
+   "link": "https://www.magazinevoce.com.br/magazinein_2469289/caixa-de-som-lg-xboom-rnc7-multi-bluetooth-8-com-tweeter-2-usb-optical-iluminacao-colorida-party-mode-le/p/237451000/ea/easm/",
+   "vendas": 0,
+   "nota": 4.8,
+   "links": {
+    "telegram": "https://www.magazinevoce.com.br/magazinein_2469289/caixa-de-som-lg-xboom-rnc7-multi-bluetooth-8-com-tweeter-2-usb-optical-iluminacao-colorida-party-mode-le/p/237451000/ea/easm/",
+    "whatsapp": "https://www.magazinevoce.com.br/magazinein_2469289/caixa-de-som-lg-xboom-rnc7-multi-bluetooth-8-com-tweeter-2-usb-optical-iluminacao-colorida-party-mode-le/p/237451000/ea/easm/",
+    "instagram": "https://www.magazinevoce.com.br/magazinein_2469289/caixa-de-som-lg-xboom-rnc7-multi-bluetooth-8-com-tweeter-2-usb-optical-iluminacao-colorida-party-mode-le/p/237451000/ea/easm/",
+    "pinterest": "https://www.magazinevoce.com.br/magazinein_2469289/caixa-de-som-lg-xboom-rnc7-multi-bluetooth-8-com-tweeter-2-usb-optical-iluminacao-colorida-party-mode-le/p/237451000/ea/easm/",
+    "site": "https://www.magazinevoce.com.br/magazinein_2469289/caixa-de-som-lg-xboom-rnc7-multi-bluetooth-8-com-tweeter-2-usb-optical-iluminacao-colorida-party-mode-le/p/237451000/ea/easm/"
+   },
+   "data": "2026-12-02",
+   "card": "docs/cards/mg-12405ccf5e80.jpg",
+   "link_vitrine": "https://www.magazinevoce.com.br/magazinein_2469289/caixa-de-som-lg-xboom-rnc7-multi-bluetooth-8-com-tweeter-2-usb-optical-iluminacao-colorida-party-mode-le/p/237451000/ea/easm/"
+  },
+  {
+   "loja": "Magalu",
+   "id": "mg-a3e92d92c4eb",
+   "titulo": "Celular Samsung Galaxy A37 128GB 5G 6GB RAM Preto 6,7\" Câm Tripla + Selfie 12MP",
+   "preco": 1777.0,
+   "desconto": 46,
+   "comissao": 0.0,
+   "imagem": "https://a-static.mlcdn.com.br/400x400/celular-samsung-galaxy-a37-128gb-5g-6gb-ram-preto-67-cam-tripla-selfie-12mp/magazineluiza/241492200/d5d3fffd917ca95946b8fa36582c7c40.jpg",
+   "link": "https://www.magazinevoce.com.br/magazinein_2469289/celular-samsung-galaxy-a37-128gb-5g-6gb-ram-preto-67-cam-tripla-selfie-12mp/p/241492200/te/ga37/",
+   "vendas": 0,
+   "nota": 4.8,
+   "links": {
+    "telegram": "https://www.magazinevoce.com.br/magazinein_2469289/celular-samsung-galaxy-a37-128gb-5g-6gb-ram-preto-67-cam-tripla-selfie-12mp/p/241492200/te/ga37/",
+    "whatsapp": "https://www.magazinevoce.com.br/magazinein_2469289/celular-samsung-galaxy-a37-128gb-5g-6gb-ram-preto-67-cam-tripla-selfie-12mp/p/241492200/te/ga37/",
+    "instagram": "https://www.magazinevoce.com.br/magazinein_2469289/celular-samsung-galaxy-a37-128gb-5g-6gb-ram-preto-67-cam-tripla-selfie-12mp/p/241492200/te/ga37/",
+    "pinterest": "https://www.magazinevoce.com.br/magazinein_2469289/celular-samsung-galaxy-a37-128gb-5g-6gb-ram-preto-67-cam-tripla-selfie-12mp/p/241492200/te/ga37/",
+    "site": "https://www.magazinevoce.com.br/magazinein_2469289/celular-samsung-galaxy-a37-128gb-5g-6gb-ram-preto-67-cam-tripla-selfie-12mp/p/241492200/te/ga37/"
+   },
+   "data": "2026-12-02",
+   "card": "docs/cards/mg-a3e92d92c4eb.jpg",
+   "link_vitrine": "https://www.magazinevoce.com.br/magazinein_2469289/celular-samsung-galaxy-a37-128gb-5g-6gb-ram-preto-67-cam-tripla-selfie-12mp/p/241492200/te/ga37/"
+  },
   {
    "loja": "Mercado Livre",
    "id": "ml-4cbff4a7a5b0",
