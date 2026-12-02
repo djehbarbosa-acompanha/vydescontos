@@ -274,7 +274,50 @@ function chaveOk(url, env) {
   return k.length >= 16 && url.searchParams.get("chave") === k;
 }
 
+// ---------- relógio (Cron Trigger da Cloudflare, "* * * * *") ----------
+// O agendamento do GitHub Actions atrasa horas ou some. A Cloudflare roda este relógio todo minuto
+// e, no horário certo, manda o GitHub rodar o robô (workflow_dispatch).
+// Secret GITHUB_TOKEN (da Djeh): token fine-grained só deste repositório, permissão "Actions: Read and write".
+// Horários em UTC (Brasília = UTC-3).
+const REPO = "djehbarbosa-acompanha/vydescontos";
+export const AGENDA = [
+  { robo: "motor.yml", quando: ["10:47", "15:07", "22:11"] },     // 07h47, 12h07 (Reels), 19h11 (carrossel) BRT
+  { robo: "stories.yml", quando: ["12:03", "16:03", "00:03"] },   // 09h03, 13h03, 21h03 BRT
+  { robo: "comentarios.yml", aCada15: true, horas: [10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 0, 1, 2] }, // 07h–23h BRT
+];
+
+export function robosDaHora(data) {
+  const h = data.getUTCHours(), m = data.getUTCMinutes();
+  const hhmm = `${String(h).padStart(2, "0")}:${String(m).padStart(2, "0")}`;
+  return AGENDA.filter((a) => (a.quando && a.quando.includes(hhmm)) || (a.aCada15 && m % 15 === 0 && a.horas.includes(h))).map((a) => a.robo);
+}
+
+export async function dispararRobo(robo, env) {
+  const r = await fetch(`https://api.github.com/repos/${REPO}/actions/workflows/${robo}/dispatches`, {
+    method: "POST",
+    headers: {
+      Authorization: `Bearer ${(env.GITHUB_TOKEN || "").trim()}`, Accept: "application/vnd.github+json",
+      "X-GitHub-Api-Version": "2022-11-28", "User-Agent": "vydescontos-relogio", "Content-Type": "application/json",
+    },
+    body: JSON.stringify({ ref: "main" }),
+  });
+  if (r.status !== 204) throw new Error(`${robo}: GitHub respondeu ${r.status} ${(await r.text()).slice(0, 200)}`);
+  return true;
+}
+
+async function relogio(quando, env) {
+  if (!env.GITHUB_TOKEN) { console.log("relógio: falta o Secret GITHUB_TOKEN"); return []; }
+  const robos = robosDaHora(new Date(quando));
+  const res = await Promise.allSettled(robos.map((r) => dispararRobo(r, env)));
+  res.forEach((x, i) => console.log("relógio:", robos[i], x.status === "fulfilled" ? "disparado" : String(x.reason)));
+  return robos;
+}
+
 export default {
+  async scheduled(evento, env, ctx) {
+    ctx.waitUntil(relogio(evento.scheduledTime, env));
+  },
+
   async fetch(req, env, ctx) {
     const url = new URL(req.url), origem = req.headers.get("Origin") || "";
     if (req.method === "OPTIONS") return new Response(null, { status: 204, headers: cors(origem) });

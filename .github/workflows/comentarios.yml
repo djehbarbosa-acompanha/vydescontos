@@ -1,7 +1,7 @@
 name: Robo Comenta LINK
 on:
-  schedule:
-    - cron: "*/15 10-23,0-2 * * *"
+  # Horários: quem dispara é o relógio da Cloudflare (worker/busca.js → AGENDA).
+  # O agendamento do GitHub atrasava ou pulava rodadas.
   workflow_dispatch: {}
 concurrency: { group: vydescontos, cancel-in-progress: false }
 permissions:

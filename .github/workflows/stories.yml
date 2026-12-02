@@ -1,10 +1,8 @@
 name: Stories do Instagram
 # A API do Instagram não põe figurinha de link: o motor manda a arte + o link para o Telegram da Djeh.
 on:
-  schedule:
-    - cron: "3 12 * * *"   # 9h03 (Brasília)
-    - cron: "3 16 * * *"   # 13h03
-    - cron: "3 0 * * *"    # 21h03
+  # Horários: quem dispara é o relógio da Cloudflare (worker/busca.js → AGENDA).
+  # O agendamento do GitHub atrasava ou pulava rodadas.
   workflow_dispatch: {}
 concurrency: { group: vydescontos, cancel-in-progress: false }
 permissions:

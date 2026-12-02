@@ -38,6 +38,20 @@ Sem o KV, o `/clique` só responde 204 e não conta nada (o site não quebra).
 - Limite por IP: 30 buscas e 60 cliques por minuto (429 acima disso).
 - `/cliques` exige `?chave=` igual ao Secret `RELATORIO_CHAVE`.
 
+## Relógio dos robôs (desde 02/12/2026)
+O agendamento do GitHub Actions atrasava ou pulava rodadas (ex.: o motor das 8h não rodou em 02/12).
+Agora quem dá a hora é a Cloudflare: Cron Trigger `* * * * *` no Worker → `scheduled()` → `robosDaHora()`
+confere a lista `AGENDA` (horários em **UTC**) e chama a API do GitHub (`workflow_dispatch`) para o robô da vez.
+- motor.yml: 10:47, 15:07, 22:11 UTC (08h47, 12h07, 19h11 BRT)
+- stories.yml: 12:03, 16:03, 00:03 UTC (09h03, 13h03, 21h03 BRT)
+- comentarios.yml: a cada 15 min, das 07h às 23h45 BRT
+- Os `.yml` não têm mais `schedule:` (só `workflow_dispatch`), para nada rodar duas vezes.
+- Precisa do Secret `GITHUB_TOKEN` no Worker: token fine-grained `vydescontos-relogio`, só o repositório
+  vydescontos, permissão **Actions: Read and write** (criado pela Djeh). **Quando o token vencer, os robôs param**:
+  gerar outro no GitHub e trocar o Secret.
+- Conferir: GitHub → Actions → as rodadas aparecem como "workflow_dispatch". Erros aparecem nos logs do Worker.
+- Mudar horário: editar `AGENDA` em `busca.js`, rodar `node worker/teste.mjs` e reimplantar.
+
 ## Quando mexer
 - Mudou `bloqueio_replicas` no `config.json` → atualizar a lista `BLOQ` em `busca.js` e reimplantar.
 - Teste sem chaves reais: `node worker/teste.mjs`.

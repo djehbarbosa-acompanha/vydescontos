@@ -1,7 +1,7 @@
 // Teste do Worker sem chaves reais: simula as respostas da Shopee e da Lomadee.
 // Rodar: node worker/teste.mjs
 import assert from "node:assert/strict";
-import w, { passouDoLimite, chaveClique, assinaturaShopee, bloqueado, linkLomadee, categoria, lojaDoLink } from "./busca.js";
+import w, { passouDoLimite, robosDaHora, dispararRobo, chaveClique, assinaturaShopee, bloqueado, linkLomadee, categoria, lojaDoLink } from "./busca.js";
 assert.equal(lojaDoLink("https://www.magazinemateus.com.br/kit/p"), "magazinemateus.com.br");
 
 // assinatura igual à do motor/shopee.py: sha256(app_id + ts + payload + secret)
@@ -113,4 +113,26 @@ assert.equal(chaveClique({ l: "<script>", s: "" }, "2026-12-02"), "c|2026-12-02|
   const rel = await (await w.fetch(new Request("https://w/cliques?dias=7&chave=chave-de-teste-123456"), env2, ctx)).json();
   assert.equal(rel.total, 2); assert.equal(rel.por_loja["Mercado Livre"], 2); assert.equal(rel.por_campanha["instagram/car20261207"], 2);
   console.log("cliques: ok");
+}
+
+// relógio: horários (UTC) -> robôs
+{
+  const em = (hhmm) => robosDaHora(new Date(`2026-12-02T${hhmm}:00Z`));
+  assert.deepEqual(em("10:47"), ["motor.yml"]);
+  assert.deepEqual(em("12:03"), ["stories.yml"]);
+  assert.deepEqual(em("00:03"), ["stories.yml"]);
+  assert.deepEqual(em("15:00"), ["comentarios.yml"]);
+  assert.deepEqual(em("15:07"), ["motor.yml"]);
+  assert.deepEqual(em("22:11"), ["motor.yml"]);
+  assert.deepEqual(em("05:00"), []);      // 02h BRT: robô de comentários dorme
+  assert.deepEqual(em("10:48"), []);
+  let pedido;
+  globalThis.fetch = async (url, op) => { pedido = { url: String(url), op }; return new Response(null, { status: 204 }); };
+  await dispararRobo("motor.yml", { GITHUB_TOKEN: "tk" });
+  assert.equal(pedido.url, "https://api.github.com/repos/djehbarbosa-acompanha/vydescontos/actions/workflows/motor.yml/dispatches");
+  assert.equal(JSON.parse(pedido.op.body).ref, "main");
+  assert.equal(pedido.op.headers.Authorization, "Bearer tk");
+  globalThis.fetch = async () => new Response("Bad credentials", { status: 401 });
+  await assert.rejects(dispararRobo("motor.yml", { GITHUB_TOKEN: "x" }), /401/);
+  console.log("relógio: ok");
 }

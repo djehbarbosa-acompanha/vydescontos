@@ -1,9 +1,7 @@
 name: Motor de ofertas
 on:
-  schedule:
-    - cron: "47 10 * * *"  # ~08h (Brasília); minuto "quebrado": o GitHub atrasa muito os agendamentos de hora cheia
-    - cron: "7 15 * * *"   # 12h07 (Reels: reels.py só gera a partir das 12h)
-    - cron: "11 22 * * *"  # 19h11 (carrossel/educativo: ig_post.py só gera a partir das 19h)
+  # Horários: quem dispara é o relógio da Cloudflare (worker/busca.js → AGENDA).
+  # O agendamento do GitHub atrasava ou pulava rodadas.
   workflow_dispatch: {}
 concurrency: { group: vydescontos, cancel-in-progress: false }
 permissions:

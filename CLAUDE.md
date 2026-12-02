@@ -57,6 +57,7 @@ config.json             filtros, vagas por loja (ml_por_rodada, magalu_por_rodad
   motor.yml             ~08h47, 12h07, 19h11 BRT + manual (workflow_dispatch)
   stories.yml           9h03, 13h03, 21h03 BRT (stories para o Telegram da Djeh)
   comentarios.yml       a cada 15 min (direct + pedidos de story pelo Telegram)
+  (os horários acima são disparados pelo relógio da Cloudflare no Worker, não pelo schedule do GitHub; ver worker/LEIAME.md)
   teste.yml, instalar.yml
 ```
 Campos do catálogo: i=id, l=loja, t=título, p=preço, d=% desconto, n=nota, v=vendas, img, u=link afiliado, c=categoria, a=preço "de", m/x=mín/máx 30 dias, h=dias de histórico.
@@ -121,5 +122,6 @@ Afiliação às marcas na Lomadee · dados de pagamento no Influenciador Magalu 
 
 ## Conhecidos
 - Shopee às vezes devolve "System Error 10000" → o motor só pula a rodada.
+- Robôs não rodaram no horário → ver o Secret GITHUB_TOKEN do Worker (token `vydescontos-relogio`, pode ter vencido) e os logs do Worker.
 - Token do Instagram (IG_TOKEN, tipo EAA) pode expirar → gerar de novo no app "Vydescontos Motor" (1479734344115395), portfólio "Vydescontos" (2162675531350759, **não excluir**); a Djeh atualiza o Secret.
 - WhatsApp com capa antiga → compartilhar `vydescontos.com.br/?v=2`.
