@@ -1,4 +1,50 @@
 {
+ "18210801928374632": {
+  "tipo": "carrossel",
+  "slug": "car20261202",
+  "tema": "beleza",
+  "ofertas": [
+   {
+    "id": "shopee-58214668571",
+    "titulo": "Hidrabene Protetor Solar Clareador Facial 70 FPS",
+    "preco": 28.95,
+    "loja": "Shopee",
+    "link": "https://s.shopee.com.br/2LaL1bZXSf"
+   },
+   {
+    "id": "shopee-23494419761",
+    "titulo": "uporte Universal de Alumínio De Base Com Rodinha Para Geladeira Fogão ",
+    "preco": 36.98,
+    "loja": "Shopee",
+    "link": "https://s.shopee.com.br/W8gqEh00r"
+   },
+   {
+    "id": "shopee-58206930308",
+    "titulo": "ESSÊNCIAS 20ML + UMIDIFICADOR | AROMAS PARA CASA | PERFUME AMBIENTE",
+    "preco": 29.99,
+    "loja": "Shopee",
+    "link": "https://s.shopee.com.br/3B9S18alWo"
+   },
+   {
+    "id": "shopee-20597875246",
+    "titulo": "ANA1108-12 Kits de 8 mini Conjunto De Pincéis De Maquiagem",
+    "preco": 30.46,
+    "loja": "Shopee",
+    "link": "https://s.shopee.com.br/1CQFJnEW5"
+   },
+   {
+    "id": "shopee-23698517705",
+    "titulo": "Escova Secadora 110V Alisador Elétrica Quente Cabelo Com 3 Em1 Hair St",
+    "preco": 36.99,
+    "loja": "Shopee",
+    "link": "https://s.shopee.com.br/6An3aePgjd"
+   }
+  ],
+  "link_busca": "https://vydescontos.com.br/busca.html?q=maquiagem%20at%C3%A9%2080&utm_source=instagram&utm_medium=direct&utm_campaign=car20261202",
+  "data_post": "2026-12-02",
+  "nome": null,
+  "data": "2026-12-02T22:14:09.875097+00:00"
+ },
  "18182837173446000": {
   "tipo": "reels",
   "slug": "reels20261202",
