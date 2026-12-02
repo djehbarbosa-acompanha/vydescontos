@@ -8,6 +8,10 @@ NOTAS = {n: i for i, n in enumerate(["C", "C#", "D", "D#", "E", "F", "F#", "G", 
 
 # cada variante: andamento, tom, progressão (graus da escala maior) e o tema (grau, duração em colcheias)
 VARIANTES = {
+    # mais viva e alegre: pop dançante, bumbo em todo tempo, acordes saltitantes no contratempo,
+    # baixo pulando de oitava, frase de sininho a cada 2 compassos e "plim" em cada troca de tela
+    "alegre": {"nome": "Alegre", "estilo": "alegre", "bpm": 122, "tom": "G", "acordes": [0, 4, 5, 3],
+               "frase": [(4, 1), (5, 1), (7, 2), (9, 1), (7, 1), (4, 2)], "corte": 9000, "volume": 0.62},
     # padrão do Vydescontos: base contínua e suave (piano elétrico, baixo, batida leve) que entra com a
     # digitação, e um "plim" curto de sininho em cada troca de tela
     "vitrine": {"nome": "Vitrine (suave)", "estilo": "suave", "bpm": 92, "tom": "D", "acordes": [0, 5, 3, 4], "corte": 8000, "volume": 0.6},
@@ -190,12 +194,78 @@ def _suave(V, seg, cenas, teclas):
     return mix
 
 
+def plim(f, dur=0.35):
+    """Notinha de sininho curta e pura (sem harmônico metálico)."""
+    return [math.sin(2 * math.pi * f * k / SR) * min(1, k / (0.004 * SR)) * math.exp(-k / SR * 11) for k in range(int(dur * SR))]
+
+
+def stab(f, dur=0.22):
+    out = []
+    for k in range(int(dur * SR)):
+        t = k / SR
+        v = math.sin(2 * math.pi * f * t + 0.9 * math.exp(-t * 10) * math.sin(4 * math.pi * f * t))
+        out.append(v * min(1, t / 0.004) * math.exp(-t * 9))
+    return out
+
+
+def _alegre(V, seg, cenas, teclas):
+    mix = Mix(seg)
+    batida = 60 / V["bpm"]; colch = batida / 2; compasso = 4 * batida
+    inicio = next((t for t, tipo in cenas if tipo != "intro"), compasso)
+    fim = next((t for t, tipo in cenas if tipo == "fim"), seg)
+    t_ini = inicio - math.ceil(inicio / compasso) * compasso
+    c = 0
+    while t_ini + c * compasso < seg:
+        t0 = t_ini + c * compasso; c += 1
+        grau = V["acordes"][(c - 1) % 4]
+        voz = [_hz(_grau(grau + d, V["tom"], 4)) for d in (0, 2, 4)]
+        cheio = t0 + 0.01 >= inicio
+        for b in range(8):  # acordes saltitantes no contratempo
+            if b % 2:
+                for f in voz:
+                    mix.add(t0 + b * colch, stab(f), 0.10 if cheio else 0.07)
+        if not cheio:
+            for b in range(8):
+                mix.add(t0 + b * colch, ruido(mix.rnd, 0.04, 90, 0.97), 0.03)
+            continue
+        raiz = _hz(_grau(grau, V["tom"], 2))
+        for b in range(8):  # baixo pulando de oitava
+            mix.add(t0 + b * colch, sub(raiz * (2 if b % 2 else 1), colch * 0.9), 0.26 if b % 2 == 0 else 0.18)
+        for b in range(4):
+            tb = t0 + b * batida
+            mix.add(tb, kick_leve(), 0.5)  # bumbo em todo tempo
+            if b in (1, 3):
+                mix.add(tb, ruido(mix.rnd, 0.16, 24, 0.6), 0.15)  # palma
+            mix.add(tb + colch, ruido(mix.rnd, 0.10, 30, 0.95), 0.05)  # chimbal aberto no contratempo
+        for b in range(16):
+            mix.add(t0 + b * colch / 2, ruido(mix.rnd, 0.025, 140, 0.97), 0.018)
+        if (c - 1) % 2 == 1 and t0 < fim:  # frase alegre de sininho a cada 2 compassos
+            tt = t0
+            for g, d in V["frase"]:
+                mix.add(tt, celesta(_hz(_grau(g, V["tom"], 5)), 0.6), 0.09)
+                tt += d * colch
+    for t, tipo in cenas:  # "plim" leve (2 notinhas) em cada troca de tela
+        if tipo == "intro":
+            continue
+        cc = int((t - t_ini) // compasso)
+        grau = V["acordes"][cc % 4]
+        for j, d in enumerate((4, 7)):
+            mix.add(t + j * 0.05, plim(_hz(_grau(grau + d, V["tom"], 5))), 0.06)
+    for t in teclas:
+        mix.add(t, ruido(mix.rnd, 0.02, 160, 0.9), 0.03)
+    for f in [_hz(_grau(V["acordes"][0] + d, V["tom"], 4)) for d in (0, 2, 4, 7)]:
+        mix.add(fim + (seg - fim) * 0.5, rhodes(f, seg), 0.06)
+    return mix
+
+
 def gerar(variante, seg, cenas=None, teclas=()):
     """Música presa ao vídeo, sem mexer no tempo das telas.
     cenas: [(início em s, tipo)] com tipo "intro", "digitacao", "groove" ou "fim". Cada troca de tela cai num
     tempo forte (bumbo + troca de acorde); na digitação, cada letra ganha um chimbal e a batida começa na 1ª letra.
     teclas: instantes em que aparece cada letra digitada."""
     V = VARIANTES[variante]
+    if V.get("estilo") == "alegre":
+        return _master(_alegre(V, seg, cenas or [(0, "intro"), (240 / V["bpm"], "groove")], teclas), V)
     if V.get("estilo") == "suave":
         mix = _suave(V, seg, cenas or [(0, "intro"), (240 / V["bpm"], "groove")], teclas)
         return _master(mix, V)
