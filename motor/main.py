@@ -50,6 +50,18 @@ unicas.sort(key=lambda o: (o["desconto"] * 2 + o["comissao"] * 100 + min(o["vend
 ml_reserva = [o for o in unicas if o["loja"] == "Mercado Livre"][: cfg.get("ml_por_rodada", 2)]
 ml_reserva += [o for o in unicas if o["loja"] == "Magalu"][: cfg.get("magalu_por_rodada", 2)]
 escolhidas = (ml_reserva + [o for o in unicas if o not in ml_reserva])[: cfg["ofertas_por_rodada"]]
+# Destaques (canal do Telegram, resumo e Pinterest): poucas e de lojas diferentes, para não virar spam
+def _destaques(lista, n):
+    por_loja = {}
+    for o in sorted(lista, key=lambda o: unicas.index(o)):
+        por_loja.setdefault(o["loja"], []).append(o)
+    saida = []
+    while len(saida) < n and any(por_loja.values()):
+        for fila in por_loja.values():
+            if fila and len(saida) < n:
+                saida.append(fila.pop(0))
+    return saida
+destaques = _destaques(escolhidas, cfg.get("destaques_por_rodada", 4))
 
 # 3. Links rastreados por canal (subId) e artes
 canais = ["telegram", "whatsapp", "instagram", "pinterest", "site"]
@@ -64,27 +76,37 @@ for o in escolhidas:
 chamada = campanha["chamada"] if campanha else cfg["instagram_chamada"]
 cards.capa(chamada, hoje.strftime("%d/%m"), cfg["marca"], "docs/cards/capa.jpg")
 
-# 4. Telegram (canal) e resumo para você
+# 4. Telegram (canal: só os destaques) e resumo para você
 for o in escolhidas:
+    hist["publicadas"][o["id"]] = agora.isoformat()
+    print("Selecionada:", o["loja"], o["titulo"][:60])
+for o in destaques:
     try:
         if os.environ.get("TELEGRAM_TOKEN") and os.environ.get("TELEGRAM_CANAL"):
             telegram.publicar(o, cfg["aviso_afiliado"])
-        hist["publicadas"][o["id"]] = agora.isoformat()
-        print("Selecionada:", o["loja"], o["titulo"][:60])
     except Exception as e:
         print("Erro Telegram", e)
 try:
-    telegram.resumo_para_mim(escolhidas, campanha["nome"] if campanha else None)
+    telegram.resumo_para_mim(destaques, campanha["nome"] if campanha else None)
 except Exception as e:
     print("Erro resumo", e)
 
 # 5. Vitrine, histórico, rodada e limpeza de artes antigas
 for o in escolhidas:
     o["link_vitrine"] = o["links"]["site"]
-hist["vitrine"] = (escolhidas + [v for v in filtro.filtrar(hist["vitrine"], cfg.get("bloqueio_replicas")) if v["id"] not in {e["id"] for e in escolhidas}])[:120]
+# Validade: oferta velha sai da vitrine (o preço pode ter mudado). Shopee 3 dias; lotes ML/Magalu/Amazon 7 dias.
+validade = cfg.get("validade_dias", {"Shopee": 3, "padrao": 7})
+def _valida(v):
+    dias = validade.get(v["loja"], validade.get("padrao", 7))
+    return bool(v.get("data")) and (hoje - datetime.fromisoformat(v["data"]).date()).days < dias
+ids_novas = {e["id"] for e in escolhidas}
+antigas = [v for v in filtro.filtrar(hist["vitrine"], cfg.get("bloqueio_replicas")) if v["id"] not in ids_novas]
+vencidas = [v for v in antigas if not _valida(v)]
+hist["vitrine"] = (escolhidas + [v for v in antigas if _valida(v)])[: cfg.get("vitrine_max", 150)]
+print(f"Vitrine: {len(escolhidas)} novas, {len(vencidas)} vencidas saíram")
 hist["publicadas"] = {k: v for k, v in hist["publicadas"].items() if datetime.fromisoformat(v) > agora - timedelta(days=30)}
 json.dump(hist, open(HIST, "w"), ensure_ascii=False, indent=1)
-json.dump({"ofertas": [o for o in escolhidas if o.get("card")]}, open("data/rodada.json", "w"), ensure_ascii=False, indent=1)
+json.dump({"ofertas": [o for o in destaques if o.get("card")]}, open("data/rodada.json", "w"), ensure_ascii=False, indent=1)
 manter = {v.get("card") for v in hist["vitrine"]} | {"docs/cards/capa.jpg"}
 for f in os.listdir("docs/cards"):
     if f"docs/cards/{f}" not in manter:
@@ -95,8 +117,8 @@ try:
     ids_vitrine = {v["id"] for v in hist["vitrine"]}
     novos_amz = [a for a in amazon.carregar(cfg) if a["id"] not in ids_vitrine]
     for a in novos_amz:
-        a["link_vitrine"] = a["link"]
-    hist["vitrine"] = (hist["vitrine"] + novos_amz)[:150]
+        a["link_vitrine"] = a["link"]; a["data"] = hoje.isoformat()
+    hist["vitrine"] = (hist["vitrine"] + novos_amz)[: cfg.get("vitrine_max", 150) + 20]
     print(f"Amazon: {len(novos_amz)} novas na vitrine")
 except Exception as e:
     print("Aviso: Amazon falhou", e)
