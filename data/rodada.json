@@ -1,93 +1,94 @@
 {
  "ofertas": [
   {
-   "loja": "Mercado Livre",
-   "id": "ml-9a1a1c234f82",
-   "titulo": "Máquina De Lavar Bwf14ab 14kg Smart Sensor Ciclo Brastemp - Branco",
-   "preco": 1665.0,
-   "desconto": 36,
+   "loja": "Shopee",
+   "id": "shopee-58215825145",
+   "titulo": "Óleo Vegetal De Rosa Mosqueta 100% Puro Natural Prensado a Frio 30ml",
+   "preco": 11.8,
+   "desconto": 76,
+   "comissao": 0.15,
+   "imagem": "https://cf.shopee.com.br/file/sg-11134201-8257x-mrm86g5vp05gc2",
+   "link": "https://s.shopee.com.br/907FnvvLGC",
+   "vendas": 1995,
+   "nota": 4.9,
+   "shop": "EssênciaFeminina__",
+   "links": {
+    "telegram": "https://s.shopee.com.br/AKcdg1f6iQ",
+    "whatsapp": "https://s.shopee.com.br/1CRN2IvXF",
+    "instagram": "https://s.shopee.com.br/40ia8O3hRS",
+    "pinterest": "https://s.shopee.com.br/6L6UufugCg",
+    "site": "https://s.shopee.com.br/4LLQX06lFi"
+   },
+   "data": "2026-12-03",
+   "card": "docs/cards/shopee-58215825145.jpg",
+   "link_vitrine": "https://s.shopee.com.br/4LLQX06lFi"
+  },
+  {
+   "loja": "Magalu",
+   "id": "mg-9cf424ba0dd6",
+   "titulo": "Notebook Acer Aspire Go Intel Core i5 13420H 8GB RAM 512GB SSD 15,6\" Full HD Windows 11 AG15-71P-53GM",
+   "preco": 3887.78,
+   "desconto": 35,
    "comissao": 0.0,
-   "imagem": "https://http2.mlstatic.com/D_Q_NP_2X_814922-MLA99986840349_112025-AB.webp",
-   "link": "https://meli.la/1sga4Lp",
-   "vendas": 10000,
+   "imagem": "https://a-static.mlcdn.com.br/400x400/notebook-acer-aspire-go-intel-core-i5-13420h-8gb-ram-512gb-ssd-156-full-hd-windows-11-ag15-71p-53gm/magazineluiza/240354400/417e5f805eb3b3b9651670c5192c8c37.jpg",
+   "link": "https://www.magazinevoce.com.br/magazinein_2469289/notebook-acer-aspire-go-intel-core-i5-13420h-8gb-ram-512gb-ssd-156-full-hd-windows-11-ag15-71p-53gm/p/240354400/in/nota/",
+   "vendas": 0,
    "nota": 4.8,
    "links": {
-    "telegram": "https://meli.la/1sga4Lp",
-    "whatsapp": "https://meli.la/1sga4Lp",
-    "instagram": "https://meli.la/1sga4Lp",
-    "pinterest": "https://meli.la/1sga4Lp",
-    "site": "https://meli.la/1sga4Lp"
+    "telegram": "https://www.magazinevoce.com.br/magazinein_2469289/notebook-acer-aspire-go-intel-core-i5-13420h-8gb-ram-512gb-ssd-156-full-hd-windows-11-ag15-71p-53gm/p/240354400/in/nota/",
+    "whatsapp": "https://www.magazinevoce.com.br/magazinein_2469289/notebook-acer-aspire-go-intel-core-i5-13420h-8gb-ram-512gb-ssd-156-full-hd-windows-11-ag15-71p-53gm/p/240354400/in/nota/",
+    "instagram": "https://www.magazinevoce.com.br/magazinein_2469289/notebook-acer-aspire-go-intel-core-i5-13420h-8gb-ram-512gb-ssd-156-full-hd-windows-11-ag15-71p-53gm/p/240354400/in/nota/",
+    "pinterest": "https://www.magazinevoce.com.br/magazinein_2469289/notebook-acer-aspire-go-intel-core-i5-13420h-8gb-ram-512gb-ssd-156-full-hd-windows-11-ag15-71p-53gm/p/240354400/in/nota/",
+    "site": "https://www.magazinevoce.com.br/magazinein_2469289/notebook-acer-aspire-go-intel-core-i5-13420h-8gb-ram-512gb-ssd-156-full-hd-windows-11-ag15-71p-53gm/p/240354400/in/nota/"
    },
    "data": "2026-12-03",
-   "card": "docs/cards/ml-9a1a1c234f82.jpg",
-   "link_vitrine": "https://meli.la/1sga4Lp"
-  },
-  {
-   "loja": "Magalu",
-   "id": "mg-a80a76b255e3",
-   "titulo": "Lavadora de Alta Pressão e Desobstruidora WAP",
-   "preco": 364.99,
-   "desconto": 43,
-   "comissao": 0.0,
-   "imagem": "https://a-static.mlcdn.com.br/400x400/lavadora-de-alta-pressao-e-desobstruidora-wap-1500psi-1400w-atacama-black-ultra/magazineluiza/228856900/fa1937229750aaae2d03bc02069d0511.jpg",
-   "link": "https://www.magazinevoce.com.br/magazinein_2469289/lavadora-de-alta-pressao-e-desobstruidora-wap-1500psi-1400w-atacama-black-ultra/p/228856900/fj/lprs/",
-   "vendas": 0,
-   "nota": 4.5,
-   "links": {
-    "telegram": "https://www.magazinevoce.com.br/magazinein_2469289/lavadora-de-alta-pressao-e-desobstruidora-wap-1500psi-1400w-atacama-black-ultra/p/228856900/fj/lprs/",
-    "whatsapp": "https://www.magazinevoce.com.br/magazinein_2469289/lavadora-de-alta-pressao-e-desobstruidora-wap-1500psi-1400w-atacama-black-ultra/p/228856900/fj/lprs/",
-    "instagram": "https://www.magazinevoce.com.br/magazinein_2469289/lavadora-de-alta-pressao-e-desobstruidora-wap-1500psi-1400w-atacama-black-ultra/p/228856900/fj/lprs/",
-    "pinterest": "https://www.magazinevoce.com.br/magazinein_2469289/lavadora-de-alta-pressao-e-desobstruidora-wap-1500psi-1400w-atacama-black-ultra/p/228856900/fj/lprs/",
-    "site": "https://www.magazinevoce.com.br/magazinein_2469289/lavadora-de-alta-pressao-e-desobstruidora-wap-1500psi-1400w-atacama-black-ultra/p/228856900/fj/lprs/"
-   },
-   "data": "2026-12-03",
-   "card": "docs/cards/mg-a80a76b255e3.jpg",
-   "link_vitrine": "https://www.magazinevoce.com.br/magazinein_2469289/lavadora-de-alta-pressao-e-desobstruidora-wap-1500psi-1400w-atacama-black-ultra/p/228856900/fj/lprs/"
-  },
-  {
-   "loja": "Magalu",
-   "id": "mg-4c963b071976",
-   "titulo": "Whey Protein Isolado Integralmédica",
-   "preco": 373.49,
-   "desconto": 43,
-   "comissao": 0.0,
-   "imagem": "https://a-static.mlcdn.com.br/400x400/whey-protein-isolado-integralmedica-iso-triple-zero-900g-baunilha-natural/magazineluiza/203520200/d02352cb824814c34a3cd4902098770d.jpg",
-   "link": "https://www.magazinevoce.com.br/magazinein_2469289/whey-protein-isolado-integralmedica-iso-triple-zero-900g-baunilha-natural/p/203520200/sa/wpis/",
-   "vendas": 0,
-   "nota": 4.7,
-   "links": {
-    "telegram": "https://www.magazinevoce.com.br/magazinein_2469289/whey-protein-isolado-integralmedica-iso-triple-zero-900g-baunilha-natural/p/203520200/sa/wpis/",
-    "whatsapp": "https://www.magazinevoce.com.br/magazinein_2469289/whey-protein-isolado-integralmedica-iso-triple-zero-900g-baunilha-natural/p/203520200/sa/wpis/",
-    "instagram": "https://www.magazinevoce.com.br/magazinein_2469289/whey-protein-isolado-integralmedica-iso-triple-zero-900g-baunilha-natural/p/203520200/sa/wpis/",
-    "pinterest": "https://www.magazinevoce.com.br/magazinein_2469289/whey-protein-isolado-integralmedica-iso-triple-zero-900g-baunilha-natural/p/203520200/sa/wpis/",
-    "site": "https://www.magazinevoce.com.br/magazinein_2469289/whey-protein-isolado-integralmedica-iso-triple-zero-900g-baunilha-natural/p/203520200/sa/wpis/"
-   },
-   "data": "2026-12-03",
-   "card": "docs/cards/mg-4c963b071976.jpg",
-   "link_vitrine": "https://www.magazinevoce.com.br/magazinein_2469289/whey-protein-isolado-integralmedica-iso-triple-zero-900g-baunilha-natural/p/203520200/sa/wpis/"
+   "card": "docs/cards/mg-9cf424ba0dd6.jpg",
+   "link_vitrine": "https://www.magazinevoce.com.br/magazinein_2469289/notebook-acer-aspire-go-intel-core-i5-13420h-8gb-ram-512gb-ssd-156-full-hd-windows-11-ag15-71p-53gm/p/240354400/in/nota/"
   },
   {
    "loja": "Shopee",
-   "id": "shopee-58263369269",
-   "titulo": "Tênis Masculino Academia Casual Esportivo Para Treino Crossfit Caminhada",
-   "preco": 29.9,
-   "desconto": 75,
-   "comissao": 0.03,
-   "imagem": "https://cf.shopee.com.br/file/sg-11134201-825at-mq21xqfy1mvg15",
-   "link": "https://s.shopee.com.br/6fjL1QN0iQ",
-   "vendas": 2553,
-   "nota": 4.8,
-   "shop": "De Macedos 2.0",
+   "id": "shopee-29564832567",
+   "titulo": "Medicube PDRN Pink Peptide Serum 10ml 30ml / Ultra Light PDRN Pink Peptide Serum 30ml",
+   "preco": 118.99,
+   "desconto": 71,
+   "comissao": 0.2,
+   "imagem": "https://cf.shopee.com.br/file/sg-11134207-8259g-mrfasnpryjus9a",
+   "link": "https://s.shopee.com.br/9AQg0EuhvF",
+   "vendas": 1994,
+   "nota": 5.0,
+   "shop": "koksara.kbeauty",
    "links": {
-    "telegram": "https://s.shopee.com.br/60TeECTwqo",
-    "whatsapp": "https://s.shopee.com.br/5LDxQyWck9",
-    "instagram": "https://s.shopee.com.br/AKcdOADWKC",
-    "pinterest": "https://s.shopee.com.br/W8hg5oxHN",
-    "site": "https://s.shopee.com.br/5VXNdHaJtO"
+    "telegram": "https://s.shopee.com.br/9zznHPlG0W",
+    "whatsapp": "https://s.shopee.com.br/4LLQX06lIn",
+    "instagram": "https://s.shopee.com.br/5AuXWX3WJW",
+    "pinterest": "https://s.shopee.com.br/8VAzUeqpYr",
+    "site": "https://s.shopee.com.br/AKcdg1oFci"
    },
    "data": "2026-12-03",
-   "card": "docs/cards/shopee-58263369269.jpg",
-   "link_vitrine": "https://s.shopee.com.br/5VXNdHaJtO"
+   "card": "docs/cards/shopee-29564832567.jpg",
+   "link_vitrine": "https://s.shopee.com.br/AKcdg1oFci"
+  },
+  {
+   "loja": "Magalu",
+   "id": "mg-7ff10851bfef",
+   "titulo": "Lavadora de Alta Pressão e Desobstruidora WAP",
+   "preco": 509.99,
+   "desconto": 34,
+   "comissao": 0.0,
+   "imagem": "https://a-static.mlcdn.com.br/400x400/lavadora-de-alta-pressao-e-desobstruidora-wap-1750-psi-1500w-ousada-wl-2610/magazineluiza/237997100/9d8c1cffa3416975eb2fdf9b356ab1e5.jpg",
+   "link": "https://www.magazinevoce.com.br/magazinein_2469289/lavadora-de-alta-pressao-e-desobstruidora-wap-1750-psi-1500w-ousada-wl-2610/p/237997100/fj/lprs/",
+   "vendas": 0,
+   "nota": 4.8,
+   "links": {
+    "telegram": "https://www.magazinevoce.com.br/magazinein_2469289/lavadora-de-alta-pressao-e-desobstruidora-wap-1750-psi-1500w-ousada-wl-2610/p/237997100/fj/lprs/",
+    "whatsapp": "https://www.magazinevoce.com.br/magazinein_2469289/lavadora-de-alta-pressao-e-desobstruidora-wap-1750-psi-1500w-ousada-wl-2610/p/237997100/fj/lprs/",
+    "instagram": "https://www.magazinevoce.com.br/magazinein_2469289/lavadora-de-alta-pressao-e-desobstruidora-wap-1750-psi-1500w-ousada-wl-2610/p/237997100/fj/lprs/",
+    "pinterest": "https://www.magazinevoce.com.br/magazinein_2469289/lavadora-de-alta-pressao-e-desobstruidora-wap-1750-psi-1500w-ousada-wl-2610/p/237997100/fj/lprs/",
+    "site": "https://www.magazinevoce.com.br/magazinein_2469289/lavadora-de-alta-pressao-e-desobstruidora-wap-1750-psi-1500w-ousada-wl-2610/p/237997100/fj/lprs/"
+   },
+   "data": "2026-12-03",
+   "card": "docs/cards/mg-7ff10851bfef.jpg",
+   "link_vitrine": "https://www.magazinevoce.com.br/magazinein_2469289/lavadora-de-alta-pressao-e-desobstruidora-wap-1750-psi-1500w-ousada-wl-2610/p/237997100/fj/lprs/"
   }
  ]
 }
