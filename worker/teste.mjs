@@ -77,7 +77,7 @@ globalThis.fetch = async (url) => {
   return new Response(JSON.stringify({ data: { productOfferV2: { nodes: [] } } }));
 };
 const d5 = await (await w.fetch(new Request("https://x.workers.dev/buscar?q=fone", { headers: { Origin: "https://vydescontos.com.br" } }), env, ctx)).json();
-assert.equal(d5.fontes.Shopee, "ok"); assert.equal(vezes, 2);
+assert.equal(d5.fontes.Shopee, "ok"); assert.equal(vezes, 5); // 4 fatias + 1 nova tentativa
 
 const r4 = await w.fetch(new Request("https://x.workers.dev/buscar?q=a", { headers: { Origin: "https://vydescontos.com.br" } }), env, ctx);
 assert.equal(r4.status, 400);

@@ -223,7 +223,7 @@ function aoVivo(q,e){
       if(c){Object.assign(c,{p:it.p,d:it.d,a:it.a,n:it.n||c.n,v:it.v||c.v,u:c.u||it.u,ao:1})}   // mantém histórico e link da vitrine
       else if(!EXTRA.some(x=>x.i===it.i)){idx1(it);EXTRA.push(it);novos++}
     }
-    const ok=Object.entries(d.fontes||{}).filter(([,v])=>v==="ok").map(([k])=>k==="Lomadee"?"lojas parceiras":k);
+    const ok=Object.entries(d.fontes||{}).filter(([,v])=>v==="ok"||v==="parcial").map(([k])=>k==="Lomadee"?"lojas parceiras":k);
     STATUS=ok.length?`Preços consultados agora em <b>${ok.join(" e ")}</b>${lojas.length?` · ${lojas.join(", ")} pelo catálogo do dia`:""}.`:"";
     const fl=FL;buscar(q);FL=fl&&R.some(x=>x.l===fl)?fl:null;render(e);
   }).catch(()=>{if(vez!==VEZ)return;STATUS="";const s=document.getElementById("st");if(s)s.textContent=""});

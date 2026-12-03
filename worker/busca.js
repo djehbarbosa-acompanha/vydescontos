@@ -1,7 +1,7 @@
 // Vydescontos · busca ao vivo (Cloudflare Worker)
 //
 // GET /buscar?q=kit+teclado+e+mouse
-//   -> {q, gerado, fontes:{Shopee:"ok"|"erro"|"sem chave", Lomadee:...}, itens:[...]}
+//   -> {q, gerado, fontes:{Shopee:"ok"|"parcial"|"erro"|"sem chave", Lomadee:...}, itens:[...]}
 // Os itens seguem o formato do docs/catalogo.json (i,l,t,p,d,n,v,img,u,c,a?),
 // então o busca.html junta tudo com o catálogo e o histórico de preços.
 //
@@ -105,15 +105,16 @@ export async function assinaturaShopee(appId, ts, payload, secret) {
   return sha256hex(appId + ts + payload + secret);
 }
 
-async function shopee(q, env) {
-  const appId = (env.SHOPEE_APP_ID || "").trim(), secret = (env.SHOPEE_SECRET || "").trim();
-  if (!appId || !secret) return { status: "sem chave", itens: [] };
+// Várias "fatias" da base toda da Shopee (a API devolve no máximo 50 por pedido):
+// mais vendidos (2 páginas), mais relevantes e mais baratos. sortType: 1 relevância, 2 vendas, 4 menor preço.
+export const FATIAS_SHOPEE = [[2, 1], [2, 2], [1, 1], [4, 1]];
+
+async function shopeePagina(q, sort, page, appId, secret) {
   // mesmos campos do motor/shopee.py (CAMPOS), que funcionam
   const campos = "itemId productName priceMin priceMax priceDiscountRate commissionRate imageUrl offerLink shopName sales ratingStar";
-  const query = `{productOfferV2(keyword:${JSON.stringify(q)},sortType:2,page:1,limit:${POR_LOJA_SHOPEE}){nodes{${campos}}}}`;
+  const query = `{productOfferV2(keyword:${JSON.stringify(q)},sortType:${sort},page:${page},limit:${POR_LOJA_SHOPEE}){nodes{${campos}}}}`;
   const payload = JSON.stringify({ query });
   // a Shopee às vezes devolve "System Error 10000" sem motivo: tenta até 3 vezes
-  let d;
   for (let tentativa = 1; ; tentativa++) {
     const ts = String(Math.floor(Date.now() / 1000));
     const sig = await assinaturaShopee(appId, ts, payload, secret);
@@ -121,14 +122,31 @@ async function shopee(q, env) {
       method: "POST", body: payload,
       headers: { "Content-Type": "application/json", Authorization: `SHA256 Credential=${appId}, Timestamp=${ts}, Signature=${sig}` },
     });
-    d = await r.json();
-    if (!d.errors) break;
-    const msg = JSON.stringify(d.errors).slice(0, 200);
+    // a Shopee às vezes responde "error code: 520/525" (falha de conexão do lado dela): também tenta de novo
+    const txt = await r.text();
+    let d = null, msg = "";
+    try { d = JSON.parse(txt); } catch { msg = `HTTP ${r.status} ${txt.slice(0, 40).trim()} 10000`; }
+    if (d && !d.errors) return (d.data && d.data.productOfferV2 && d.data.productOfferV2.nodes) || [];
+    if (d) msg = JSON.stringify(d.errors).slice(0, 200);
     if (tentativa >= 3 || !msg.includes("10000")) throw new Error(msg);
     await new Promise((ok) => setTimeout(ok, 400 * tentativa));
   }
+}
+
+async function shopee(q, env) {
+  const appId = (env.SHOPEE_APP_ID || "").trim(), secret = (env.SHOPEE_SECRET || "").trim();
+  if (!appId || !secret) return { status: "sem chave", itens: [] };
+  // pedidos espaçados (250 ms): vários juntos fazem a Shopee devolver "System Error 10000"
+  const espera = (ms) => new Promise((ok) => setTimeout(ok, ms));
+  const res = await Promise.allSettled(FATIAS_SHOPEE.map(([s, pg], k) => espera(250 * k).then(() => shopeePagina(q, s, pg, appId, secret))));
+  const ok = res.filter((r) => r.status === "fulfilled");
+  if (!ok.length) throw res[0].reason;
+  const nodes = ok.flatMap((r) => r.value);
+  const vistos = new Set();
   const itens = [];
-  for (const n of d.data.productOfferV2.nodes || []) {
+  for (const n of nodes) {
+    if (vistos.has(n.itemId)) continue;
+    vistos.add(n.itemId);
     const propria = /vyra/i.test(n.shopName || "");
     const o = {
       i: propria ? `casa-${n.itemId}` : `shopee-${n.itemId}`, l: propria ? "Vyra Semijoias" : "Shopee",
@@ -141,7 +159,8 @@ async function shopee(q, env) {
     if (!propria && bloqueado(o.t, o.s)) continue;
     itens.push(item(o));
   }
-  return { status: "ok", itens };
+  const falhas = res.map((r, k) => r.status === "rejected" ? `${FATIAS_SHOPEE[k].join("/")}: ${String(r.reason).slice(0, 80)}` : null).filter(Boolean);
+  return { status: ok.length === res.length ? "ok" : "parcial", itens, falhas };
 }
 
 // ---------- Lomadee ----------
@@ -162,12 +181,24 @@ export function linkLomadee(p) {
 async function lomadee(q, env) {
   const key = (env.LOMADEE_API_KEY || "").trim();
   if (!key) return { status: "sem chave", itens: [] };
-  const r = await fetch(`${LOMADEE_URL}?${new URLSearchParams({ search: q, limit: String(POR_LOJA) })}`,
-    { headers: { "x-api-key": key, accept: "application/json" } });
-  if (!r.ok) throw new Error(`HTTP ${r.status}`);
-  const d = await r.json();
+  // 3 páginas em paralelo; se a API ignorar "page", os repetidos caem no "vistos"
+  // pedidos espaçados; "429" (muitos pedidos) tenta de novo uma vez depois de 1 s
+  const espera = (ms) => new Promise((ok) => setTimeout(ok, ms));
+  const pagina = async (page) => {
+    await espera(300 * (page - 1));
+    for (let tentativa = 1; ; tentativa++) {
+      const r = await fetch(`${LOMADEE_URL}?${new URLSearchParams({ search: q, limit: String(POR_LOJA), page: String(page) })}`,
+        { headers: { "x-api-key": key, accept: "application/json" } });
+      if (r.status === 429 && tentativa < 2) { await espera(1000); continue; }
+      if (!r.ok) throw new Error(`HTTP ${r.status}`);
+      return (await r.json()).data || [];
+    }
+  };
+  const res = await Promise.allSettled([1, 2, 3].map(pagina));
+  if (res[0].status === "rejected") throw res[0].reason;
+  const produtos = res.filter((r) => r.status === "fulfilled").flatMap((r) => r.value);
   const itens = [], vistos = new Set();
-  for (const p of d.data || []) {
+  for (const p of produtos) {
     if (p.available === false) continue;
     const op = (p.options || [{}])[0] || {}, pr = (op.pricing || [{}])[0] || {};
     const preco = Number(pr.price || 0), de = Number(pr.listPrice || 0); // Lomadee manda em reais
@@ -202,14 +233,17 @@ function json(obj, status, origem, extra = {}) {
 }
 
 export async function buscar(q, env) {
-  const fontes = {}, itens = [];
+  const fontes = {}, itens = [], avisos = {};
   const res = await Promise.allSettled([shopee(q, env), lomadee(q, env)]);
   ["Shopee", "Lomadee"].forEach((nome, k) => {
     const r = res[k];
-    if (r.status === "fulfilled") { fontes[nome] = r.value.status; itens.push(...r.value.itens); }
-    else { fontes[nome] = "erro"; console.log(nome, "falhou:", String(r.reason)); }
+    if (r.status === "fulfilled") {
+      fontes[nome] = r.value.status; itens.push(...r.value.itens);
+      if (r.value.falhas && r.value.falhas.length) avisos[nome] = r.value.falhas;
+    }
+    else { fontes[nome] = "erro"; avisos[nome] = [String(r.reason).slice(0, 80)]; console.log(nome, "falhou:", String(r.reason)); }
   });
-  return { q, gerado: new Date().toISOString(), fontes, itens };
+  return { q, gerado: new Date().toISOString(), fontes, avisos, itens };
 }
 
 // ---------- cliques em "Ver na loja" ----------
@@ -344,8 +378,8 @@ export default {
       if (hit) return json(await hit.json(), 200, origem, { "X-Cache": "HIT" });
     }
     const out = await buscar(q, env);
-    const algumOk = Object.values(out.fontes).includes("ok");
-    const tudoOk = Object.values(out.fontes).every((v) => v === "ok");
+    const algumOk = Object.values(out.fontes).some((v) => v === "ok" || v === "parcial");
+    const tudoOk = Object.values(out.fontes).every((v) => v === "ok" || v === "parcial");
     if (cache && tudoOk) {  // com alguma loja falhando, não guarda: a próxima busca tenta de novo
       ctx.waitUntil(cache.put(chave, new Response(JSON.stringify(out), {
         headers: { "Content-Type": "application/json", "Cache-Control": `public, max-age=${CACHE_SEG}` },

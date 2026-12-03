@@ -7,7 +7,9 @@ Mercado Livre, Magalu e Amazon continuam vindo dos lotes semanais (não têm bus
 O Worker existe para **guardar as chaves**: elas ficam no Cloudflare, nunca no site.
 
 ## O que ele faz
-- `GET /buscar?q=kit teclado e mouse` → até 40 itens da Shopee + 40 da Lomadee.
+- `GET /buscar?q=kit teclado e mouse` → até ~200 itens da Shopee (4 fatias de 50: mais vendidos págs. 1–2,
+  relevância e menor preço; `FATIAS_SHOPEE`) + até 120 da Lomadee (3 páginas de 40), sem repetidos.
+- `fontes`: "ok", "parcial" (alguma fatia falhou, o resto vem), "erro" ou "sem chave"; `avisos` diz o que falhou.
 - Filtros iguais aos do catálogo: nota ≥ 4,5 e ≥ 50 vendas na Shopee, bloqueio de réplicas/marcas
   (cópia de `config.json → bloqueio_replicas`) e sem bebida alcoólica.
 - Vyra Semijoias: link direto, sem afiliada.
@@ -64,4 +66,6 @@ confere a lista `AGENDA` (horários em **UTC**) e chama a API do GitHub (`workfl
   nem vendas. Link: deep link `lmdee.link/deep/vydescontos?url=…`. Lojas de teste (`*.catalog.yampi.io`) são ignoradas.
 - **Shopee:** pedir o campo `shopId` dava "System Error 10000"; usar os mesmos campos do `motor/shopee.py`.
   O erro 10000 também aparece de vez em quando (e sempre para a palavra "fone" sozinha): o Worker tenta 3 vezes
-  e não guarda no cache buscas em que a Shopee falhou.
+  e não guarda no cache buscas em que a Shopee falhou de todo.
+  Também aparecem "error code: 520/525" (conexão do lado da Shopee): o Worker tenta de novo. Os pedidos saem espaçados
+  (250 ms Shopee, 300 ms Lomadee) porque muitos juntos dão 10000 e "HTTP 429" na Lomadee.
