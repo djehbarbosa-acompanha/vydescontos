@@ -2,91 +2,92 @@
  "ofertas": [
   {
    "loja": "Mercado Livre",
-   "id": "ml-4f89d24843a7",
-   "titulo": "Smart TV Philco 60\" P60VIK 4K UHD LED Roku Dolby Audio Wi-Fi HDR10",
-   "preco": 2649.0,
-   "desconto": 47,
+   "id": "ml-9a1a1c234f82",
+   "titulo": "Máquina De Lavar Bwf14ab 14kg Smart Sensor Ciclo Brastemp - Branco",
+   "preco": 1665.0,
+   "desconto": 36,
    "comissao": 0.0,
-   "imagem": "https://http2.mlstatic.com/D_Q_NP_2X_749790-MLA114385704722_082026-AB.webp",
-   "link": "https://meli.la/1MPsVTz",
-   "vendas": 1000,
+   "imagem": "https://http2.mlstatic.com/D_Q_NP_2X_814922-MLA99986840349_112025-AB.webp",
+   "link": "https://meli.la/1sga4Lp",
+   "vendas": 10000,
    "nota": 4.8,
    "links": {
-    "telegram": "https://meli.la/1MPsVTz",
-    "whatsapp": "https://meli.la/1MPsVTz",
-    "instagram": "https://meli.la/1MPsVTz",
-    "pinterest": "https://meli.la/1MPsVTz",
-    "site": "https://meli.la/1MPsVTz"
+    "telegram": "https://meli.la/1sga4Lp",
+    "whatsapp": "https://meli.la/1sga4Lp",
+    "instagram": "https://meli.la/1sga4Lp",
+    "pinterest": "https://meli.la/1sga4Lp",
+    "site": "https://meli.la/1sga4Lp"
    },
-   "data": "2026-12-02",
-   "card": "docs/cards/ml-4f89d24843a7.jpg",
-   "link_vitrine": "https://meli.la/1MPsVTz"
-  },
-  {
-   "loja": "Mercado Livre",
-   "id": "ml-e9d159011a47",
-   "titulo": "Cafeteira Nescafé Dolce Gusto Mini Me 2.0",
-   "preco": 359.94,
-   "desconto": 40,
-   "comissao": 0.0,
-   "imagem": "https://http2.mlstatic.com/D_Q_NP_2X_789077-MLA118811585732_102026-AB.webp",
-   "link": "https://meli.la/2PAjWYb",
-   "vendas": 1000,
-   "nota": 4.9,
-   "links": {
-    "telegram": "https://meli.la/2PAjWYb",
-    "whatsapp": "https://meli.la/2PAjWYb",
-    "instagram": "https://meli.la/2PAjWYb",
-    "pinterest": "https://meli.la/2PAjWYb",
-    "site": "https://meli.la/2PAjWYb"
-   },
-   "data": "2026-12-02",
-   "card": "docs/cards/ml-e9d159011a47.jpg",
-   "link_vitrine": "https://meli.la/2PAjWYb"
+   "data": "2026-12-03",
+   "card": "docs/cards/ml-9a1a1c234f82.jpg",
+   "link_vitrine": "https://meli.la/1sga4Lp"
   },
   {
    "loja": "Magalu",
-   "id": "mg-6791a46eac31",
-   "titulo": "Creatina Mono-hidratada Black Skull Turbo em Pó 300g sem Sabor",
-   "preco": 31.0,
-   "desconto": 44,
+   "id": "mg-a80a76b255e3",
+   "titulo": "Lavadora de Alta Pressão e Desobstruidora WAP",
+   "preco": 364.99,
+   "desconto": 43,
    "comissao": 0.0,
-   "imagem": "https://a-static.mlcdn.com.br/400x400/creatina-mono-hidratada-black-skull-turbo-em-po-300g-sem-sabor/magazineluiza/230942500/c9327c18381fe3fb3b1a29b807f0f9af.jpg",
-   "link": "https://www.magazinevoce.com.br/magazinein_2469289/creatina-mono-hidratada-black-skull-turbo-em-po-300g-sem-sabor/p/230942500/sa/sacr/",
-   "vendas": 0,
-   "nota": 4.8,
-   "links": {
-    "telegram": "https://www.magazinevoce.com.br/magazinein_2469289/creatina-mono-hidratada-black-skull-turbo-em-po-300g-sem-sabor/p/230942500/sa/sacr/",
-    "whatsapp": "https://www.magazinevoce.com.br/magazinein_2469289/creatina-mono-hidratada-black-skull-turbo-em-po-300g-sem-sabor/p/230942500/sa/sacr/",
-    "instagram": "https://www.magazinevoce.com.br/magazinein_2469289/creatina-mono-hidratada-black-skull-turbo-em-po-300g-sem-sabor/p/230942500/sa/sacr/",
-    "pinterest": "https://www.magazinevoce.com.br/magazinein_2469289/creatina-mono-hidratada-black-skull-turbo-em-po-300g-sem-sabor/p/230942500/sa/sacr/",
-    "site": "https://www.magazinevoce.com.br/magazinein_2469289/creatina-mono-hidratada-black-skull-turbo-em-po-300g-sem-sabor/p/230942500/sa/sacr/"
-   },
-   "data": "2026-12-02",
-   "card": "docs/cards/mg-6791a46eac31.jpg",
-   "link_vitrine": "https://www.magazinevoce.com.br/magazinein_2469289/creatina-mono-hidratada-black-skull-turbo-em-po-300g-sem-sabor/p/230942500/sa/sacr/"
-  },
-  {
-   "loja": "Magalu",
-   "id": "mg-ecb2feacb9ed",
-   "titulo": "Mala de Bordo Viagem 15Kg Rod 360 Cabine",
-   "preco": 168.9,
-   "desconto": 44,
-   "comissao": 0.0,
-   "imagem": "https://a-static.mlcdn.com.br/400x400/mala-de-bordo-viagem-15kg-rod-360-cabine/magazineluiza/241090500/7fe78aebc3a92a9ae06965a94491c89b.jpg",
-   "link": "https://www.magazinevoce.com.br/magazinein_2469289/mala-de-bordo-viagem-15kg-rod-360-cabine/p/241090500/md/mlvu/",
+   "imagem": "https://a-static.mlcdn.com.br/400x400/lavadora-de-alta-pressao-e-desobstruidora-wap-1500psi-1400w-atacama-black-ultra/magazineluiza/228856900/fa1937229750aaae2d03bc02069d0511.jpg",
+   "link": "https://www.magazinevoce.com.br/magazinein_2469289/lavadora-de-alta-pressao-e-desobstruidora-wap-1500psi-1400w-atacama-black-ultra/p/228856900/fj/lprs/",
    "vendas": 0,
    "nota": 4.5,
    "links": {
-    "telegram": "https://www.magazinevoce.com.br/magazinein_2469289/mala-de-bordo-viagem-15kg-rod-360-cabine/p/241090500/md/mlvu/",
-    "whatsapp": "https://www.magazinevoce.com.br/magazinein_2469289/mala-de-bordo-viagem-15kg-rod-360-cabine/p/241090500/md/mlvu/",
-    "instagram": "https://www.magazinevoce.com.br/magazinein_2469289/mala-de-bordo-viagem-15kg-rod-360-cabine/p/241090500/md/mlvu/",
-    "pinterest": "https://www.magazinevoce.com.br/magazinein_2469289/mala-de-bordo-viagem-15kg-rod-360-cabine/p/241090500/md/mlvu/",
-    "site": "https://www.magazinevoce.com.br/magazinein_2469289/mala-de-bordo-viagem-15kg-rod-360-cabine/p/241090500/md/mlvu/"
+    "telegram": "https://www.magazinevoce.com.br/magazinein_2469289/lavadora-de-alta-pressao-e-desobstruidora-wap-1500psi-1400w-atacama-black-ultra/p/228856900/fj/lprs/",
+    "whatsapp": "https://www.magazinevoce.com.br/magazinein_2469289/lavadora-de-alta-pressao-e-desobstruidora-wap-1500psi-1400w-atacama-black-ultra/p/228856900/fj/lprs/",
+    "instagram": "https://www.magazinevoce.com.br/magazinein_2469289/lavadora-de-alta-pressao-e-desobstruidora-wap-1500psi-1400w-atacama-black-ultra/p/228856900/fj/lprs/",
+    "pinterest": "https://www.magazinevoce.com.br/magazinein_2469289/lavadora-de-alta-pressao-e-desobstruidora-wap-1500psi-1400w-atacama-black-ultra/p/228856900/fj/lprs/",
+    "site": "https://www.magazinevoce.com.br/magazinein_2469289/lavadora-de-alta-pressao-e-desobstruidora-wap-1500psi-1400w-atacama-black-ultra/p/228856900/fj/lprs/"
    },
-   "data": "2026-12-02",
-   "card": "docs/cards/mg-ecb2feacb9ed.jpg",
-   "link_vitrine": "https://www.magazinevoce.com.br/magazinein_2469289/mala-de-bordo-viagem-15kg-rod-360-cabine/p/241090500/md/mlvu/"
+   "data": "2026-12-03",
+   "card": "docs/cards/mg-a80a76b255e3.jpg",
+   "link_vitrine": "https://www.magazinevoce.com.br/magazinein_2469289/lavadora-de-alta-pressao-e-desobstruidora-wap-1500psi-1400w-atacama-black-ultra/p/228856900/fj/lprs/"
+  },
+  {
+   "loja": "Magalu",
+   "id": "mg-4c963b071976",
+   "titulo": "Whey Protein Isolado Integralmédica",
+   "preco": 373.49,
+   "desconto": 43,
+   "comissao": 0.0,
+   "imagem": "https://a-static.mlcdn.com.br/400x400/whey-protein-isolado-integralmedica-iso-triple-zero-900g-baunilha-natural/magazineluiza/203520200/d02352cb824814c34a3cd4902098770d.jpg",
+   "link": "https://www.magazinevoce.com.br/magazinein_2469289/whey-protein-isolado-integralmedica-iso-triple-zero-900g-baunilha-natural/p/203520200/sa/wpis/",
+   "vendas": 0,
+   "nota": 4.7,
+   "links": {
+    "telegram": "https://www.magazinevoce.com.br/magazinein_2469289/whey-protein-isolado-integralmedica-iso-triple-zero-900g-baunilha-natural/p/203520200/sa/wpis/",
+    "whatsapp": "https://www.magazinevoce.com.br/magazinein_2469289/whey-protein-isolado-integralmedica-iso-triple-zero-900g-baunilha-natural/p/203520200/sa/wpis/",
+    "instagram": "https://www.magazinevoce.com.br/magazinein_2469289/whey-protein-isolado-integralmedica-iso-triple-zero-900g-baunilha-natural/p/203520200/sa/wpis/",
+    "pinterest": "https://www.magazinevoce.com.br/magazinein_2469289/whey-protein-isolado-integralmedica-iso-triple-zero-900g-baunilha-natural/p/203520200/sa/wpis/",
+    "site": "https://www.magazinevoce.com.br/magazinein_2469289/whey-protein-isolado-integralmedica-iso-triple-zero-900g-baunilha-natural/p/203520200/sa/wpis/"
+   },
+   "data": "2026-12-03",
+   "card": "docs/cards/mg-4c963b071976.jpg",
+   "link_vitrine": "https://www.magazinevoce.com.br/magazinein_2469289/whey-protein-isolado-integralmedica-iso-triple-zero-900g-baunilha-natural/p/203520200/sa/wpis/"
+  },
+  {
+   "loja": "Shopee",
+   "id": "shopee-58263369269",
+   "titulo": "Tênis Masculino Academia Casual Esportivo Para Treino Crossfit Caminhada",
+   "preco": 29.9,
+   "desconto": 75,
+   "comissao": 0.03,
+   "imagem": "https://cf.shopee.com.br/file/sg-11134201-825at-mq21xqfy1mvg15",
+   "link": "https://s.shopee.com.br/6fjL1QN0iQ",
+   "vendas": 2553,
+   "nota": 4.8,
+   "shop": "De Macedos 2.0",
+   "links": {
+    "telegram": "https://s.shopee.com.br/60TeECTwqo",
+    "whatsapp": "https://s.shopee.com.br/5LDxQyWck9",
+    "instagram": "https://s.shopee.com.br/AKcdOADWKC",
+    "pinterest": "https://s.shopee.com.br/W8hg5oxHN",
+    "site": "https://s.shopee.com.br/5VXNdHaJtO"
+   },
+   "data": "2026-12-03",
+   "card": "docs/cards/shopee-58263369269.jpg",
+   "link_vitrine": "https://s.shopee.com.br/5VXNdHaJtO"
   }
  ]
 }

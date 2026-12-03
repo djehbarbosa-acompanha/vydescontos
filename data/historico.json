@@ -127,9 +127,102 @@
   "ml-4f89d24843a7": "2026-12-02T22:12:52.016078+00:00",
   "ml-e9d159011a47": "2026-12-02T22:12:52.016078+00:00",
   "mg-6791a46eac31": "2026-12-02T22:12:52.016078+00:00",
-  "mg-ecb2feacb9ed": "2026-12-02T22:12:52.016078+00:00"
+  "mg-ecb2feacb9ed": "2026-12-02T22:12:52.016078+00:00",
+  "ml-9a1a1c234f82": "2026-12-03T10:48:20.373639+00:00",
+  "mg-a80a76b255e3": "2026-12-03T10:48:20.373639+00:00",
+  "mg-4c963b071976": "2026-12-03T10:48:20.373639+00:00",
+  "shopee-58263369269": "2026-12-03T10:48:20.373639+00:00"
  },
  "vitrine": [
+  {
+   "loja": "Mercado Livre",
+   "id": "ml-9a1a1c234f82",
+   "titulo": "Máquina De Lavar Bwf14ab 14kg Smart Sensor Ciclo Brastemp - Branco",
+   "preco": 1665.0,
+   "desconto": 36,
+   "comissao": 0.0,
+   "imagem": "https://http2.mlstatic.com/D_Q_NP_2X_814922-MLA99986840349_112025-AB.webp",
+   "link": "https://meli.la/1sga4Lp",
+   "vendas": 10000,
+   "nota": 4.8,
+   "links": {
+    "telegram": "https://meli.la/1sga4Lp",
+    "whatsapp": "https://meli.la/1sga4Lp",
+    "instagram": "https://meli.la/1sga4Lp",
+    "pinterest": "https://meli.la/1sga4Lp",
+    "site": "https://meli.la/1sga4Lp"
+   },
+   "data": "2026-12-03",
+   "card": "docs/cards/ml-9a1a1c234f82.jpg",
+   "link_vitrine": "https://meli.la/1sga4Lp"
+  },
+  {
+   "loja": "Magalu",
+   "id": "mg-a80a76b255e3",
+   "titulo": "Lavadora de Alta Pressão e Desobstruidora WAP",
+   "preco": 364.99,
+   "desconto": 43,
+   "comissao": 0.0,
+   "imagem": "https://a-static.mlcdn.com.br/400x400/lavadora-de-alta-pressao-e-desobstruidora-wap-1500psi-1400w-atacama-black-ultra/magazineluiza/228856900/fa1937229750aaae2d03bc02069d0511.jpg",
+   "link": "https://www.magazinevoce.com.br/magazinein_2469289/lavadora-de-alta-pressao-e-desobstruidora-wap-1500psi-1400w-atacama-black-ultra/p/228856900/fj/lprs/",
+   "vendas": 0,
+   "nota": 4.5,
+   "links": {
+    "telegram": "https://www.magazinevoce.com.br/magazinein_2469289/lavadora-de-alta-pressao-e-desobstruidora-wap-1500psi-1400w-atacama-black-ultra/p/228856900/fj/lprs/",
+    "whatsapp": "https://www.magazinevoce.com.br/magazinein_2469289/lavadora-de-alta-pressao-e-desobstruidora-wap-1500psi-1400w-atacama-black-ultra/p/228856900/fj/lprs/",
+    "instagram": "https://www.magazinevoce.com.br/magazinein_2469289/lavadora-de-alta-pressao-e-desobstruidora-wap-1500psi-1400w-atacama-black-ultra/p/228856900/fj/lprs/",
+    "pinterest": "https://www.magazinevoce.com.br/magazinein_2469289/lavadora-de-alta-pressao-e-desobstruidora-wap-1500psi-1400w-atacama-black-ultra/p/228856900/fj/lprs/",
+    "site": "https://www.magazinevoce.com.br/magazinein_2469289/lavadora-de-alta-pressao-e-desobstruidora-wap-1500psi-1400w-atacama-black-ultra/p/228856900/fj/lprs/"
+   },
+   "data": "2026-12-03",
+   "card": "docs/cards/mg-a80a76b255e3.jpg",
+   "link_vitrine": "https://www.magazinevoce.com.br/magazinein_2469289/lavadora-de-alta-pressao-e-desobstruidora-wap-1500psi-1400w-atacama-black-ultra/p/228856900/fj/lprs/"
+  },
+  {
+   "loja": "Magalu",
+   "id": "mg-4c963b071976",
+   "titulo": "Whey Protein Isolado Integralmédica",
+   "preco": 373.49,
+   "desconto": 43,
+   "comissao": 0.0,
+   "imagem": "https://a-static.mlcdn.com.br/400x400/whey-protein-isolado-integralmedica-iso-triple-zero-900g-baunilha-natural/magazineluiza/203520200/d02352cb824814c34a3cd4902098770d.jpg",
+   "link": "https://www.magazinevoce.com.br/magazinein_2469289/whey-protein-isolado-integralmedica-iso-triple-zero-900g-baunilha-natural/p/203520200/sa/wpis/",
+   "vendas": 0,
+   "nota": 4.7,
+   "links": {
+    "telegram": "https://www.magazinevoce.com.br/magazinein_2469289/whey-protein-isolado-integralmedica-iso-triple-zero-900g-baunilha-natural/p/203520200/sa/wpis/",
+    "whatsapp": "https://www.magazinevoce.com.br/magazinein_2469289/whey-protein-isolado-integralmedica-iso-triple-zero-900g-baunilha-natural/p/203520200/sa/wpis/",
+    "instagram": "https://www.magazinevoce.com.br/magazinein_2469289/whey-protein-isolado-integralmedica-iso-triple-zero-900g-baunilha-natural/p/203520200/sa/wpis/",
+    "pinterest": "https://www.magazinevoce.com.br/magazinein_2469289/whey-protein-isolado-integralmedica-iso-triple-zero-900g-baunilha-natural/p/203520200/sa/wpis/",
+    "site": "https://www.magazinevoce.com.br/magazinein_2469289/whey-protein-isolado-integralmedica-iso-triple-zero-900g-baunilha-natural/p/203520200/sa/wpis/"
+   },
+   "data": "2026-12-03",
+   "card": "docs/cards/mg-4c963b071976.jpg",
+   "link_vitrine": "https://www.magazinevoce.com.br/magazinein_2469289/whey-protein-isolado-integralmedica-iso-triple-zero-900g-baunilha-natural/p/203520200/sa/wpis/"
+  },
+  {
+   "loja": "Shopee",
+   "id": "shopee-58263369269",
+   "titulo": "Tênis Masculino Academia Casual Esportivo Para Treino Crossfit Caminhada",
+   "preco": 29.9,
+   "desconto": 75,
+   "comissao": 0.03,
+   "imagem": "https://cf.shopee.com.br/file/sg-11134201-825at-mq21xqfy1mvg15",
+   "link": "https://s.shopee.com.br/6fjL1QN0iQ",
+   "vendas": 2553,
+   "nota": 4.8,
+   "shop": "De Macedos 2.0",
+   "links": {
+    "telegram": "https://s.shopee.com.br/60TeECTwqo",
+    "whatsapp": "https://s.shopee.com.br/5LDxQyWck9",
+    "instagram": "https://s.shopee.com.br/AKcdOADWKC",
+    "pinterest": "https://s.shopee.com.br/W8hg5oxHN",
+    "site": "https://s.shopee.com.br/5VXNdHaJtO"
+   },
+   "data": "2026-12-03",
+   "card": "docs/cards/shopee-58263369269.jpg",
+   "link_vitrine": "https://s.shopee.com.br/5VXNdHaJtO"
+  },
   {
    "loja": "Mercado Livre",
    "id": "ml-4f89d24843a7",
@@ -2721,94 +2814,6 @@
    "data": "2026-11-26",
    "card": "docs/cards/shopee-23699524199.jpg",
    "link_vitrine": "https://s.shopee.com.br/1LheRcL6LH"
-  },
-  {
-   "loja": "Shopee",
-   "id": "shopee-27620799823",
-   "titulo": "Numbuzin No.9 NAD Bio Lifting Essence 2types 30ml/50ml",
-   "preco": 95.97,
-   "desconto": 71,
-   "comissao": 0.23,
-   "imagem": "https://cf.shopee.com.br/file/sg-11134207-8259p-mr9kjx26bgu9b5",
-   "link": "https://s.shopee.com.br/5qA3nsmRM1",
-   "vendas": 2823,
-   "nota": 5.0,
-   "links": {
-    "telegram": "https://s.shopee.com.br/9V3MAcq0n9",
-    "whatsapp": "https://s.shopee.com.br/6fjAnQ0nXq",
-    "instagram": "https://s.shopee.com.br/8KrOmTyVbZ",
-    "pinterest": "https://s.shopee.com.br/9zzclXsADz",
-    "site": "https://s.shopee.com.br/1gKUqEOIiq"
-   },
-   "data": "2026-11-26",
-   "card": "docs/cards/shopee-27620799823.jpg",
-   "link_vitrine": "https://s.shopee.com.br/1gKUqEOIiq"
-  },
-  {
-   "loja": "Shopee",
-   "id": "shopee-46465538834",
-   "titulo": "[B : LAB] Tamanho Da Amostra Matcha Cleanser/CICA Barrier Apple Cera Cream/Yuja Spot Serum",
-   "preco": 5.5,
-   "desconto": 79,
-   "comissao": 0.09,
-   "imagem": "https://cf.shopee.com.br/file/sg-11134207-825a3-mrjmp9omb8xta9",
-   "link": "https://s.shopee.com.br/6fjAnPjGfK",
-   "vendas": 1385,
-   "nota": 5.0,
-   "links": {
-    "telegram": "https://s.shopee.com.br/8KrOmU2uO1",
-    "whatsapp": "https://s.shopee.com.br/Lp7FmXhvp",
-    "instagram": "https://s.shopee.com.br/5AuN0fFReS",
-    "pinterest": "https://s.shopee.com.br/1CGrAYyco",
-    "site": "https://s.shopee.com.br/3g5ZDuKfsi"
-   },
-   "data": "2026-11-26",
-   "card": "docs/cards/shopee-46465538834.jpg",
-   "link_vitrine": "https://s.shopee.com.br/3g5ZDuKfsi"
-  },
-  {
-   "loja": "Shopee",
-   "id": "shopee-58216363171",
-   "titulo": "CR2032 3V com 1/2/3/4 Cartelas para Relógio, Controle e Eletrônicos",
-   "preco": 10.99,
-   "desconto": 78,
-   "comissao": 0.03,
-   "imagem": "https://cf.shopee.com.br/file/br-11134207-820l7-ms02am2o3vuu6a",
-   "link": "https://s.shopee.com.br/6fjAnPMrCf",
-   "vendas": 4120,
-   "nota": 4.9,
-   "links": {
-    "telegram": "https://s.shopee.com.br/5AuN0fJqRA",
-    "whatsapp": "https://s.shopee.com.br/70M1C2Crij",
-    "instagram": "https://s.shopee.com.br/70M1C2CnWb",
-    "pinterest": "https://s.shopee.com.br/6VPkb7J1zc",
-    "site": "https://s.shopee.com.br/Lp7FmgVW0"
-   },
-   "data": "2026-11-26",
-   "card": "docs/cards/shopee-58216363171.jpg",
-   "link_vitrine": "https://s.shopee.com.br/Lp7FmgVW0"
-  },
-  {
-   "loja": "Shopee",
-   "id": "shopee-19899586753",
-   "titulo": "Fone de Ouvido Sem Fio Com Cancelamento De Ruído Bluetooth Pop-Up",
-   "preco": 42.89,
-   "desconto": 78,
-   "comissao": 0.14,
-   "imagem": "https://cf.shopee.com.br/file/sg-11134201-7rffm-m4f5wo6pi7mjaa",
-   "link": "https://s.shopee.com.br/1LheIc4WK0",
-   "vendas": 6654,
-   "nota": 4.8,
-   "links": {
-    "telegram": "https://s.shopee.com.br/BVguTDQgU",
-    "whatsapp": "https://s.shopee.com.br/7AfRFKmMv3",
-    "instagram": "https://s.shopee.com.br/BVguTDMRD",
-    "pinterest": "https://s.shopee.com.br/9AQVd0fEgi",
-    "site": "https://s.shopee.com.br/8fUF25h0C2"
-   },
-   "data": "2026-11-26",
-   "card": "docs/cards/shopee-19899586753.jpg",
-   "link_vitrine": "https://s.shopee.com.br/8fUF25h0C2"
   }
  ],
  "ultimo_reels": "2026-12-02",
