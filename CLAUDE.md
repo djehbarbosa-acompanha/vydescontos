@@ -24,6 +24,7 @@ motor/                  Python 3.12, roda no GitHub Actions (só depende de pill
   filtro.py             critérios de qualidade e bloqueios
   catalogo.py           catálogo do buscador (1x/dia após 6h BRT) + histórico de preços
   vitrine.py            gera docs/index.html (home)
+  paginas.py            páginas por categoria p/ Google (docs/c/*.html + sitemap), refeitas com o catálogo; lista em PAGINAS
   cards.py, og.py       artes dos cards e capa de compartilhamento (docs/og.jpg)
   insta.py              estratégia do Instagram: tema do dia, faixa de preço, seleção, legendas, UTM, direct
   artes.py              artes do Instagram (visual do site: escuro, ciano→verde), feed 1080x1350 e vertical 1080x1920

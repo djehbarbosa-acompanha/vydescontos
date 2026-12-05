@@ -141,6 +141,8 @@ try:
     import catalogo
     if catalogo.precisa_atualizar() or os.environ.get("FORCAR_CATALOGO"):
         catalogo.atualizar(cfg, hist["vitrine"] + loja_casa)
+        import paginas  # páginas por categoria (Google) + sitemap, com o catálogo novo
+        paginas.gerar(cfg)
 except Exception as e:
     print("Aviso: catálogo falhou", e)
 vitrine.gerar(hist["vitrine"], cfg, loja=loja_casa)

@@ -251,7 +251,7 @@ footer .wrap{display:flex;gap:20px;justify-content:space-between;flex-wrap:wrap}
 </main>
 
 <footer><div class="wrap"><div><b style="color:var(--tx)">Vydescontos</b> © __ANO__ · Ofertas monitoradas automaticamente.</div>
-<div style="max-width:640px">__AVISO__ Preços, cupons e estoque são definidos pelas lojas e podem mudar a qualquer momento.<br><a href="/sobre.html" style="color:inherit">Como funciona</a> · <a href="/privacidade.html" style="color:inherit">Privacidade</a> · <a href="/termos.html" style="color:inherit">Termos de uso</a></div></div></footer>
+<div style="max-width:640px">__AVISO__ Preços, cupons e estoque são definidos pelas lojas e podem mudar a qualquer momento.<br><a href="/c/" style="color:inherit">Categorias</a> · <a href="/sobre.html" style="color:inherit">Como funciona</a> · <a href="/privacidade.html" style="color:inherit">Privacidade</a> · <a href="/termos.html" style="color:inherit">Termos de uso</a></div></div></footer>
 <div class="toast" id="toast"></div>
 
 <script>

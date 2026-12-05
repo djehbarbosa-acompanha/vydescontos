@@ -1,0 +1,343 @@
+"""Páginas por categoria para o Google (SEO): docs/c/<slug>.html + docs/c/index.html + docs/sitemap.xml.
+
+Cada página responde a uma busca comum ("air fryer barata", "fone bluetooth barato", "presente até 50 reais")
+com produtos reais do catálogo do dia (docs/catalogo.json), preço atual, nota, vendas e o link de afiliada.
+É refeita junto com o catálogo (1x por dia). Página com poucos produtos (< MIN_ITENS) não é gerada,
+para o Google não ver página fraca.
+
+Regras do projeto: preço e desconto só como as lojas informam (nada inventado); Amazon sem preço
+("Ver preço na loja"); Vyra Semijoias com link direto (já vem assim no catálogo).
+
+Rodar sozinho: python motor/paginas.py
+"""
+import html, json, os, re, unicodedata
+from datetime import datetime, timedelta, timezone
+
+BRT = timezone(timedelta(hours=-3))
+SITE = "https://vydescontos.com.br"
+PASTA = "docs/c"
+MIN_ITENS = 6
+POR_PAGINA = 24
+
+# slug, título (H1), termo de busca (todas as palavras precisam estar no título do produto), preço máx., grupo
+PAGINAS = [
+    ("air-fryer-barata", "Air fryer barata", "air fryer", None, "Casa e cozinha"),
+    ("fritadeira-eletrica", "Fritadeira elétrica sem óleo", "fritadeira", None, "Casa e cozinha"),
+    ("panela-de-pressao", "Panela de pressão", "panela pressao", None, "Casa e cozinha"),
+    ("jogo-de-panelas", "Jogo de panelas", "jogo panelas", None, "Casa e cozinha"),
+    ("frigideira-antiaderente", "Frigideira antiaderente", "frigideira", None, "Casa e cozinha"),
+    ("liquidificador", "Liquidificador", "liquidificador", None, "Casa e cozinha"),
+    ("cafeteira", "Cafeteira", "cafeteira", None, "Casa e cozinha"),
+    ("garrafa-termica", "Garrafa térmica", "garrafa termica", None, "Casa e cozinha"),
+    ("pote-hermetico", "Pote hermético", "pote", None, "Casa e cozinha"),
+    ("organizador", "Organizadores para casa", "organizador", None, "Casa e cozinha"),
+    ("aspirador-de-po", "Aspirador de pó", "aspirador", None, "Casa e cozinha"),
+    ("jogo-de-cama", "Jogo de cama", "jogo cama", None, "Casa e cozinha"),
+    ("toalha-de-banho", "Toalha de banho", "toalha", None, "Casa e cozinha"),
+    ("fone-bluetooth-barato", "Fone bluetooth barato", "fone bluetooth", None, "Tecnologia"),
+    ("smartwatch-barato", "Smartwatch barato", "smartwatch", None, "Tecnologia"),
+    ("caixa-de-som-bluetooth", "Caixa de som bluetooth", "caixa som", None, "Tecnologia"),
+    ("carregador-portatil", "Carregador portátil", "carregador portatil", None, "Tecnologia"),
+    ("carregador-turbo", "Carregador turbo", "carregador turbo", None, "Tecnologia"),
+    ("power-bank", "Power bank (carregador portátil)", "power bank", None, "Tecnologia"),
+    ("mouse-sem-fio", "Mouse sem fio", "mouse", None, "Tecnologia"),
+    ("teclado", "Teclado", "teclado", None, "Tecnologia"),
+    ("camera-de-seguranca", "Câmera de segurança", "camera", None, "Tecnologia"),
+    ("ring-light", "Ring light", "ring light", None, "Tecnologia"),
+    ("perfume-feminino", "Perfume feminino", "perfume feminino", None, "Beleza"),
+    ("perfume-masculino", "Perfume masculino", "perfume masculino", None, "Beleza"),
+    ("kit-maquiagem", "Kit de maquiagem", "maquiagem", None, "Beleza"),
+    ("protetor-solar", "Protetor solar", "protetor solar", None, "Beleza"),
+    ("chapinha", "Chapinha (prancha de cabelo)", "chapinha", None, "Beleza"),
+    ("secador-de-cabelo", "Secador de cabelo", "secador", None, "Beleza"),
+    ("escova-secadora", "Escova secadora", "escova secadora", None, "Beleza"),
+    ("tenis-feminino", "Tênis feminino", "tenis feminino", None, "Moda"),
+    ("tenis-masculino", "Tênis masculino", "tenis masculino", None, "Moda"),
+    ("bolsa-feminina", "Bolsa feminina", "bolsa", None, "Moda"),
+    ("mochila", "Mochila", "mochila", None, "Moda"),
+    ("relogio", "Relógio", "relogio", None, "Moda"),
+    ("oculos-de-sol", "Óculos de sol", "oculos", None, "Moda"),
+    ("semijoias", "Semijoias", "semijoia", None, "Moda"),
+    ("brinquedos", "Brinquedos", "brinquedo", None, "Infantil"),
+    ("creatina", "Creatina", "creatina", None, "Saúde e academia"),
+    ("whey-protein", "Whey protein", "whey", None, "Saúde e academia"),
+    ("racao", "Ração para cachorro e gato", "racao", None, "Pet"),
+    ("presente-ate-50-reais", "Presente até 50 reais", "", 50, "Presentes"),
+    ("presente-ate-100-reais", "Presente até 100 reais", "", 100, "Presentes"),
+    ("decoracao-de-natal", "Decoração de Natal", "natal", None, "Presentes"),
+]
+
+# palavras que tiram o produto de uma página específica (achados errados vistos no catálogo)
+EXCLUIR = {
+    "protetor-solar": {"carro", "parabrisa", "brisa", "veicular"}, "bolsa-feminina": {"necessaire", "elastico", "elasticos"},
+    "toalha-de-banho": {"nicho", "tempero", "temperos"}, "racao": {"pote", "comedouro", "bebedouro"},
+    "pote-hermetico": {"cachorro", "racao", "pet"}, "tenis-masculino": {"infantil", "menino"},
+    "tenis-feminino": {"infantil", "menina"}, "semijoias": {"tag", "saquinho", "saquinhos", "embalagem"},
+    "oculos-de-sol": {"guarda", "chuva"}, "chapinha": {"barba"},
+}
+
+# palavras que indicam acessório (capa, película...) quando a pessoa procurou o produto principal
+ACESSORIO = {"capa", "capinha", "pelicula", "suporte", "cabo", "pulseira", "case", "refil", "adesivo", "protetor",
+             "forma", "formas", "tapete", "saquinho", "saquinhos", "bateria", "kit"}
+
+
+def _norm(t):
+    return unicodedata.normalize("NFKD", t or "").encode("ascii", "ignore").decode().lower()
+
+
+def _palavras(t):
+    return re.findall(r"[a-z0-9]+", _norm(t))
+
+
+LIGA = {"de", "da", "do", "das", "dos", "para", "com", "sem", "e", "em", "a", "o"}
+
+
+def _igual(w, a):
+    return w == a or w == a + "s" or w == a + "es" or (len(a) >= 5 and w.startswith(a))
+
+
+def _casa(item, termo):
+    """O produto precisa SER o que a pessoa procurou: as palavras do termo logo no começo do título,
+    em sequência (aceita "de", "com"... no meio), e sem acessório antes delas."""
+    tit = [w for w in _palavras(item["t"]) if w not in LIGA]
+    alvo = [a for a in _palavras(termo) if a not in LIGA]
+    if not alvo:
+        return True
+    for ini in range(min(5, len(tit))):
+        if not _igual(tit[ini], alvo[0]):
+            continue
+        pos, ok = ini, True
+        for a in alvo[1:]:
+            prox = [k for k in range(pos + 1, min(pos + 4, len(tit))) if _igual(tit[k], a)]
+            if not prox:
+                ok = False; break
+            pos = prox[0]
+        if ok and not any(w in ACESSORIO - set(alvo) for w in tit[:ini]):
+            return True
+    return False
+
+
+def _pontos(it):
+    """Mais confiável primeiro: nota, vendas e desconto informado pela loja."""
+    return (it.get("n") or 0) * 2 + min(it.get("v") or 0, 20000) / 4000 + min(it.get("d") or 0, 60) / 20
+
+
+def selecionar(itens, termo, maximo=None, slug=""):
+    fora = EXCLUIR.get(slug, set())
+    com_preco = [x for x in itens if (x.get("p") or 0) > 0 and x.get("u") and not fora & set(_palavras(x["t"]))]
+    if termo:
+        com_preco = [x for x in com_preco if _casa(x, termo)]
+    if maximo:  # páginas de presente: só categorias que costumam virar presente
+        com_preco = [x for x in com_preco if x.get("c") in {"presentes", "beleza", "tech", "moda", "infantil"} and x["p"] <= maximo and (x.get("n") or 0) >= 4.5 and (x.get("v") or 0) >= 100]
+    # tira repetidos de título (a mesma oferta em vários anúncios)
+    vistos, unicos = set(), []
+    for x in sorted(com_preco, key=_pontos, reverse=True):
+        k = " ".join(_palavras(x["t"])[:6])
+        if k in vistos:
+            continue
+        vistos.add(k); unicos.append(x)
+    amazon = [x for x in itens if x.get("l") == "Amazon" and termo and _casa(x, termo)][:4]
+    return unicos[:POR_PAGINA], amazon
+
+
+def _brl(v):
+    return "R$ " + f"{v:,.2f}".replace(",", "X").replace(".", ",").replace("X", ".")
+
+
+def _e(t):
+    return html.escape(str(t or ""), quote=True)
+
+
+def _card(it):
+    selo = ""
+    if it.get("h", 0) >= 7 and it.get("m") and it["p"] <= it["m"]:
+        selo = '<span class="selo">menor preço em 30 dias</span>'
+    de = f'<s>{_brl(it["a"])}</s> ' if it.get("a") and it["a"] > it["p"] else ""
+    desc = f'<span class="off">-{it["d"]}%</span>' if it.get("d") else ""
+    nota = f'★ {it["n"]:.1f}'.replace(".", ",") if it.get("n") else ""
+    vend = f' · {it["v"]:,} vendidos'.replace(",", ".") if it.get("v") else ""
+    return (f'<article class="card"><img src="{_e(it["img"])}" alt="{_e(it["t"])}" loading="lazy" width="200" height="200">'
+            f'<div class="info"><div class="loja">{_e(it["l"])}</div><h3>{_e(it["t"])}</h3>'
+            f'<div class="nota">{nota}{vend}</div>{selo}'
+            f'<div class="preco">{de}<b>{_brl(it["p"])}</b> {desc}</div>'
+            f'<a class="btn" href="{_e(it["u"])}" target="_blank" rel="sponsored nofollow noopener">Ver na loja</a></div></article>')
+
+
+def _card_amazon(it):
+    return (f'<article class="card"><img src="{_e(it["img"])}" alt="{_e(it["t"])}" loading="lazy" width="200" height="200">'
+            f'<div class="info"><div class="loja">Amazon</div><h3>{_e(it["t"])}</h3>'
+            f'<a class="btn" href="{_e(it["u"])}" target="_blank" rel="sponsored nofollow noopener">Ver preço na loja</a></div></article>')
+
+
+CSS = """<style>
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:14px;margin:18px 0}
+.card{background:var(--s1);border:1px solid var(--bd);border-radius:16px;overflow:hidden;display:flex;flex-direction:column}
+.card img{width:100%;aspect-ratio:1;object-fit:cover;background:#fff}
+.card .info{padding:12px 14px 14px;display:flex;flex-direction:column;gap:6px;flex:1}
+.card h3{font-size:13.5px;line-height:1.35;margin:0;font-weight:600;color:var(--tx);display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.loja{font-size:11px;text-transform:uppercase;letter-spacing:.6px;color:var(--c1);font-weight:700}
+.nota{font-size:12px;color:var(--mu)}
+.preco{margin-top:auto;font-size:13px;color:var(--mu)}.preco b{font-size:19px;color:var(--tx)}
+.off{color:var(--c2);font-weight:700}
+.selo{font-size:11px;color:#0b1a07;background:var(--c2);border-radius:6px;padding:2px 7px;align-self:flex-start;font-weight:700}
+.btn{display:block;text-align:center;background:linear-gradient(90deg,var(--c1),var(--c2));color:#05202a;font-weight:800;text-decoration:none;border-radius:10px;padding:10px;font-size:14px}
+.resumo{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:10px;margin:18px 0}
+.resumo div{background:var(--s1);border:1px solid var(--bd);border-radius:14px;padding:12px 14px;font-size:13px;color:var(--mu)}
+.resumo b{display:block;color:var(--tx);font-size:17px}
+.cta{display:inline-block;margin:6px 0 10px;padding:12px 18px;border-radius:12px;border:1px solid var(--bd2);color:var(--tx);text-decoration:none;font-weight:700}
+.outras{display:flex;flex-wrap:wrap;gap:8px}.outras a{font-size:13px;padding:6px 11px;border:1px solid var(--bd);border-radius:999px;color:var(--mu);text-decoration:none}
+.wrap.larga{max-width:1240px}
+</style>"""
+
+TOPO = """<!doctype html><html lang="pt-BR"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>__TITLE__</title>
+<meta name="description" content="__DESC__">
+<link rel="canonical" href="__URL__">
+<meta property="og:type" content="website"><meta property="og:title" content="__TITLE__"><meta property="og:description" content="__DESC__">
+<meta property="og:url" content="__URL__"><meta property="og:image" content="__OGIMG__"><meta property="og:locale" content="pt_BR">
+<meta name="theme-color" content="#070b10"><link rel="icon" href="https://vydescontos.com.br/marca/logo-vy.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/pagina.css">__CSS__
+__JSONLD__
+</head><body>
+<header class="top"><div class="wrap">
+<a class="brand" href="/"><img src="https://vydescontos.com.br/marca/logo-vy.jpg" alt="">Vy<span>descontos</span></a>
+<nav><a href="/">Ofertas do dia</a><a href="/busca.html">Buscador</a><a href="/c/">Categorias</a></nav>
+</div></header>
+<main class="wrap larga">
+"""
+
+RODAPE = """</main>
+<footer><div class="wrap">
+<nav><a href="/">Ofertas do dia</a><a href="/busca.html">Buscador</a><a href="/c/">Categorias</a><a href="/sobre.html">Como funciona</a><a href="/privacidade.html">Privacidade</a><a href="/termos.html">Termos de uso</a></nav>
+<div>__AVISO__ Preços, cupons e estoque são definidos pelas lojas e podem mudar a qualquer momento. © __ANO__ Vydescontos.</div>
+</div></footer>
+<script src="/clique.js" defer></script>
+</body></html>
+"""
+
+
+def _pagina(slug, titulo, termo, maximo, grupo, itens, amazon, todas, cfg, hoje):
+    url = f"{SITE}/c/{slug}.html"
+    nome = re.sub(r"\s+barat[oa]$", "", titulo.lower())  # "Air fryer barata" -> "air fryer"
+    dia = hoje.strftime("%d/%m/%Y")
+    lojas = sorted({x["l"] for x in itens} | ({"Amazon"} if amazon else set()))
+    barato = min(itens, key=lambda x: x["p"])
+    melhor = itens[0]
+    h1 = f"{titulo}: melhores preços hoje" if not maximo else f"{titulo}: achados bem avaliados"
+    title = f"{h1} ({dia}) | Vydescontos"
+    desc = (f"{len(itens)} opções de {nome} comparadas em {', '.join(lojas)}. "
+            f"A partir de {_brl(barato['p'])}, com nota e vendas de cada loja. Atualizado em {dia}.")
+    q = termo or titulo.lower()
+    busca = f"/busca.html?q={html.escape(q.replace(' ', '+'))}" + (f"+at%C3%A9+{maximo}" if maximo else "")
+
+    perguntas = [
+        (f"Qual {nome} mais barato hoje?" if not maximo else f"Qual o presente mais barato da lista hoje?",
+         f"Hoje, {dia}, o menor preço que encontramos foi {_brl(barato['p'])}: {barato['t']} ({barato['l']})."),
+        (f"Qual {nome} tem melhor avaliação?" if not maximo else "Qual presente tem melhor avaliação?",
+         f"Entre os que comparamos, {melhor['t']} ({melhor['l']}) tem nota {melhor['n']:.1f}".replace(".", ",", 1)
+         + (f" e {melhor['v']:,} vendas.".replace(",", ".") if melhor.get("v") else ".")),
+        ("Os preços são confiáveis?",
+         "Mostramos o preço que cada loja informa no dia da atualização. Preço, frete e cupom podem mudar: vale sempre o que aparecer na loja na hora da compra."),
+    ]
+    jsonld = [
+        {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [
+            {"@type": "ListItem", "position": 1, "name": "Vydescontos", "item": SITE + "/"},
+            {"@type": "ListItem", "position": 2, "name": "Categorias", "item": SITE + "/c/"},
+            {"@type": "ListItem", "position": 3, "name": titulo, "item": url}]},
+        {"@context": "https://schema.org", "@type": "ItemList", "name": h1, "numberOfItems": len(itens),
+         "itemListElement": [{"@type": "ListItem", "position": k + 1, "name": x["t"]} for k, x in enumerate(itens[:10])]},
+        {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [
+            {"@type": "Question", "name": p, "acceptedAnswer": {"@type": "Answer", "text": r}} for p, r in perguntas]},
+    ]
+    corpo = [
+        f'<p class="atual"><a href="/c/">Categorias</a> › {_e(grupo)}</p>',
+        f"<h1>{_e(titulo)}: <em>{'melhores preços hoje' if not maximo else 'achados bem avaliados'}</em></h1>",
+        f'<p class="lead">Comparamos {len(itens)} opções de {_e(nome)} em {_e(", ".join(lojas))}, '
+        f"só com produtos bem avaliados e com muitas vendas. Atualizado em {dia}.</p>",
+        '<div class="resumo">'
+        f'<div>Menor preço hoje<b>{_brl(barato["p"])}</b>{_e(barato["l"])}</div>'
+        f'<div>Melhor avaliado<b>★ {melhor["n"]:.1f}</b>{_e(melhor["l"])}</div>'.replace(".", ",", 1)
+        + f'<div>Lojas comparadas<b>{len(lojas)}</b>{_e(", ".join(lojas))}</div></div>',
+        f'<a class="cta" href="{busca}">🔎 Ver todos os resultados no buscador (atualiza na hora)</a>',
+        '<div class="grid">' + "".join(_card(x) for x in itens) + "</div>",
+    ]
+    if amazon:
+        corpo.append("<h2>Também na Amazon</h2><div class=\"grid\">" + "".join(_card_amazon(x) for x in amazon) + "</div>")
+    corpo.append("<h2>Perguntas frequentes</h2>" + "".join(f"<h3 style=\"font-size:16px;margin:18px 0 4px\">{_e(p)}</h3><p>{_e(r)}</p>" for p, r in perguntas))
+    corpo.append('<div class="box"><p><b>Como escolhemos:</b> o Vydescontos consulta as lojas todo dia, tira produto com nota baixa, '
+                 'poucas vendas, réplica ou marca falsificada, e ordena pelos mais confiáveis. Os links podem ser de afiliado: '
+                 'se você comprar, a loja paga uma comissão sem custo a mais para você. <a href="/sobre.html">Saiba mais</a>.</p></div>')
+    vizinhas = [p for p in todas if p[4] == grupo and p[0] != slug] + [p for p in todas if p[4] != grupo]
+    corpo.append("<h2>Outras categorias</h2><div class=\"outras\">"
+                 + "".join(f'<a href="/c/{p[0]}.html">{_e(p[1])}</a>' for p in vizinhas[:14]) + "</div>")
+    topo = (TOPO.replace("__TITLE__", _e(title)).replace("__DESC__", _e(desc)).replace("__URL__", url)
+            .replace("__OGIMG__", _e(barato["img"] or SITE + "/og.jpg")).replace("__CSS__", CSS)
+            .replace("__JSONLD__", "\n".join(f'<script type="application/ld+json">{json.dumps(j, ensure_ascii=False)}</script>' for j in jsonld)))
+    return topo + "\n".join(corpo) + RODAPE.replace("__AVISO__", _e(cfg.get("aviso_afiliado", ""))).replace("__ANO__", str(hoje.year))
+
+
+def gerar(cfg=None, catalogo="docs/catalogo.json"):
+    cfg = cfg or json.load(open("config.json", encoding="utf-8"))
+    dados = json.load(open(catalogo, encoding="utf-8"))
+    itens = dados.get("itens", [])
+    hoje = datetime.now(BRT).date()
+    os.makedirs(PASTA, exist_ok=True)
+    feitas = []
+    for p in PAGINAS:
+        slug, titulo, termo, maximo, grupo = p
+        sel, amazon = selecionar(itens, termo, maximo, slug)
+        caminho = f"{PASTA}/{slug}.html"
+        if len(sel) < MIN_ITENS:
+            if os.path.exists(caminho):
+                os.remove(caminho)  # categoria esvaziou: some do site e do sitemap
+            continue
+        feitas.append(p)
+    for p in feitas:
+        slug, titulo, termo, maximo, grupo = p
+        sel, amazon = selecionar(itens, termo, maximo, slug)
+        with open(f"{PASTA}/{slug}.html", "w", encoding="utf-8") as f:
+            f.write(_pagina(slug, titulo, termo, maximo, grupo, sel, amazon, feitas, cfg, hoje))
+    _indice(feitas, cfg, hoje)
+    _sitemap(feitas, hoje)
+    print(f"Páginas por categoria: {len(feitas)} de {len(PAGINAS)}")
+    return feitas
+
+
+def _indice(feitas, cfg, hoje):
+    grupos = {}
+    for p in feitas:
+        grupos.setdefault(p[4], []).append(p)
+    corpo = ["<h1>Categorias: <em>compare preços</em></h1>",
+             f'<p class="lead">Os produtos mais procurados, comparados em várias lojas e atualizados todo dia ({hoje.strftime("%d/%m/%Y")}).</p>']
+    for g, ps in grupos.items():
+        corpo.append(f"<h2>{_e(g)}</h2><div class=\"outras\">" + "".join(f'<a href="/c/{p[0]}.html">{_e(p[1])}</a>' for p in ps) + "</div>")
+    corpo.append('<p style="margin-top:30px"><a class="cta" href="/busca.html">🔎 Procurar qualquer produto no buscador</a></p>')
+    url = f"{SITE}/c/"
+    topo = (TOPO.replace("__TITLE__", "Categorias: compare preços nas lojas | Vydescontos")
+            .replace("__DESC__", "Compare preços de air fryer, fone bluetooth, perfume, tênis e mais em Shopee, Mercado Livre, Magalu e Amazon. Atualizado todo dia.")
+            .replace("__URL__", url).replace("__OGIMG__", SITE + "/og.jpg").replace("__CSS__", CSS).replace("__JSONLD__", ""))
+    with open(f"{PASTA}/index.html", "w", encoding="utf-8") as f:
+        f.write(topo + "\n".join(corpo) + RODAPE.replace("__AVISO__", _e(cfg.get("aviso_afiliado", ""))).replace("__ANO__", str(hoje.year)))
+
+
+def _sitemap(feitas, hoje):
+    d = hoje.isoformat()
+    fixas = [("/", "daily", "1.0"), ("/busca.html", "daily", "0.9"), ("/c/", "daily", "0.8"),
+             ("/sobre.html", "monthly", "0.5"), ("/privacidade.html", "yearly", "0.2"), ("/termos.html", "yearly", "0.2")]
+    linhas = ['<?xml version="1.0" encoding="UTF-8"?>', '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">']
+    for u, f, pr in fixas:
+        lm = f"<lastmod>{d}</lastmod>" if f == "daily" else ""
+        linhas.append(f"  <url><loc>{SITE}{u}</loc>{lm}<changefreq>{f}</changefreq><priority>{pr}</priority></url>")
+    for p in feitas:
+        linhas.append(f"  <url><loc>{SITE}/c/{p[0]}.html</loc><lastmod>{d}</lastmod><changefreq>daily</changefreq><priority>0.7</priority></url>")
+    linhas.append("</urlset>")
+    with open("docs/sitemap.xml", "w", encoding="utf-8") as f:
+        f.write("\n".join(linhas) + "\n")
+
+
+if __name__ == "__main__":
+    os.chdir(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+    gerar()

@@ -24,4 +24,4 @@ p,li{color:#cfd8e2;font-size:15.5px}
 footer{border-top:1px solid var(--bd);margin-top:50px;padding:26px 0 40px;color:var(--mu);font-size:12.5px}
 footer nav{display:flex;gap:16px;flex-wrap:wrap;margin-bottom:8px}
 footer a{color:var(--mu)}
-@media(max-width:560px){.wrap{padding:0 16px}.top nav a{padding:8px}}
+@media(max-width:560px){.wrap{padding:0 16px}.top nav{gap:2px}.top nav a{padding:8px 6px;font-size:12.5px}.top nav a:first-child{display:none}.brand{font-size:17px}}
