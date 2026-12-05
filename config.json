@@ -36,7 +36,10 @@
   "ml_por_rodada": 4,
   "magalu_por_rodada": 4,
   "vitrine_max": 150,
-  "validade_dias": {"Shopee": 3, "padrao": 7},
+  "validade_dias": {
+    "Shopee": 3,
+    "padrao": 7
+  },
   "dias_sem_repetir": 7,
   "aviso_afiliado": "Link de afiliado: posso receber comissão pelas compras, sem custo a mais para você.",
   "instagram_chamada": "Achados do dia que valem a pena",
@@ -272,7 +275,7 @@
     "canal": "vydescontos"
   },
   "instagram_estrategia": {
-    "_leia": "Estratégia do Instagram (dez/2026): levar gente ao site. Código em motor/insta.py.",
+    "_leia": "Estratégia do Instagram (dez/2026): levar gente ao site. Código em motor/insta.py. Alcance: salvar e enviar pesam mais que curtir.",
     "bio": "Diga o que procura e o valor: eu comparo Shopee, Mercado Livre, Magalu e Amazon 👇",
     "link_bio": "https://vydescontos.com.br/busca.html?utm_source=instagram&utm_medium=bio&utm_campaign=bio",
     "lojas": [
@@ -296,7 +299,7 @@
     "desconto_max_sem_historico": 70,
     "dias_historico_minimo": 14,
     "carrossel_itens": 5,
-    "reels_itens": 4,
+    "reels_itens": 3,
     "dias_sem_repetir": 14,
     "horarios": {
       "reels": 12,
@@ -308,7 +311,7 @@
         "oferta"
       ],
       "13": [
-        "enquete",
+        "pedido",
         "oferta"
       ],
       "21": [
@@ -343,13 +346,12 @@
     "rodizio": {
       "segunda": "casa",
       "terca": "educativo",
-      "quarta": "beleza",
-      "quinta": "tecnologia",
-      "sexta": "educativo",
-      "sabado": "moda",
+      "quarta": "comparacao",
+      "quinta": "educativo",
+      "sexta": "preco_caiu",
+      "sabado": "educativo",
       "domingo": "mais_vendidos"
     },
-    "tema_apoio_educativo": "geral",
     "temas": {
       "casa": {
         "nome": "Casa e cozinha",
@@ -578,6 +580,24 @@
           "#economia",
           "#compraconsciente"
         ]
+      },
+      "comparacao": {
+        "nome": "Comparação",
+        "rotulo": "COMPAREI AS LOJAS",
+        "frase": "comparação",
+        "hashtags": [
+          "#compararprecos",
+          "#economia"
+        ]
+      },
+      "preco_caiu": {
+        "nome": "Preço caiu",
+        "rotulo": "PREÇO CAIU",
+        "frase": "preço baixo",
+        "hashtags": [
+          "#precobaixo",
+          "#economia"
+        ]
       }
     },
     "hashtags_fixas": [
@@ -585,11 +605,57 @@
       "#achadinhos",
       "#ofertas"
     ],
-    "chamada_comentario": "💬 Comenta LINK que eu te mando no direct",
+    "chamada_comentario": "💬 Comenta LINK que eu te mando os links no direct (ou COMPARA + produto)",
     "chamada_bio": "🔎 Procure qualquer coisa no link da bio",
     "chamada_educativo": "No link da bio eu comparo Shopee, Mercado Livre, Magalu e Amazon numa busca só.",
     "direct_busca": "Não era isso? Busca aqui que eu comparo nas lojas:",
     "aviso": "Link de afiliado: posso receber comissão, sem custo a mais para você. Preço do momento da publicação; pode mudar na loja.",
-    "jingle": "alegre"
+    "jingle": "alegre",
+    "formatos_sem_tema": [
+      "educativo",
+      "comparacao",
+      "preco_caiu"
+    ],
+    "tema_apoio": {
+      "terca": "beleza",
+      "quarta": "tecnologia",
+      "quinta": "moda",
+      "sexta": "geral",
+      "sabado": "beleza"
+    },
+    "comparacao": {
+      "teto": 300,
+      "lojas_minimas": 2,
+      "termos": [
+        "fone bluetooth",
+        "air fryer",
+        "perfume",
+        "smartwatch",
+        "garrafa térmica",
+        "tênis",
+        "secador de cabelo",
+        "mochila",
+        "caixa de som",
+        "panela",
+        "carregador",
+        "escova secadora",
+        "sandália"
+      ]
+    },
+    "preco_caiu": {
+      "dias_minimos": 14,
+      "queda_minima": 15,
+      "itens_minimos": 4
+    },
+    "stories_automaticos": [
+      "09",
+      "13"
+    ],
+    "hashtags_max": 5,
+    "chamadas_algoritmo": [
+      "📌 Salva pra consultar antes de comprar",
+      "📤 Manda pra quem vive comprando online"
+    ],
+    "compara_nota_minima": 4.5
   }
 }

@@ -32,10 +32,10 @@ motor/                  Python 3.12, roda no GitHub Actions (só depende de pill
   jingle.py             música própria do Reels (sintetizada, presa às trocas de tela)
   ig_post.py            carrossel temático ou educativo (19h) → docs/ig/AAAA-MM-DD/ + data/carrossel_post.json
   educativos.json       conteúdo dos educativos (terça e sexta)
-  stories.py            stories 9h/13h/21h e pedidos "busca …" → artes + link no Telegram da Djeh
+  stories.py            stories: 9h/13h publicados pela API (docs/stories/, "publicar" depois do push); 21h e pedidos "busca …" → Telegram da Djeh
   previa_ig.py          prévia de tudo SEM publicar (pasta previa_ig/, fora do git)
   ig.py, social.py, telegram.py   publicação (social.py roda depois do push)
-  comentarios.py        robô "Comenta LINK" no Instagram (links do post + link de busca)
+  comentarios.py        robô "Comenta LINK" no Instagram (links do post + link de busca) e "COMPARA + produto" (comentário ou direct)
   teste.py              teste de conexões (Shopee, IG, Lomadee)
 data/                   estado versionado (o motor commita)
   ml/AAAA-MM-DD.csv     lotes Mercado Livre (valem 7 dias)
@@ -85,16 +85,27 @@ O motor faz commit em `data/` e `docs/`: sempre `git pull --rebase` antes de dar
 ## Instagram @vydescontos (estratégia desde 01/12/2026)
 Objetivo: levar gente ao site e fazer clicar numa oferta (métrica = cliques, não curtidas). Regras em `config.json → instagram_estrategia`.
 - **Bio:** link curto `vydescontos.com.br/buscar` (docs/buscar/ redireciona para `busca.html?utm_source=instagram&utm_medium=bio&utm_campaign=bio`) (texto em `instagram_estrategia.bio`; a Djeh troca no app).
-- **Reels 12h:** "Procurei X até R$ Y nas 4 lojas e achei isso" (mesma busca do site), 3–4 achados, fecha com "Busca o seu no link da bio".
+- **Reels 12h:** "Procurei X até R$ Y nas 4 lojas e achei isso" (mesma busca do site), ~13 s, 3 achados, "a partir de R$ X" já no 1º segundo,
+  fecha com "Busca o seu no link da bio" + "Manda pra quem vive comprando online".
   Música: jingle próprio gerado por `motor/jingle.py` (variante em `instagram_estrategia.jingle`, padrão "alegre": pop dançante de 122 bpm,
   bumbo em todo tempo, palmas, acordes no contratempo; a batida entra com a digitação e um "plim" leve de 2 notas marca cada troca de tela). Nunca usar música de terceiros.
-- **Feed 19h:** carrossel temático (capa "TEMA · ATÉ R$ Y", 5 produtos, último slide fixo do buscador). Terça e sexta: educativo.
-- **Stories 9h/13h/21h:** a API não põe figurinha de link nem enquete → arte + link vão para o Telegram da Djeh (TELEGRAM_MEU_CHAT) e ela posta.
-  Resposta da enquete: ela manda ao robô "busca air fryer até 300" e recebe a arte com o link (lido a cada 15 min).
-- **Rodízio:** seg casa e cozinha · ter educativo · qua beleza · qui tecnologia · sex educativo · sáb moda · dom mais vendidos. Campanhas substituem.
+- **Feed 19h (desde 05/12/2026):** seg casa · ter educativo · qua **Comparação** · qui educativo · sex **Preço caiu** · sáb educativo · dom mais vendidos.
+  Campanha troca só o tema dos carrosséis/Reels/stories; educativo, Comparação e Preço caiu continuam. Reels/stories desses dias usam `tema_apoio`.
+  - Comparação: mesma busca em cada loja (só se os preços forem parecidos, até 1,8x); sem itens de 2 lojas, "mesma busca, 3 escolhas"
+    (mais barato · mais vendido · melhor nota). Nunca dizer que é o mesmo produto.
+  - Preço caiu: preço de hoje = menor do nosso histórico, queda ≥15% e ≥14 dias de histórico; sem isso, vai carrossel do tema de apoio.
+  - Educativos em `motor/educativos.json` (7; passa por todos sem repetir na semana).
+- **Stories:** 9h e 13h publicados sozinhos pela API (`stories_automaticos`; arte diz "Compare no link da bio"; 13h tem o story "COMPARA + produto").
+  A API não põe figurinha de link nem enquete → 21h vai para o Telegram da Djeh (TELEGRAM_MEU_CHAT) e ela posta. Se a API falhar, a arte vai para o Telegram.
+  Pedido pelo Telegram: "busca air fryer até 300" → arte com o link (lido a cada 15 min).
+- **Em alta:** se `docs/catalogo.json` traz `alta` (termos do radar `motor/alta.py`), Reels, stories e Comparação usam primeiro os termos em alta
+  que combinam com o tema do dia; carrosséis põem na frente os itens com `q=1`. Sem o radar, segue o rodízio normal.
+- **COMPARA:** quem comenta ou manda no direct "COMPARA air fryer" recebe o mais barato entre os 5 mais bem avaliados de cada loja + link da busca.
+  Ler o direct precisa da permissão de mensagens do Instagram no app da Meta; sem ela, só o comentário funciona.
 - **Produtos:** até R$ 150 e preços parecidos no mesmo post (faixas 30/50/80/100/150); nota ≥4,6; ≥100 vendas (Magalu sem vendas no lote passa);
   desconto real (≥15%); >70% só com histórico; Shopee, ML e Magalu (Amazon fora do Instagram); sem repetir em 14 dias; lista `evitar`.
-- **Textos:** gancho · lista (produto, preço, % OFF) · "💬 Comenta LINK…" · "🔎 Procure qualquer coisa no link da bio" · aviso · até 7 hashtags.
+- **Textos:** gancho · frase com palavras de busca (produto + barato + lojas) · lista · "📌 Salva…" · "📤 Manda pra quem…" · "💬 Comenta LINK…" ·
+  "🔎 Procure qualquer coisa no link da bio" · aviso · até 5 hashtags. Alcance: salvar e enviar pesam mais que curtir.
 - **Medição:** Shopee com subIds `instagram` + post (ex.: `car20261207`); links do site com `utm_*`; cliques em "Ver na loja" no Worker
   (`/clique`, relatório em `/cliques?dias=30`, precisa do KV `CLIQUES`, ver `worker/LEIAME.md`). ML: etiqueta própria ainda não criada.
 - Testar sem publicar: `python motor/previa_ig.py --feed-dia 2026-12-07` (no Windows: `pip install pillow imageio-ffmpeg`).

@@ -1,4 +1,4 @@
-"""Reels do dia no formato "Procurei X até R$ Y nas 4 lojas e achei isso" (~19 s, 1080x1920).
+"""Reels do dia no formato "Procurei X até R$ Y nas 4 lojas e achei isso" (~13 s, 1080x1920; curto = mais revisto).
 python motor/reels.py         -> cria docs/reels/AAAA-MM-DD.mp4 e data/reels_post.json (antes do push)
 python motor/reels.py --forcar
 A publicação é feita por social.py, depois que o vídeo está público."""
@@ -26,7 +26,7 @@ def video(post, saida, variante=None):
         telas.append((os.path.join(tmp, nome).replace("\\", "/"), dur))
         return telas[-1][0]
 
-    artes.reels_gancho(post, q("0.jpg", 2.6))
+    artes.reels_gancho(post, q("0.jpg", 1.8))  # o preço "a partir de" já aparece aqui
     consulta = post["busca"]
     passos = [consulta[:k] for k in range(3, len(consulta) + 1, max(1, len(consulta) // 6))]
     if passos[-1] != consulta:
@@ -38,12 +38,12 @@ def video(post, saida, variante=None):
             cenas.append((teclas[0], "digitacao"))
         artes.reels_busca(post, parcial, q(f"b{k}.jpg", 0.18))
     cenas.append((sum(d for _, d in telas), "groove"))
-    artes.reels_busca(post, consulta, q("b_res.jpg", 2.2), mostrar_resultados=True)
+    artes.reels_busca(post, consulta, q("b_res.jpg", 1.6), mostrar_resultados=True)
     for k, it in enumerate(post["itens"], 1):
         cenas.append((sum(d for _, d in telas), "groove"))
-        artes.reels_item(post, it, k, q(f"i{k}.jpg", 2.8))
+        artes.reels_item(post, it, k, q(f"i{k}.jpg", 2.3))
     cenas.append((sum(d for _, d in telas), "fim"))
-    artes.reels_fim(q("fim.jpg", 3.0))
+    artes.reels_fim(q("fim.jpg", 2.4))
     lista = os.path.join(tmp, "lista.txt")
     with open(lista, "w") as f:
         for p, dur in telas:

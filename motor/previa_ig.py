@@ -41,11 +41,15 @@ def main():
     plano = stories.planejar(cfg, hoje, itens, ids, rl and rl["termo"])
     textos.append("===== STORIES (arte + link para a figurinha) =====")
     for s in plano:
-        arq = stories.arte(s, cfg, hoje, itens, f"{S}/stories")
-        textos.append(f"{s['hora']}h · {s['tipo']}: {os.path.basename(arq)}\n   {stories.legenda(s)}")
+        auto = stories.automatico(cfg, s["hora"])
+        arq = stories.arte(s, cfg, hoje, itens, f"{S}/stories", auto=auto)
+        textos.append(f"{s['hora']}h · {s['tipo']}: {os.path.basename(arq)} · " +
+                      ("publicado sozinho pela API" if auto else f"vai para o Telegram\n   {stories.legenda(s)}"))
     pedido = "air fryer até 300"
     arq, txt = stories.resposta(pedido, itens, f"{S}/stories")
     textos.append(f"resposta da enquete ('busca {pedido}' no Telegram): {arq and os.path.basename(arq)}\n   {txt}")
+    for pedido in ["air fryer", "fone bluetooth até 100"]:
+        textos += ["", f'===== Direct: alguém mandou "COMPARA {pedido}" =====', insta.resposta_compara(itens, pedido, cfg)]
     e = insta.estrategia(cfg)
     textos += ["", "===== BIO =====", e["bio"], e["link_bio"]]
     open(f"{S}/textos.txt", "w", encoding="utf-8").write("\n".join(textos) + "\n")

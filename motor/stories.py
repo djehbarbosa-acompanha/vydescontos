@@ -1,9 +1,11 @@
-"""Stories do @vydescontos. A API do Instagram não coloca figurinha de link nem enquete,
-então o motor gera a arte e manda para o SEU Telegram com o link pronto; você posta pelo celular.
-python motor/stories.py            -> manda os stories do horário (9h, 13h, 21h: config "stories")
+"""Stories do @vydescontos. A API do Instagram publica story, mas não coloca figurinha de link nem enquete. Então:
+- horários de config "stories_automaticos" (9h e 13h): a arte diz "compare no link da bio" e é publicada sozinha pela API;
+- os outros (21h): a arte + o link vão para o SEU Telegram e você posta com a figurinha de link.
+python motor/stories.py            -> prepara os stories do horário (automáticos: artes em docs/stories/, antes do push)
+python motor/stories.py publicar   -> publica os automáticos pendentes (DEPOIS do push: a imagem precisa estar pública)
 python motor/stories.py pedidos    -> lê "busca air fryer até 300" no Telegram e devolve a arte com o link
 O plano do dia fica em data/stories.json (assim os horários não repetem produto)."""
-import json, os, re, subprocess, sys, tempfile
+import json, os, re, shutil, subprocess, sys, tempfile, time
 from datetime import datetime, timedelta, timezone
 sys.path.insert(0, os.path.dirname(__file__))
 import insta
@@ -40,28 +42,33 @@ def planejar(cfg, dia, itens, evitar_ids=(), termo_reels=None):
 def legenda(s):
     if s["tipo"] == "enquete":
         return "Story de enquete: use a figurinha de PERGUNTAS (\"O que você quer que eu procure?\"). Sem link."
+    if s["tipo"] == "pedido":
+        return "Story de pedido: sem figurinha (as pessoas mandam COMPARA + produto no direct)."
     return f"Figurinha de LINK:\n{s['link']}"
 
 
-def arte(s, cfg, dia, itens, pasta):
+def automatico(cfg, hora):
+    return hora in insta.estrategia(cfg).get("stories_automaticos", [])
+
+
+def arte(s, cfg, dia, itens, pasta, auto=False):
+    """auto=True: story publicado pela API, sem figurinha de link (a arte manda para o link da bio)."""
     import artes, ig_post
     os.makedirs(pasta, exist_ok=True)
     arq = os.path.join(pasta, f"{s['hora']}h-{s['slug'][-1]}-{s['tipo']}.jpg")
     if s["tipo"] == "oferta":
-        artes.story_oferta(s, insta.tema_do_dia(cfg, dia, apoio=True).get("nome", ""), arq)
+        artes.story_oferta(s, insta.tema_do_dia(cfg, dia, apoio=True).get("nome", ""), arq, auto)
     elif s["tipo"] == "enquete":
         artes.story_enquete(arq)
+    elif s["tipo"] == "pedido":
+        artes.story_pedido(arq)
     else:
-        artes.chamada_buscador(arq, *ig_post.exemplo_busca(itens), vertical=True)
+        artes.chamada_buscador(arq, *ig_post.exemplo_busca(itens), vertical=True,
+                               seta=artes.SETA_BIO if auto else "Toque no link ↓")
     return arq
 
 
-def entender(pedido):
-    """'air fryer até 300' -> ('air fryer', 300)"""
-    m = re.search(r"^(.*?)\s*(?:at[eé]|abaixo de|menos de|max(?:imo)?)\s*(?:r\$\s*)?([\d.,]+)", pedido, re.I)
-    if not m:
-        return pedido.strip(), None
-    return m.group(1).strip(), float(m.group(2).replace(".", "").replace(",", "."))
+entender = insta.entender
 
 
 def resposta(pedido, itens, pasta):
@@ -86,8 +93,11 @@ def _slot(cfg, hora):
     return passados[-1] if passados else None
 
 
+def _telegram_ok():
+    return bool(os.environ.get("TELEGRAM_TOKEN") and os.environ.get("TELEGRAM_MEU_CHAT"))
+
+
 def enviar_horario(cfg, agora):
-    import telegram
     dia = agora.date().isoformat(); st = _estado()
     slot = _slot(cfg, agora.hour)
     if not slot:
@@ -108,14 +118,72 @@ def enviar_horario(cfg, agora):
         hist[dia] = [s["item"]["i"] for s in st["plano"] if s.get("item")]
         st["historico"] = dict(sorted(hist.items())[-20:])
     if slot in st["enviados"]:
-        print("Stories das", slot, "h já enviados."); return
-    pasta = tempfile.mkdtemp(prefix="stories")
+        print("Stories das", slot, "h já enviados."); _salvar(st); return
     do_slot = [s for s in st["plano"] if s["hora"] == slot]
-    for k, s in enumerate(do_slot, 1):
-        arq = arte(s, cfg, agora.date(), itens, pasta)
-        telegram.foto_para_mim(arq, f"📲 Story das {slot}h ({k}/{len(do_slot)})\n\n{legenda(s)}")
+    if automatico(cfg, slot) and os.environ.get("IG_TOKEN"):
+        # publicação pela API: a arte vai para docs/stories (pública depois do push) e "publicar" posta
+        pasta = f"docs/stories/{dia}"
+        st["pendentes"] = [{"arq": arte(s, cfg, agora.date(), itens, pasta, auto=True).replace("\\", "/"),
+                            "slot": slot, "slug": s["slug"], "legenda": legenda(s)} for s in do_slot]
+        if os.path.isdir("docs/stories"):
+            for d in os.listdir("docs/stories"):
+                if d < (agora.date() - timedelta(days=2)).isoformat():
+                    shutil.rmtree(f"docs/stories/{d}", ignore_errors=True)
+        print(f"Stories das {slot}h prontos para publicar sozinhos: {len(do_slot)}")
+    elif _telegram_ok():
+        import telegram
+        pasta = tempfile.mkdtemp(prefix="stories")
+        for k, s in enumerate(do_slot, 1):
+            arq = arte(s, cfg, agora.date(), itens, pasta)
+            telegram.foto_para_mim(arq, f"📲 Story das {slot}h ({k}/{len(do_slot)})\n\n{legenda(s)}")
+        print(f"Stories das {slot}h enviados no Telegram: {len(do_slot)}")
+    else:
+        # aparece como aviso amarelo na execução do GitHub
+        print(f"::warning::Stories das {slot}h NÃO enviados: falta o Secret TELEGRAM_MEU_CHAT (ou TELEGRAM_TOKEN).")
+        _salvar(st); return
     st["enviados"].append(slot); _salvar(st)
-    print(f"Stories das {slot}h enviados: {len(do_slot)}")
+
+
+def _esperar_publica(url, tentativas=18):
+    import urllib.request
+    for _ in range(tentativas):
+        try:
+            with urllib.request.urlopen(urllib.request.Request(url, method="HEAD"), timeout=20) as r:
+                if r.status == 200:
+                    return True
+        except Exception:
+            pass
+        time.sleep(10)
+    return False
+
+
+def publicar():
+    """Publica pela API os stories automáticos preparados por enviar_horario (roda depois do push)."""
+    st = _estado(); pend = st.get("pendentes") or []
+    if not pend or not os.environ.get("IG_TOKEN"):
+        return
+    import ig, social
+    falhas = []
+    for p in pend:
+        url = social.url_publica(p["arq"])
+        try:
+            if not _esperar_publica(url):
+                raise RuntimeError("a arte não ficou pública a tempo")
+            c = ig.post(f"{ig.conta()}/media", media_type="STORIES", image_url=url)["id"]
+            social._aguardar(c)
+            mid = ig.post(f"{ig.conta()}/media_publish", creation_id=c)["id"]
+            st.setdefault("publicados", {})[p["slug"]] = mid
+            print("Story publicado:", p["slug"], mid)
+        except Exception as e:
+            print("::warning::Story não publicado:", p["slug"], str(e)[:300])
+            falhas.append(p)
+    st["publicados"] = dict(sorted(st.get("publicados", {}).items())[-60:])
+    st["pendentes"] = []; _salvar(st)
+    if falhas and _telegram_ok():  # plano B: a Djeh posta à mão
+        import telegram
+        for p in falhas:
+            if os.path.exists(p["arq"]):
+                telegram.foto_para_mim(p["arq"], f"⚠️ Não consegui publicar sozinho o story das {p['slot']}h. Posta você?\n\n{p['legenda']}")
 
 
 def _instalar_fontes():
@@ -163,9 +231,7 @@ if __name__ == "__main__":
     os.chdir(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
     if "pedidos" in sys.argv:
         pedidos()
+    elif "publicar" in sys.argv:
+        publicar()
     else:
-        cfg = json.load(open("config.json", encoding="utf-8"))
-        if os.environ.get("TELEGRAM_TOKEN") and os.environ.get("TELEGRAM_MEU_CHAT"):
-            enviar_horario(cfg, datetime.now(BRT))
-        else:
-            print("Sem TELEGRAM_TOKEN/TELEGRAM_MEU_CHAT: nada a enviar.")
+        enviar_horario(json.load(open("config.json", encoding="utf-8")), datetime.now(BRT))

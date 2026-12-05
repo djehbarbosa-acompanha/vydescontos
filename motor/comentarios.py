@@ -1,5 +1,6 @@
 """Robô 'Comenta LINK': lê os comentários dos posts do motor e manda os links no direct
-(resposta privada oficial da Meta) + uma resposta curta no comentário. Roda a cada 15 min."""
+(resposta privada oficial da Meta) + uma resposta curta no comentário. Roda a cada 15 min.
+"COMPARA air fryer" (no comentário ou no direct) recebe o mais barato bem avaliado de cada loja + link da busca."""
 import json, os, random, sys
 from datetime import datetime, timedelta, timezone
 sys.path.insert(0, os.path.dirname(__file__))
@@ -15,6 +16,53 @@ def _gatilho(txt, palavras):
 def mensagem(post, cfg):
     """Links dos produtos do post + link de busca do tema (insta.mensagem_direct)."""
     return insta.mensagem_direct(post, cfg)
+
+_CATALOGO = []
+
+
+def _catalogo():
+    if not _CATALOGO:
+        _CATALOGO.extend(insta.carregar_catalogo())
+    return _CATALOGO
+
+
+def directs(cfg, feitos):
+    """Mensagens no direct começando com COMPARA. Precisa da permissão de mensagens do Instagram no app da Meta;
+    sem ela, só avisa no log e segue (o "COMPARA" nos comentários continua funcionando)."""
+    dados = None
+    for caminho in (f"{ig.conta()}/conversations", "me/conversations"):
+        try:
+            dados = ig.get(caminho, platform="instagram", fields="messages.limit(5){id,message,from,created_time}", limit=20)
+            break
+        except Exception as e:
+            erro = str(e)[:200]
+    if dados is None:
+        print("Direct: não deu para ler as conversas (permissão de mensagens?):", erro); return 0
+    eu = str(ig.conta())
+    limite = datetime.now(timezone.utc) - timedelta(hours=23)  # a Meta só deixa responder em até 24h
+    n = 0
+    for conv in dados.get("data", []):
+        for m in conv.get("messages", {}).get("data", []):
+            de = (m.get("from") or {}).get("id")
+            pedido = insta.pedido_compara(m.get("message"))
+            chave = "dm:" + m["id"]
+            if not pedido or chave in feitos or not de or de == eu:
+                continue
+            try:
+                quando = datetime.strptime(m["created_time"], "%Y-%m-%dT%H:%M:%S%z")
+            except Exception:
+                quando = datetime.now(timezone.utc)
+            if quando < limite:
+                feitos[chave] = "antigo"; continue
+            try:
+                ig.post_json(f"{ig.conta()}/messages", {"recipient": {"id": de},
+                                                         "message": {"text": insta.resposta_compara(_catalogo(), pedido, cfg)}})
+                feitos[chave] = datetime.now(timezone.utc).isoformat(); n += 1
+                print("Direct COMPARA respondido:", pedido)
+            except Exception as e:
+                print("Erro respondendo direct", e); feitos[chave] = "erro"
+    return n
+
 
 def rodar():
     os.chdir(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
@@ -35,10 +83,14 @@ def rodar():
         except Exception as e:
             print("Erro lendo comentários", mid, e); continue
         for c in coms:
-            if c["id"] in feitos or c.get("username") == eu.get("username") or not _gatilho(c.get("text"), cfg["palavras_gatilho"]):
+            if c["id"] in feitos or c.get("username") == eu.get("username"):
+                continue
+            pedido = insta.pedido_compara(c.get("text"))
+            if not pedido and not _gatilho(c.get("text"), cfg["palavras_gatilho"]):
                 continue
             try:
-                corpo = {"recipient": {"comment_id": c["id"]}, "message": {"text": mensagem(post, cfg)}}
+                texto = insta.resposta_compara(_catalogo(), pedido, cfg) if pedido else mensagem(post, cfg)
+                corpo = {"recipient": {"comment_id": c["id"]}, "message": {"text": texto}}
                 try:
                     ig.post_json(f"{ig.conta()}/messages", corpo)
                 except Exception as e1:
@@ -54,6 +106,10 @@ def rodar():
             except Exception as e:
                 print("Erro direct", c.get("username"), e)
                 feitos[c["id"]] = "erro"
+    try:
+        enviados += directs(cfg, feitos)
+    except Exception as e:
+        print("Direct: erro", e)
     feitos = dict(list(feitos.items())[-2000:])
     json.dump(feitos, open(ARQ, "w"), indent=0)
     print("Directs enviados nesta rodada:", enviados)

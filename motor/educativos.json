@@ -169,5 +169,120 @@
         "sub": "Shopee, Mercado Livre, Magalu e Amazon numa busca só."
       }
     ]
+  },
+  "tela-inicial": {
+    "gancho": "Deixa o comparador de preços a um toque, como se fosse app. Leva 10 segundos 👇",
+    "chamada": "Antes de comprar, abre o Vydescontos e compara: Shopee, Mercado Livre, Magalu e Amazon numa busca só.",
+    "hashtags": [
+      "#dicasdecompras",
+      "#economia"
+    ],
+    "slides": [
+      {
+        "tipo": "capa",
+        "kicker": "DICA RÁPIDA",
+        "titulo": "Coloque o Vydescontos na tela do celular",
+        "sub": "Igual app, sem baixar nada →"
+      },
+      {
+        "tipo": "item",
+        "n": "01",
+        "titulo": "Abra o link da bio",
+        "texto": "Toque no link do perfil @vydescontos. Ele abre o buscador no navegador do celular."
+      },
+      {
+        "tipo": "item",
+        "n": "02",
+        "titulo": "iPhone: Compartilhar",
+        "texto": "No Safari, toque no botão de compartilhar (quadrado com seta) e escolha \"Adicionar à Tela de Início\"."
+      },
+      {
+        "tipo": "item",
+        "n": "03",
+        "titulo": "Android: três pontinhos",
+        "texto": "No Chrome, toque nos três pontinhos e escolha \"Adicionar à tela inicial\"."
+      },
+      {
+        "tipo": "fim",
+        "titulo": "Pronto: compare antes de comprar",
+        "sub": "Um toque e você vê o preço nas 4 lojas."
+      }
+    ]
+  },
+  "nota-e-vendas": {
+    "gancho": "Nota 5,0 nem sempre é o melhor produto. Veja o que olhar de verdade 👇",
+    "hashtags": [
+      "#dicasdecompras",
+      "#comprasonline"
+    ],
+    "slides": [
+      {
+        "tipo": "capa",
+        "kicker": "NÃO CAIA NESSA",
+        "titulo": "Nota 5,0 com 8 avaliações vale menos que 4,7 com 5 mil",
+        "sub": "Arraste →"
+      },
+      {
+        "tipo": "item",
+        "n": "01",
+        "titulo": "Poucas avaliações enganam",
+        "texto": "Com poucas notas, duas ou três opiniões de amigos já dão 5,0. Muitas vendas mostram o que acontece de verdade."
+      },
+      {
+        "tipo": "item",
+        "n": "02",
+        "titulo": "Leia as notas baixas",
+        "texto": "As avaliações de 1 e 2 estrelas contam o problema real: tamanho errado, quebra, atraso. Veja se é algo que te incomoda."
+      },
+      {
+        "tipo": "item",
+        "n": "03",
+        "titulo": "Procure foto de cliente",
+        "texto": "Foto de quem comprou mostra o produto sem filtro de anúncio."
+      },
+      {
+        "tipo": "fim",
+        "titulo": "Eu já filtro isso para você",
+        "sub": "No link da bio só aparece nota 4,6+ com muitas vendas."
+      }
+    ]
+  },
+  "preco-final": {
+    "gancho": "O preço da vitrine não é o preço que você paga. Compare o total 👇",
+    "hashtags": [
+      "#economia",
+      "#comprasonline"
+    ],
+    "slides": [
+      {
+        "tipo": "capa",
+        "kicker": "ECONOMIA",
+        "titulo": "Compare o preço final, não o da vitrine",
+        "sub": "Arraste →"
+      },
+      {
+        "tipo": "item",
+        "n": "01",
+        "titulo": "Some o frete",
+        "texto": "Um produto R$ 10 mais barato com R$ 20 de frete sai mais caro. Coloque o CEP antes de decidir."
+      },
+      {
+        "tipo": "item",
+        "n": "02",
+        "titulo": "Veja o preço no Pix",
+        "texto": "Muitas lojas dão desconto no Pix ou no boleto. Às vezes o mais caro na vitrine é o mais barato no Pix."
+      },
+      {
+        "tipo": "item",
+        "n": "03",
+        "titulo": "Cupom e frete grátis",
+        "texto": "Confira os cupons da loja e o valor mínimo para frete grátis. Juntar itens pode valer a pena."
+      },
+      {
+        "tipo": "fim",
+        "titulo": "Primeiro compara, depois soma",
+        "sub": "No link da bio eu comparo as 4 lojas numa busca só."
+      }
+    ]
   }
 }

@@ -187,12 +187,52 @@ def capa(post, caminho):
     pe(im); im.save(caminho, "JPEG", quality=90)
 
 
-def produto(it, i, n, caminho):
+CTA_FEED = "Salva o post · Comenta LINK e eu mando no direct"
+
+
+def produto(it, i, n, caminho, selo=None, nota=None):
+    """Slide de produto. selo: pílula sobre a foto (ex.: "SHOPEE", "MENOR PREÇO EM 21 DIAS");
+    nota: linha curta abaixo do preço (ex.: "Maior preço no período: R$ 39,90")."""
     im = fundo(); d = ImageDraw.Draw(im); topo(im, i, n)
     painel_foto(im, it, (X, 170, W - X, 790))
+    if selo:
+        fm = f("m", 28); w = d.textlength(selo, font=fm) + 48
+        d.rounded_rectangle([X + 24, 712, X + 24 + w, 712 + 58], 29, fill=BG)  # embaixo da foto: não cobre o selo de % da loja
+        pilula(im, (X + 24, 712), selo, C2)
     y = bloco(d, it["t"], (X, 830), f("b", 46), TX, W - 2 * X, 1.18, 2)
-    preco_bloco(im, it, X, max(y + 110, 1060))
-    pe(im, "Comenta LINK que eu te mando no direct")
+    yp = max(y + 110, 1060)
+    preco_bloco(im, it, X, yp)
+    if nota:
+        d.text((X, yp + 102), nota, font=f("b", 32), fill=C2, anchor="ls")
+    pe(im, None if nota else CTA_FEED)
+    im.save(caminho, "JPEG", quality=90)
+
+
+def capa_comparacao(post, caminho):
+    """Capa do formato Comparação: a mesma busca em cada loja, com o preço real de hoje."""
+    n = len(post["itens"]) + 2
+    im = fundo(); d = ImageDraw.Draw(im); topo(im, 1, n)
+    lojas = post.get("modo") != "escolhas"
+    pilula(im, (X, 220), "COMPAREI AS LOJAS" if lojas else "MESMA BUSCA, 3 ESCOLHAS")
+    y = bloco(d, post["titulo"], (X, 330), f("x", 84 if lojas else 76), TX, W - 2 * X, 1.08, 3)
+    im.paste(_grad(140, 8), (X, y + 30))
+    sub = "O mais barato bem avaliado de cada uma" if lojas else "Todos com nota 4,6+. Qual vale mais?"
+    d.text((X, y + 100), f"{sub} · {post['data']}", font=f("r", 34), fill=MU, anchor="ls")
+    yy = y + 150; alt = 150
+    barato = min(it["p"] for it in post["itens"])
+    for it in post["itens"]:
+        if yy + alt > H - 170:
+            break
+        d.rounded_rectangle([X, yy, W - X, yy + alt - 20], 26, fill=S1, outline=C2 if it["p"] == barato else BD2, width=3)
+        painel_foto(im, it, (X + 18, yy + 16, X + 18 + alt - 52, yy + alt - 36), 18, selo=False)
+        tx = X + alt + 4
+        d.text((tx, yy + 52), it.get("_rot", it["l"]), font=f("x", 40), fill=TX, anchor="ls")
+        meta = " · ".join(p for p in [f"nota {str(it.get('n')).replace('.', ',')}" if it.get("n") else "", vendas_txt(it.get("v")),
+                                        "" if lojas else it["l"]] if p)
+        d.text((tx, yy + 96), meta, font=f("r", 28), fill=MU, anchor="ls")
+        texto_grad(im, (W - X - 30 - d.textlength(brl(it["p"]), font=f("x", 52)), yy + 80), brl(it["p"]), f("x", 52), anchor="ls")
+        yy += alt
+    pe(im, "Arraste para ver cada um →")
     im.save(caminho, "JPEG", quality=90)
 
 
@@ -230,7 +270,7 @@ def tela_busca(im, caixa, consulta, itens, achados=None):
         y += alt
 
 
-def chamada_buscador(caminho, exemplo, itens, achados=None, vertical=False, i=None, n=None):
+def chamada_buscador(caminho, exemplo, itens, achados=None, vertical=False, i=None, n=None, seta="Toque no link ↓"):
     """Arte fixa de chamada para o buscador: último slide do carrossel e story."""
     h = HS if vertical else H
     im = fundo(h); d = ImageDraw.Draw(im); topo(im, i, n)
@@ -245,7 +285,7 @@ def chamada_buscador(caminho, exemplo, itens, achados=None, vertical=False, i=No
     fim = h - (520 if vertical else 140)
     tela_busca(im, (X - 20, y + 20, W - X + 20, fim), exemplo, itens, achados)
     if vertical:
-        d.text((W / 2, h - 330), "Toque no link ↓", font=f("x", 48), fill=TX, anchor="mm")
+        d.text((W / 2, h - 330), seta, font=f("x", 48), fill=TX, anchor="mm")
     pe(im); im.save(caminho, "JPEG", quality=90)
 
 
@@ -290,13 +330,36 @@ def _seta(im, txt="Toque no link ↓"):
     # espaço livre (HS-370 .. HS-170) para a figurinha de link
 
 
-def story_oferta(s, tema, caminho):
+SETA_BIO = "Compare no link da bio"
+
+
+def story_oferta(s, tema, caminho, auto=False):
     it = s["item"]; im = fundo(HS); d = ImageDraw.Draw(im); topo(im)
     pilula(im, (X, 190), f"ACHADO DE HOJE · {tema.upper()}")
     painel_foto(im, it, (X, 320, W - X, 1080))
     y = bloco(d, it["t"], (X, 1130), f("b", 46), TX, W - 2 * X, 1.18, 2)
     preco_bloco(im, it, X, y + 100)
-    _seta(im, "Toque no link e compare ↓")
+    _seta(im, SETA_BIO if auto else "Toque no link e compare ↓")
+    pe(im); im.save(caminho, "JPEG", quality=90)
+
+
+def story_pedido(caminho):
+    """Story automático (sem figurinha): convida a mandar "COMPARA + produto" no direct."""
+    im = fundo(HS); d = ImageDraw.Draw(im); topo(im)
+    pilula(im, (X, 260), "VOCÊ PEDE, EU COMPARO")
+    y = bloco(d, "Vai comprar alguma coisa?", (X, 400), f("x", 104), TX, W - 2 * X, 1.06, 3)
+    y = bloco(d, "Me manda no direct:", (X, y + 60), f("r", 48), MU, W - 2 * X)
+    d.rounded_rectangle([X, y + 50, W - X, y + 250], 40, fill=S1, outline=C1, width=4)
+    texto_grad(im, (X + 60, y + 182), "COMPARA air fryer", f("x", 76), anchor="ls")
+    y = bloco(d, "Eu te respondo com o mais barato bem avaliado de cada loja e o link para ver tudo.",
+              (X, y + 330), f("r", 42), (184, 196, 208), W - 2 * X, 1.4, 4)
+    x = X; yy = HS - 380
+    for ex in ["COMPARA tênis", "COMPARA perfume", "COMPARA fone"]:
+        fm = f("m", 28); w = d.textlength(ex, font=fm) + 44
+        if x + w > W - X:
+            break
+        d.rounded_rectangle([x, yy, x + w, yy + 62], 31, fill=S1, outline=BD2, width=2)
+        d.text((x + w / 2, yy + 31), ex, font=fm, fill=MU, anchor="mm"); x += w + 14
     pe(im); im.save(caminho, "JPEG", quality=90)
 
 
@@ -335,6 +398,11 @@ def reels_gancho(post, caminho):
     y = bloco(d, f"{post['termo']} até R$ {post['teto']}", (X, 700), f("x", 118), TX, W - 2 * X, 1.04, 4)
     y = bloco(d, "nas 4 lojas", (X, y + 10), f("x", 80), MU, W - 2 * X)
     texto_grad(im, (X, y + 90), "e achei isso ↓", f("x", 96), anchor="ls")
+    # o preço aparece já no 1º segundo (quem vê o preço fica para ver o resto)
+    menor = min(it["p"] for it in post["itens"])
+    d.rounded_rectangle([X, y + 170, W - X, y + 330], 36, fill=S1, outline=C2, width=4)
+    d.text((X + 50, y + 266), "a partir de", font=f("r", 44), fill=MU, anchor="ls")
+    texto_grad(im, (X + 50 + d.textlength("a partir de  ", font=f("r", 44)), y + 274), brl(menor), f("x", 86), anchor="ls")
     pe(im); im.save(caminho, "JPEG", quality=90)
 
 
@@ -353,7 +421,7 @@ def reels_item(post, it, k, caminho):
     painel_foto(im, it, (X, 300, W - X, 1100))
     y = bloco(d, it["t"], (X, 1160), f("b", 48), TX, W - 2 * X, 1.18, 2)
     preco_bloco(im, it, X, y + 110, 112)
-    d.text((X, HS - 330), "Comenta LINK que eu te mando no direct", font=f("b", 40), fill=TX, anchor="ls")
+    d.text((X, HS - 330), "Salva o vídeo · Comenta LINK", font=f("b", 40), fill=TX, anchor="ls")
     pe(im); im.save(caminho, "JPEG", quality=90)
 
 
@@ -363,5 +431,5 @@ def reels_fim(caminho):
     texto_grad(im, (X, y + 100), "no link da bio", f("x", 120), anchor="ls")
     bloco(d, "Diga o que procura e o valor: eu comparo Shopee, Mercado Livre, Magalu e Amazon.", (X, y + 220),
           f("r", 44), MU, W - 2 * X, 1.4)
-    d.text((X, HS - 330), "Quer estes? Comenta LINK", font=f("b", 44), fill=TX, anchor="ls")
+    d.text((X, HS - 330), "Manda pra quem vive comprando online", font=f("b", 44), fill=TX, anchor="ls")
     pe(im); im.save(caminho, "JPEG", quality=90)
