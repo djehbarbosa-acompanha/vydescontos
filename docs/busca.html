@@ -44,6 +44,8 @@ h1 em{font-style:normal;background:linear-gradient(90deg,var(--c1),var(--c2));-w
 .bar .res{font-size:14px;color:var(--mu);margin-right:auto}.bar .res b{color:var(--tx)}
 select{background:var(--s1);border:1px solid var(--bd2);color:var(--tx);border-radius:12px;padding:10px 12px;font-size:14px}
 .chips{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+.alta{position:absolute;left:8px;bottom:8px;background:#ff6b2c;color:#fff;font-size:11px;font-weight:700;border-radius:7px;padding:3px 7px}
+.ex button.q{border-color:#ff6b2c;color:#ffb08a}
 .chip{white-space:nowrap;background:var(--s1);border:1px solid var(--bd);border-radius:30px;padding:7px 13px;font-size:13px;color:var(--mu)}
 .chip.on{color:#06121a;background:var(--tx);border-color:var(--tx);font-weight:600}
 .chip .ct{opacity:.6;margin-left:4px;font-size:11px}
@@ -150,7 +152,7 @@ function acessorio(it,pal,q){
   return pw>m.index}
 // o produto principal costuma vir no começo do título ("Fritadeira Air Fryer 4L…"); acessório vem depois ("Forma de silicone … air fryer")
 function inicio(it,pal){const k=it._w.findIndex(x=>casa(pal[0],[x]));return k>=0&&k<=2?2:0}
-function q100(it){return (it.n||0)/5*1.2+Math.log10((it.v||0)+1)*.45+Math.min(it.d||0,70)/60+(it.m&&it.p&&it.p<=it.m&&it.h>=5?.5:0)}
+function q100(it){return (it.n||0)/5*1.2+Math.log10((it.v||0)+1)*.45+Math.min(it.d||0,70)/60+(it.m&&it.p&&it.p<=it.m&&it.h>=5?.5:0)+(it.q?.6:0)}
 function buscar(q){
   const e=entender(q); ULT=q;
   let base=CAT.itens.concat(EXTRA).filter(it=>(e.max==null||(it.p>0&&it.p<=e.max))&&(e.min==null||(it.p>0&&it.p>=e.min)));
@@ -183,7 +185,7 @@ function card(it){
   const low=it.h>=5&&it.p>0&&it.p<=it.m?`<span class="low">Menor preço em 30 dias</span>`:"";
   const hist=it.h>=2&&it.p>0?`<div class="hist">30 dias: de <em>${brl(it.m)}</em> a ${brl(it.x)}</div>`:"";
   const vend=it.v?`${it.v>=1000?(it.v/1000).toFixed(it.v>=10000?0:1).replace(".",",")+" mil":it.v} vendidos`:"";
-  return `<a class="card" href="${esc(it.u)}" target="_blank" rel="noopener sponsored"><div class="ph"><img loading="lazy" src="${esc(it.img)}" alt="">${it.d>0&&it.p>0?`<span class="off mono">-${it.d}%</span>`:""}${low}</div>
+  return `<a class="card" href="${esc(it.u)}" target="_blank" rel="noopener sponsored"><div class="ph"><img loading="lazy" src="${esc(it.img)}" alt="">${it.d>0&&it.p>0?`<span class="off mono">-${it.d}%</span>`:""}${low}${it.q?`<span class="alta">🔥 Em alta</span>`:""}</div>
 <div class="bd"><div class="meta"><span class="lj2">${esc(it.l)}${it.ao?` <span class="vivo" title="Preço consultado agora na loja">agora</span>`:""}</span><span>${it.n?`<span class="st">★ ${String(it.n).replace(".",",")}</span>`:""} ${vend}</span></div><p class="tt">${esc(it.t)}</p><div class="pr">${preco}</div>${hist}<span class="go">Ver na ${esc(it.l)} →</span></div></a>`}
 function destaque(rotulo,it){if(!it)return"";return `<a class="bx" href="${esc(it.u)}" target="_blank" rel="noopener sponsored"><img src="${esc(it.img)}" alt=""><div><small>${rotulo}</small><div class="t2">${esc(it.t)}</div><b>${it.p>0?brl(it.p):"Ver preço"}</b><span class="lj">${esc(it.l)}</span></div></a>`}
 let STATUS="";
@@ -233,9 +235,10 @@ function executar(q){q=(q||"").trim();if(!CAT)return;
   const u=new URL(location.href);if(q)u.searchParams.set("q",q);else u.searchParams.delete("q");history.replaceState(null,"",u);
   if(q)document.getElementById("area").scrollIntoView({behavior:"smooth",block:"start"})}
 $("#f").onsubmit=ev=>{ev.preventDefault();$("#q").blur();executar($("#q").value)};
-$("#ex").innerHTML=EXEMPLOS.map(x=>`<button type="button">${esc(x)}</button>`).join("");
-$("#ex").onclick=ev=>{const b=ev.target.closest("button");if(!b)return;$("#q").value=b.textContent;executar(b.textContent)};
-fetch("/catalogo.json",{cache:"no-cache"}).then(r=>r.json()).then(d=>{CAT=d;idx();
+function exemplos(alta){const a=(alta||[]).slice(0,5);$("#ex").innerHTML=a.map(x=>`<button type="button" class="q">🔥 ${esc(x)}</button>`).join("")+EXEMPLOS.slice(0,8-a.length).map(x=>`<button type="button">${esc(x)}</button>`).join("")}
+exemplos();
+$("#ex").onclick=ev=>{const b=ev.target.closest("button");if(!b)return;const t=b.textContent.replace(/^🔥\s*/,"");$("#q").value=t;executar(t)};
+fetch("/catalogo.json",{cache:"no-cache"}).then(r=>r.json()).then(d=>{CAT=d;idx();exemplos(d.alta);
   $("#info").innerHTML=`<span class="mono">${d.itens.length.toLocaleString("pt-BR")}</span> produtos de ${d.lojas.join(", ").replace(/, ([^,]*)$/," e $1")} · catálogo atualizado ${esc(d.gerado)}`;
   const q=new URLSearchParams(location.search).get("q");if(q){$("#q").value=q;executar(q)}
 }).catch(()=>{$("#info").textContent="Não foi possível carregar o catálogo agora. Tente de novo em instantes."});

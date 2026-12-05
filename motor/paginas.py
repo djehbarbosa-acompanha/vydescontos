@@ -21,6 +21,7 @@ POR_PAGINA = 24
 
 # slug, título (H1), termo de busca (todas as palavras precisam estar no título do produto), preço máx., grupo
 PAGINAS = [
+    ("mais-vendidos-da-semana", "Mais vendidos da semana", "__alta__", None, "Em alta"),
     ("air-fryer-barata", "Air fryer barata", "air fryer", None, "Casa e cozinha"),
     ("fritadeira-eletrica", "Fritadeira elétrica sem óleo", "fritadeira", None, "Casa e cozinha"),
     ("panela-de-pressao", "Panela de pressão", "panela pressao", None, "Casa e cozinha"),
@@ -119,13 +120,17 @@ def _casa(item, termo):
 
 def _pontos(it):
     """Mais confiável primeiro: nota, vendas e desconto informado pela loja."""
-    return (it.get("n") or 0) * 2 + min(it.get("v") or 0, 20000) / 4000 + min(it.get("d") or 0, 60) / 20
+    return ((it.get("n") or 0) * 2 + min(it.get("v") or 0, 20000) / 4000 + min(it.get("d") or 0, 60) / 20
+            + (1.5 if it.get("q") else 0))  # em alta sobe
 
 
 def selecionar(itens, termo, maximo=None, slug=""):
     fora = EXCLUIR.get(slug, set())
     com_preco = [x for x in itens if (x.get("p") or 0) > 0 and x.get("u") and not fora & set(_palavras(x["t"]))]
-    if termo:
+    if termo == "__alta__":  # radar em alta (motor/alta.py): o que mais acelerou nas vendas
+        com_preco = [x for x in com_preco if x.get("q") and (x.get("n") or 0) >= 4.5]
+        termo = ""
+    elif termo:
         com_preco = [x for x in com_preco if _casa(x, termo)]
     if maximo:  # páginas de presente: só categorias que costumam virar presente
         com_preco = [x for x in com_preco if x.get("c") in {"presentes", "beleza", "tech", "moda", "infantil"} and x["p"] <= maximo and (x.get("n") or 0) >= 4.5 and (x.get("v") or 0) >= 100]
@@ -156,8 +161,9 @@ def _card(it):
     desc = f'<span class="off">-{it["d"]}%</span>' if it.get("d") else ""
     nota = f'★ {it["n"]:.1f}'.replace(".", ",") if it.get("n") else ""
     vend = f' · {it["v"]:,} vendidos'.replace(",", ".") if it.get("v") else ""
+    alta = '<span class="selo quente">🔥 Em alta</span>' if it.get("q") else ""
     return (f'<article class="card"><img src="{_e(it["img"])}" alt="{_e(it["t"])}" loading="lazy" width="200" height="200">'
-            f'<div class="info"><div class="loja">{_e(it["l"])}</div><h3>{_e(it["t"])}</h3>'
+            f'<div class="info"><div class="loja">{_e(it["l"])}</div>{alta}<h3>{_e(it["t"])}</h3>'
             f'<div class="nota">{nota}{vend}</div>{selo}'
             f'<div class="preco">{de}<b>{_brl(it["p"])}</b> {desc}</div>'
             f'<a class="btn" href="{_e(it["u"])}" target="_blank" rel="sponsored nofollow noopener">Ver na loja</a></div></article>')
@@ -180,6 +186,7 @@ CSS = """<style>
 .preco{margin-top:auto;font-size:13px;color:var(--mu)}.preco b{font-size:19px;color:var(--tx)}
 .off{color:var(--c2);font-weight:700}
 .selo{font-size:11px;color:#0b1a07;background:var(--c2);border-radius:6px;padding:2px 7px;align-self:flex-start;font-weight:700}
+.selo.quente{background:#ff6b2c;color:#fff}
 .btn{display:block;text-align:center;background:linear-gradient(90deg,var(--c1),var(--c2));color:#05202a;font-weight:800;text-decoration:none;border-radius:10px;padding:10px;font-size:14px}
 .resumo{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:10px;margin:18px 0}
 .resumo div{background:var(--s1);border:1px solid var(--bd);border-radius:14px;padding:12px 14px;font-size:13px;color:var(--mu)}
@@ -232,6 +239,12 @@ def _pagina(slug, titulo, termo, maximo, grupo, itens, amazon, todas, cfg, hoje)
             f"A partir de {_brl(barato['p'])}, com nota e vendas de cada loja. Atualizado em {dia}.")
     q = termo or titulo.lower()
     busca = f"/busca.html?q={html.escape(q.replace(' ', '+'))}" + (f"+at%C3%A9+{maximo}" if maximo else "")
+    if termo == "__alta__":
+        nome, busca = "produtos em alta", "/busca.html"
+        h1 = "Mais vendidos da semana: o que está em alta"
+        title = f"Mais vendidos da semana ({dia}): o que está em alta | Vydescontos"
+        desc = (f"Os {len(itens)} produtos que mais aceleraram nas vendas esta semana em {', '.join(lojas)}, "
+                f"bem avaliados, a partir de {_brl(barato['p'])}. Atualizado em {dia}.")
 
     perguntas = [
         (f"Qual {nome} mais barato hoje?" if not maximo else f"Qual o presente mais barato da lista hoje?",
@@ -254,7 +267,7 @@ def _pagina(slug, titulo, termo, maximo, grupo, itens, amazon, todas, cfg, hoje)
     ]
     corpo = [
         f'<p class="atual"><a href="/c/">Categorias</a> › {_e(grupo)}</p>',
-        f"<h1>{_e(titulo)}: <em>{'melhores preços hoje' if not maximo else 'achados bem avaliados'}</em></h1>",
+        f"<h1>{_e(titulo)}: <em>{'o que está em alta' if termo == '__alta__' else 'melhores preços hoje' if not maximo else 'achados bem avaliados'}</em></h1>",
         f'<p class="lead">Comparamos {len(itens)} opções de {_e(nome)} em {_e(", ".join(lojas))}, '
         f"só com produtos bem avaliados e com muitas vendas. Atualizado em {dia}.</p>",
         '<div class="resumo">'

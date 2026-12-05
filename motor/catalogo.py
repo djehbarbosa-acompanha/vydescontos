@@ -55,9 +55,13 @@ def precisa_atualizar():
 
 
 def _shopee(cfg):
-    import shopee, filtro
-    termos = cfg.get("busca_termos") or TERMOS
-    itens = []
+    import shopee, filtro, alta
+    termos = list(cfg.get("busca_termos") or TERMOS)
+    extras = [t for t in alta.termos_extras() if t not in termos]  # tendências descobertas ontem
+    if extras:
+        print("Catálogo: termos em alta incluídos:", ", ".join(extras))
+    termos += extras
+    itens = alta.top_shopee()  # lista oficial de mais vendidos (marcados com top=True)
     for t in termos:
         try:
             itens += shopee.buscar(t, limite=50)
@@ -89,6 +93,17 @@ def atualizar(cfg, vitrine_itens):
     for o in fontes:
         if o.get("id") and o.get("titulo"):
             por_id[o["id"]] = o
+
+    # radar "em alta": vendas por dia de cada produto + lista oficial da Shopee
+    em_alta, termos_alta = set(), []
+    try:
+        import alta
+        hv = alta.registrar_vendas(por_id, hoje)
+        r = alta.calcular(por_id, hv, list(cfg.get("busca_termos") or TERMOS), hoje, cfg.get("bloqueio_replicas"))
+        em_alta = {x["id"] for x in r["produtos"]}
+        termos_alta = [x["termo"] for x in r["termos"][:10]]
+    except Exception as e:
+        print("Aviso: radar em alta falhou", e)
 
     # histórico de preços
     try:
@@ -123,9 +138,11 @@ def atualizar(cfg, vitrine_itens):
             it["a"] = round(p / (1 - d / 100), 2)
         if len(serie) >= 2:
             it["m"] = min(serie); it["x"] = max(serie); it["h"] = len(serie)
+        if pid in em_alta:
+            it["q"] = 1  # 🔥 em alta
         itens.append(it)
     itens.sort(key=lambda x: (x["l"] != "Shopee", -x["v"]))
     lojas = sorted({x["l"] for x in itens})
-    json.dump({"data": hoje, "gerado": datetime.now(BRT).strftime("%d/%m às %H:%M"), "lojas": lojas, "itens": itens},
+    json.dump({"data": hoje, "gerado": datetime.now(BRT).strftime("%d/%m às %H:%M"), "lojas": lojas, "alta": termos_alta, "itens": itens},
               open(SAIDA, "w", encoding="utf-8"), ensure_ascii=False, separators=(",", ":"))
     print(f"Catálogo: {len(itens)} produtos ({', '.join(lojas)}); histórico de preços com {len(hist)} produtos.")

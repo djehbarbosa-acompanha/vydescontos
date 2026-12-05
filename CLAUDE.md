@@ -84,7 +84,7 @@ O motor faz commit em `data/` e `docs/`: sempre `git pull --rebase` antes de dar
 
 ## Instagram @vydescontos (estratégia desde 01/12/2026)
 Objetivo: levar gente ao site e fazer clicar numa oferta (métrica = cliques, não curtidas). Regras em `config.json → instagram_estrategia`.
-- **Bio:** link `busca.html?utm_source=instagram&utm_medium=bio` (texto em `instagram_estrategia.bio`; a Djeh troca no app).
+- **Bio:** link curto `vydescontos.com.br/buscar` (docs/buscar/ redireciona para `busca.html?utm_source=instagram&utm_medium=bio&utm_campaign=bio`) (texto em `instagram_estrategia.bio`; a Djeh troca no app).
 - **Reels 12h:** "Procurei X até R$ Y nas 4 lojas e achei isso" (mesma busca do site), 3–4 achados, fecha com "Busca o seu no link da bio".
   Música: jingle próprio gerado por `motor/jingle.py` (variante em `instagram_estrategia.jingle`, padrão "alegre": pop dançante de 122 bpm,
   bumbo em todo tempo, palmas, acordes no contratempo; a batida entra com a digitação e um "plim" leve de 2 notas marca cada troca de tela). Nunca usar música de terceiros.
