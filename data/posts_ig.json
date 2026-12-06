@@ -1,4 +1,51 @@
 {
+ "18122560024998262": {
+  "tipo": "carrossel",
+  "slug": "car20261206",
+  "tema": "mais_vendidos",
+  "termo": null,
+  "ofertas": [
+   {
+    "id": "shopee-22996121313",
+    "titulo": "Areia Catbio Biodegradável 4 Kg - Max Clean - Grãos Finos",
+    "preco": 49.9,
+    "loja": "Shopee",
+    "link": "https://s.shopee.com.br/6fjQZ978OX"
+   },
+   {
+    "id": "shopee-58268174348",
+    "titulo": "Cortina de Luz LED 300 LEDs 3x3m e 4x3m USB com Controle Remoto, Branc",
+    "preco": 25.19,
+    "loja": "Shopee",
+    "link": "https://s.shopee.com.br/5VXTB0Be3i"
+   },
+   {
+    "id": "shopee-20797743913",
+    "titulo": "Cera Carnaúba Automotiva Renove 120g - Brilho Profundo, Toque Liso e R",
+    "preco": 25.99,
+    "loja": "Shopee",
+    "link": "https://s.shopee.com.br/2LaRPBNlji"
+   },
+   {
+    "id": "shopee-23025155762",
+    "titulo": "Grill e Sanduicheira Fama FGR01 Revestimento Cerâmico 750W",
+    "preco": 49.9,
+    "loja": "Shopee",
+    "link": "https://s.shopee.com.br/qldcQTTmX"
+   },
+   {
+    "id": "shopee-46716892371",
+    "titulo": "Flores De Natal Premium  Arvore Artificial Decoração Enfeites Para Arv",
+    "preco": 32.99,
+    "loja": "Shopee",
+    "link": "https://s.shopee.com.br/4fyMBTEol9"
+   }
+  ],
+  "link_busca": "https://vydescontos.com.br/busca.html?q=%20at%C3%A9%2050&utm_source=instagram&utm_medium=direct&utm_campaign=car20261206",
+  "data_post": "2026-12-06",
+  "nome": null,
+  "data": "2026-12-06T22:14:18.378945+00:00"
+ },
  "18103706870409241": {
   "tipo": "reels",
   "slug": "reels20261206",
