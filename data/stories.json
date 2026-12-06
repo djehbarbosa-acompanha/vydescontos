@@ -1,101 +1,122 @@
 {
- "data": "2026-12-05",
+ "data": "2026-12-06",
  "plano": [
   {
    "hora": "09",
    "tipo": "oferta",
-   "slug": "st20261205091",
+   "slug": "st20261206091",
    "item": {
-    "i": "shopee-21699850579",
+    "i": "shopee-22893738408",
     "l": "Shopee",
-    "t": "KIT NIVEA Loção Hidratante Milk Pele Seca a Extrasseca 400ml 2 Unidades",
-    "p": 48.98,
-    "d": 18,
-    "n": 5.0,
-    "v": 21170,
-    "img": "https://cf.shopee.com.br/file/br-11134207-81z1k-mfmtgifiz28707",
-    "u": "https://s.shopee.com.br/1CR5PkrsQ",
-    "c": "beleza",
-    "a": 59.73,
-    "m": 48.98,
-    "x": 53.91,
-    "h": 4,
-    "q": 1
+    "t": "Jogo de Lençol 400 Fios Extra Macio c/ Fronhas Ponto Palito Berço Solteiro Casal Queen King 02 e 03 Peças",
+    "p": 14.89,
+    "d": 70,
+    "n": 4.8,
+    "v": 75320,
+    "img": "https://cf.shopee.com.br/file/br-11134207-7r98o-m6peqntiscvk4c",
+    "u": "https://s.shopee.com.br/BVw4MUDcc",
+    "c": "outros",
+    "a": 49.63,
+    "m": 14.89,
+    "x": 14.89,
+    "h": 3
    },
-   "termo": "nivea locao",
-   "busca": "nivea locao até 50",
-   "link": "https://vydescontos.com.br/busca.html?q=nivea%20locao%20at%C3%A9%2050&utm_source=instagram&utm_medium=story&utm_campaign=st20261205091"
+   "termo": "jogo lencol",
+   "busca": "jogo lencol até 30",
+   "link": "https://vydescontos.com.br/busca.html?q=jogo%20lencol%20at%C3%A9%2030&utm_source=instagram&utm_medium=story&utm_campaign=st20261206091"
   },
   {
    "hora": "09",
    "tipo": "oferta",
-   "slug": "st20261205092",
+   "slug": "st20261206092",
    "item": {
-    "i": "shopee-58214668571",
+    "i": "shopee-23097665129",
     "l": "Shopee",
-    "t": "Hidrabene Protetor Solar Clareador Facial 70 FPS",
-    "p": 39.9,
-    "d": 33,
-    "n": 4.9,
-    "v": 29971,
-    "img": "https://cf.shopee.com.br/file/br-11134207-820m1-mvp0dwbg6jgg0a",
-    "u": "https://s.shopee.com.br/6fjL1dmcs4",
-    "c": "beleza",
-    "a": 59.55,
-    "m": 28.95,
-    "x": 39.9,
-    "h": 5
+    "t": "Cortina de Luz LED 3x3m Branco Quente 300 LEDs USB com Controle Remoto e 8 Modos",
+    "p": 25.59,
+    "d": 49,
+    "n": 4.8,
+    "v": 28459,
+    "img": "https://cf.shopee.com.br/file/sg-11134201-7rdxa-ly58kn0dlmr881",
+    "u": "https://s.shopee.com.br/8pnuOS6NwQ",
+    "c": "tech",
+    "a": 50.18,
+    "m": 25.59,
+    "x": 29.88,
+    "h": 6,
+    "q": 1
    },
-   "termo": "protetor solar",
-   "busca": "protetor solar até 50",
-   "link": "https://vydescontos.com.br/busca.html?q=protetor%20solar%20at%C3%A9%2050&utm_source=instagram&utm_medium=story&utm_campaign=st20261205092"
+   "termo": "cortina luz",
+   "busca": "cortina luz até 30",
+   "link": "https://vydescontos.com.br/busca.html?q=cortina%20luz%20at%C3%A9%2030&utm_source=instagram&utm_medium=story&utm_campaign=st20261206092"
   },
   {
    "hora": "13",
    "tipo": "pedido",
-   "slug": "st20261205133",
+   "slug": "st20261206133",
    "busca": null,
-   "link": "https://vydescontos.com.br/busca.html?utm_source=instagram&utm_medium=story&utm_campaign=st20261205133"
+   "link": "https://vydescontos.com.br/busca.html?utm_source=instagram&utm_medium=story&utm_campaign=st20261206133"
   },
   {
    "hora": "13",
    "tipo": "oferta",
-   "slug": "st20261205134",
+   "slug": "st20261206134",
    "item": {
-    "i": "shopee-58264038982",
+    "i": "shopee-10123516773",
     "l": "Shopee",
-    "t": "Escova Facial Drenagem Linfática Massageador Anti Inchaço Lifting Skincare Rosto Pele Gua Sha Glow\r\n",
-    "p": 18.88,
-    "d": 62,
-    "n": 4.9,
-    "v": 9027,
-    "img": "https://cf.shopee.com.br/file/sg-11134201-8257z-mqhxl7ssw0svcb",
-    "u": "https://s.shopee.com.br/4fyIzdOQIm",
+    "t": "NIVEA Hidratante Labial Amora Shine 4,8g",
+    "p": 16.99,
+    "d": 39,
+    "n": 5.0,
+    "v": 6348,
+    "img": "https://cf.shopee.com.br/file/br-11134207-81z1k-meeb6o4j6br49c",
+    "u": "https://s.shopee.com.br/5VXSQDQIlu",
     "c": "beleza",
-    "a": 49.68,
-    "m": 10.0,
-    "x": 18.88,
-    "h": 3,
+    "a": 27.85,
+    "m": 16.99,
+    "x": 25.11,
+    "h": 6,
     "q": 1
    },
-   "termo": "escova facial",
-   "busca": "escova facial até 30",
-   "link": "https://vydescontos.com.br/busca.html?q=escova%20facial%20at%C3%A9%2030&utm_source=instagram&utm_medium=story&utm_campaign=st20261205134"
+   "termo": "nivea hidratante",
+   "busca": "nivea hidratante até 30",
+   "link": "https://vydescontos.com.br/busca.html?q=nivea%20hidratante%20at%C3%A9%2030&utm_source=instagram&utm_medium=story&utm_campaign=st20261206134"
   },
   {
    "hora": "21",
    "tipo": "buscador",
-   "slug": "st20261205215",
+   "slug": "st20261206215",
    "busca": null,
-   "link": "https://vydescontos.com.br/busca.html?utm_source=instagram&utm_medium=story&utm_campaign=st20261205215"
+   "link": "https://vydescontos.com.br/busca.html?utm_source=instagram&utm_medium=story&utm_campaign=st20261206215"
   }
  ],
- "enviados": [],
+ "enviados": [
+  "09"
+ ],
  "historico": {
   "2026-12-05": [
    "shopee-21699850579",
    "shopee-58214668571",
    "shopee-58264038982"
+  ],
+  "2026-12-06": [
+   "shopee-22893738408",
+   "shopee-23097665129",
+   "shopee-10123516773"
   ]
- }
+ },
+ "pendentes": [
+  {
+   "arq": "docs/stories/2026-12-06/09h-1-oferta.jpg",
+   "slot": "09",
+   "slug": "st20261206091",
+   "legenda": "Figurinha de LINK:\nhttps://vydescontos.com.br/busca.html?q=jogo%20lencol%20at%C3%A9%2030&utm_source=instagram&utm_medium=story&utm_campaign=st20261206091"
+  },
+  {
+   "arq": "docs/stories/2026-12-06/09h-2-oferta.jpg",
+   "slot": "09",
+   "slug": "st20261206092",
+   "legenda": "Figurinha de LINK:\nhttps://vydescontos.com.br/busca.html?q=cortina%20luz%20at%C3%A9%2030&utm_source=instagram&utm_medium=story&utm_campaign=st20261206092"
+  }
+ ]
 }
