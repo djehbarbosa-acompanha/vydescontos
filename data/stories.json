@@ -1,0 +1,101 @@
+{
+ "data": "2026-12-05",
+ "plano": [
+  {
+   "hora": "09",
+   "tipo": "oferta",
+   "slug": "st20261205091",
+   "item": {
+    "i": "shopee-21699850579",
+    "l": "Shopee",
+    "t": "KIT NIVEA Loção Hidratante Milk Pele Seca a Extrasseca 400ml 2 Unidades",
+    "p": 48.98,
+    "d": 18,
+    "n": 5.0,
+    "v": 21170,
+    "img": "https://cf.shopee.com.br/file/br-11134207-81z1k-mfmtgifiz28707",
+    "u": "https://s.shopee.com.br/1CR5PkrsQ",
+    "c": "beleza",
+    "a": 59.73,
+    "m": 48.98,
+    "x": 53.91,
+    "h": 4,
+    "q": 1
+   },
+   "termo": "nivea locao",
+   "busca": "nivea locao até 50",
+   "link": "https://vydescontos.com.br/busca.html?q=nivea%20locao%20at%C3%A9%2050&utm_source=instagram&utm_medium=story&utm_campaign=st20261205091"
+  },
+  {
+   "hora": "09",
+   "tipo": "oferta",
+   "slug": "st20261205092",
+   "item": {
+    "i": "shopee-58214668571",
+    "l": "Shopee",
+    "t": "Hidrabene Protetor Solar Clareador Facial 70 FPS",
+    "p": 39.9,
+    "d": 33,
+    "n": 4.9,
+    "v": 29971,
+    "img": "https://cf.shopee.com.br/file/br-11134207-820m1-mvp0dwbg6jgg0a",
+    "u": "https://s.shopee.com.br/6fjL1dmcs4",
+    "c": "beleza",
+    "a": 59.55,
+    "m": 28.95,
+    "x": 39.9,
+    "h": 5
+   },
+   "termo": "protetor solar",
+   "busca": "protetor solar até 50",
+   "link": "https://vydescontos.com.br/busca.html?q=protetor%20solar%20at%C3%A9%2050&utm_source=instagram&utm_medium=story&utm_campaign=st20261205092"
+  },
+  {
+   "hora": "13",
+   "tipo": "pedido",
+   "slug": "st20261205133",
+   "busca": null,
+   "link": "https://vydescontos.com.br/busca.html?utm_source=instagram&utm_medium=story&utm_campaign=st20261205133"
+  },
+  {
+   "hora": "13",
+   "tipo": "oferta",
+   "slug": "st20261205134",
+   "item": {
+    "i": "shopee-58264038982",
+    "l": "Shopee",
+    "t": "Escova Facial Drenagem Linfática Massageador Anti Inchaço Lifting Skincare Rosto Pele Gua Sha Glow\r\n",
+    "p": 18.88,
+    "d": 62,
+    "n": 4.9,
+    "v": 9027,
+    "img": "https://cf.shopee.com.br/file/sg-11134201-8257z-mqhxl7ssw0svcb",
+    "u": "https://s.shopee.com.br/4fyIzdOQIm",
+    "c": "beleza",
+    "a": 49.68,
+    "m": 10.0,
+    "x": 18.88,
+    "h": 3,
+    "q": 1
+   },
+   "termo": "escova facial",
+   "busca": "escova facial até 30",
+   "link": "https://vydescontos.com.br/busca.html?q=escova%20facial%20at%C3%A9%2030&utm_source=instagram&utm_medium=story&utm_campaign=st20261205134"
+  },
+  {
+   "hora": "21",
+   "tipo": "buscador",
+   "slug": "st20261205215",
+   "busca": null,
+   "link": "https://vydescontos.com.br/busca.html?utm_source=instagram&utm_medium=story&utm_campaign=st20261205215"
+  }
+ ],
+ "enviados": [],
+ "historico": {
+  "2026-12-05": [
+   "shopee-21699850579",
+   "shopee-58214668571",
+   "shopee-58264038982"
+  ]
+ }
+}
