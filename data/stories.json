@@ -109,24 +109,13 @@
    "shopee-23794938691"
   ]
  },
- "pendentes": [
-  {
-   "arq": "docs/stories/2026-12-07/09h-1-oferta.jpg",
-   "slot": "09",
-   "slug": "st20261207091",
-   "legenda": "Figurinha de LINK:\nhttps://vydescontos.com.br/busca.html?q=ganchos%20adesivos%20at%C3%A9%2030&utm_source=instagram&utm_medium=story&utm_campaign=st20261207091"
-  },
-  {
-   "arq": "docs/stories/2026-12-07/09h-2-oferta.jpg",
-   "slot": "09",
-   "slug": "st20261207092",
-   "legenda": "Figurinha de LINK:\nhttps://vydescontos.com.br/busca.html?q=cortina%20luz%20at%C3%A9%2030&utm_source=instagram&utm_medium=story&utm_campaign=st20261207092"
-  }
- ],
+ "pendentes": [],
  "publicados": {
   "st20261206091": "17983356290917800",
   "st20261206092": "18232844761334489",
   "st20261206133": "18478785367138214",
-  "st20261206134": "18109014608529335"
+  "st20261206134": "18109014608529335",
+  "st20261207091": "17917980699561889",
+  "st20261207092": "18134083655490944"
  }
 }
