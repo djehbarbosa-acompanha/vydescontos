@@ -89,7 +89,8 @@
   }
  ],
  "enviados": [
-  "09"
+  "09",
+  "13"
  ],
  "historico": {
   "2026-12-05": [
@@ -113,7 +114,20 @@
    "shopee-53856601132"
   ]
  },
- "pendentes": [],
+ "pendentes": [
+  {
+   "arq": "docs/stories/2026-12-08/13h-3-pedido.jpg",
+   "slot": "13",
+   "slug": "st20261208133",
+   "legenda": "Story de pedido: sem figurinha (as pessoas mandam COMPARA + produto no direct)."
+  },
+  {
+   "arq": "docs/stories/2026-12-08/13h-4-oferta.jpg",
+   "slot": "13",
+   "slug": "st20261208134",
+   "legenda": "Figurinha de LINK:\nhttps://vydescontos.com.br/busca.html?q=kit%20presente%20at%C3%A9%2030&utm_source=instagram&utm_medium=story&utm_campaign=st20261208134"
+  }
+ ],
  "publicados": {
   "st20261206091": "17983356290917800",
   "st20261206092": "18232844761334489",
