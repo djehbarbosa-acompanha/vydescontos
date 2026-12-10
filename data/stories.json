@@ -66,7 +66,8 @@
   }
  ],
  "enviados": [
-  "09"
+  "09",
+  "13"
  ],
  "historico": {
   "2026-12-05": [
@@ -97,7 +98,14 @@
    "shopee-58255641529"
   ]
  },
- "pendentes": [],
+ "pendentes": [
+  {
+   "arq": "docs/stories/2026-12-10/13h-3-pedido.jpg",
+   "slot": "13",
+   "slug": "st20261210133",
+   "legenda": "Story de pedido: sem figurinha (as pessoas mandam COMPARA + produto no direct)."
+  }
+ ],
  "publicados": {
   "st20261206091": "17983356290917800",
   "st20261206092": "18232844761334489",
