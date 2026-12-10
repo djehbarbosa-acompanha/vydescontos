@@ -115,27 +115,68 @@ PROMPT = ("Photorealistic vertical 9:16 half-body portrait of a fully synthetic 
           "the face in the upper third. Not resembling any real person or celebrity.")
 
 
+NOME = "Vy - Vydescontos"
+
+
+def _achar(obj, chaves):
+    """Primeiro valor de uma das chaves, procurando em qualquer nível do JSON (a resposta do HeyGen varia)."""
+    if isinstance(obj, dict):
+        for k in chaves:
+            if obj.get(k):
+                return obj[k]
+        for v in obj.values():
+            r = _achar(v, chaves)
+            if r:
+                return r
+    elif isinstance(obj, list):
+        for v in obj:
+            r = _achar(v, chaves)
+            if r:
+                return r
+    return None
+
+
+def _look_existente():
+    """A Vy já criada antes (para não pagar de novo)."""
+    try:
+        r = _api("GET", "/v3/avatars/looks", params={"ownership": "private", "limit": 50})
+    except Exception as ex:
+        print("Vy: não consegui listar os avatares", ex)
+        return None
+    itens = r if isinstance(r, list) else (r.get("looks") or r.get("items") or r.get("avatar_looks") or [])
+    for it in itens:
+        if isinstance(it, dict) and it.get("name") == NOME and it.get("id"):
+            return it["id"]
+    return None
+
+
 def criar(cfg):
     c = conf(cfg)
-    r = _api("POST", "/v3/avatars", {"type": "prompt", "name": "Vy - Vydescontos", "prompt": c.get("prompt") or PROMPT,
-                                     "aspect_ratio": "9:16"})
-    look = r.get("look_id") or r.get("id") or (r.get("look") or {}).get("id")
-    print("Avatar pedido:", json.dumps(r, ensure_ascii=False)[:400])
-    if not look:
-        raise RuntimeError("HeyGen não devolveu o id do avatar")
+    look = estado().get("avatar_id") or _look_existente()
+    if look:
+        print("Vy: usando o avatar que já existe", look)
+    else:
+        r = _api("POST", "/v3/avatars", {"type": "prompt", "name": NOME, "prompt": c.get("prompt") or PROMPT,
+                                         "aspect_ratio": "9:16"})
+        print("Avatar pedido:", json.dumps(r, ensure_ascii=False)[:600])
+        look = (r.get("look_id") or (r.get("avatar_item") or {}).get("id") or (r.get("look") or {}).get("id")
+                or r.get("id") or _achar(r, ["look_id", "id"]))
+        if not look:
+            raise RuntimeError("HeyGen não devolveu o id do avatar")
     for _ in range(60):
         info = _api("GET", f"/v3/avatars/looks/{look}")
-        st = info.get("status")
+        st = _achar(info, ["status"])
         if st not in ("processing", "pending", None):
             break
         time.sleep(10)
-    print("Avatar:", st, json.dumps(info, ensure_ascii=False)[:600])
+    print("Avatar:", st, json.dumps(info, ensure_ascii=False)[:800])
     if st != "completed":
         raise RuntimeError(f"avatar terminou como {st}")
     e = estado(); e.update({"avatar_id": look, "criado": datetime.now(BRT).isoformat(timespec="minutes"),
-                            "engines": info.get("supported_api_engines")})
-    if info.get("preview_image_url"):
-        _baixar(info["preview_image_url"], "docs/vy/previa.jpg"); e["previa"] = "docs/vy/previa.jpg"
+                            "engines": _achar(info, ["supported_api_engines"])})
+    foto = _achar(info, ["preview_image_url", "image_url", "preview_url"])
+    if foto:
+        _baixar(foto, "docs/vy/previa.jpg"); e["previa"] = "docs/vy/previa.jpg"
     _salvar_estado(e)
     print("Vy criada. Foto em docs/vy/previa.jpg; id salvo em", ESTADO)
 
@@ -147,7 +188,7 @@ def vozes(cfg):
         if token:
             p["token"] = token
         r = _api("GET", "/v3/models/audio/voices", params=p)
-        lista = r.get("voices") or r.get("items") or (r if isinstance(r, list) else [])
+        lista = r if isinstance(r, list) else (r.get("voices") or r.get("items") or r.get("data") or [])
         achadas += lista
         token = r.get("next_token") if isinstance(r, dict) and r.get("has_more") else None
         if not token:
@@ -177,15 +218,16 @@ def falar(texto, cfg, destino):
     except Exception as ex:
         print("Vy: sem estimativa de custo", ex)
     r = _api("POST", "/v3/videos", corpo)
-    vid = r.get("video_id") or r.get("id")
+    vid = r.get("video_id") or _achar(r, ["video_id"]) or r.get("id")
     print("Vy: vídeo pedido", vid)
     fim = time.time() + c["espera_min"] * 60
     while time.time() < fim:
         time.sleep(15)
         s = _api("GET", f"/v3/videos/{vid}")
-        if s.get("status") == "completed":
-            return _baixar(s["video_url"], destino)
-        if s.get("status") in ("failed", "cancelled"):
+        st = _achar(s, ["status"])
+        if st == "completed":
+            return _baixar(_achar(s, ["video_url"]), destino)
+        if st in ("failed", "cancelled"):
             raise RuntimeError(f"HeyGen {s.get('status')}: {s.get('failure_code')} {s.get('failure_message')}")
     raise RuntimeError("HeyGen demorou demais")
 
