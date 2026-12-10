@@ -25,7 +25,7 @@ PADRAO = {
     "velocidade": 1.05,
     "volume_jingle": 0.22,
     "bolha": {"x": 790, "y": 24, "d": 260},  # canto de cima à direita (as telas do Reels usam a esquerda e o meio)
-    "recorte": {"x": 0.16, "y": 0.19, "l": 0.62},  # rosto dentro do vídeo do avatar (frações da largura/altura)
+    "recorte": {"x": 0.19, "y": 0.20, "l": 0.62},  # rosto dentro do vídeo do avatar (frações da largura/altura)
     "espera_min": 15,
 }
 
