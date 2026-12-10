@@ -1,48 +1,72 @@
 {
- "data": "2026-12-09",
+ "data": "2026-12-10",
  "plano": [
   {
    "hora": "09",
    "tipo": "oferta",
-   "slug": "st20261209091",
+   "slug": "st20261210091",
    "item": {
-    "i": "shopee-20599232271",
+    "i": "shopee-23898813796",
     "l": "Shopee",
-    "t": "Kit com 2/5/10/20/30 Fios de Fada 2 Metros Led Para Decoração Festa Arte Presente  Ambiente Decorado Charme Baterias",
-    "p": 10.0,
-    "d": 52,
-    "n": 4.9,
-    "v": 7350,
-    "img": "https://cf.shopee.com.br/file/sg-11134201-7rcf2-lt32i7gyviteb9",
-    "u": "https://s.shopee.com.br/AUwBZGfK8d",
-    "c": "tech",
-    "a": 20.83,
-    "m": 10.0,
-    "x": 10.0,
-    "h": 7
+    "t": "Body Splash My Sweet Delight Barbour's Beauty 200ml Fragrância Fresca Corporal Colônia",
+    "p": 44.9,
+    "d": 42,
+    "n": 4.8,
+    "v": 13624,
+    "img": "https://cf.shopee.com.br/file/br-11134207-820lr-mq228ungk5c142",
+    "u": "https://s.shopee.com.br/40il16IDMR",
+    "c": "beleza",
+    "a": 77.41,
+    "m": 44.9,
+    "x": 44.9,
+    "h": 4,
+    "q": 1
    },
-   "termo": "kit presente",
-   "busca": "kit presente até 30",
-   "link": "https://vydescontos.com.br/busca.html?q=kit%20presente%20at%C3%A9%2030&utm_source=instagram&utm_medium=story&utm_campaign=st20261209091"
+   "termo": "body splash",
+   "busca": "body splash até 50",
+   "link": "https://vydescontos.com.br/busca.html?q=body%20splash%20at%C3%A9%2050&utm_source=instagram&utm_medium=story&utm_campaign=st20261210091"
+  },
+  {
+   "hora": "09",
+   "tipo": "oferta",
+   "slug": "st20261210092",
+   "item": {
+    "i": "shopee-58255641529",
+    "l": "Shopee",
+    "t": "Fone Pro Sem Fio Som HiFi 8D Pop-Up Automático Toque Inteligente Bateria 5–7h Bluetooth Universal",
+    "p": 20.99,
+    "d": 70,
+    "n": 4.8,
+    "v": 3298,
+    "img": "https://cf.shopee.com.br/file/sg-11134201-8261z-ml25b72c1ds21d",
+    "u": "https://s.shopee.com.br/8fUY8WooeX",
+    "c": "tech",
+    "a": 69.97,
+    "m": 20.99,
+    "x": 21.99,
+    "h": 8
+   },
+   "termo": "fone bluetooth",
+   "busca": "fone bluetooth até 30",
+   "link": "https://vydescontos.com.br/busca.html?q=fone%20bluetooth%20at%C3%A9%2030&utm_source=instagram&utm_medium=story&utm_campaign=st20261210092"
   },
   {
    "hora": "13",
    "tipo": "pedido",
-   "slug": "st20261209132",
+   "slug": "st20261210133",
    "busca": null,
-   "link": "https://vydescontos.com.br/busca.html?utm_source=instagram&utm_medium=story&utm_campaign=st20261209132"
+   "link": "https://vydescontos.com.br/busca.html?utm_source=instagram&utm_medium=story&utm_campaign=st20261210133"
   },
   {
    "hora": "21",
    "tipo": "buscador",
-   "slug": "st20261209213",
+   "slug": "st20261210214",
    "busca": null,
-   "link": "https://vydescontos.com.br/busca.html?utm_source=instagram&utm_medium=story&utm_campaign=st20261209213"
+   "link": "https://vydescontos.com.br/busca.html?utm_source=instagram&utm_medium=story&utm_campaign=st20261210214"
   }
  ],
  "enviados": [
-  "09",
-  "13"
+  "09"
  ],
  "historico": {
   "2026-12-05": [
@@ -67,9 +91,26 @@
   ],
   "2026-12-09": [
    "shopee-20599232271"
+  ],
+  "2026-12-10": [
+   "shopee-23898813796",
+   "shopee-58255641529"
   ]
  },
- "pendentes": [],
+ "pendentes": [
+  {
+   "arq": "docs/stories/2026-12-10/09h-1-oferta.jpg",
+   "slot": "09",
+   "slug": "st20261210091",
+   "legenda": "Figurinha de LINK:\nhttps://vydescontos.com.br/busca.html?q=body%20splash%20at%C3%A9%2050&utm_source=instagram&utm_medium=story&utm_campaign=st20261210091"
+  },
+  {
+   "arq": "docs/stories/2026-12-10/09h-2-oferta.jpg",
+   "slot": "09",
+   "slug": "st20261210092",
+   "legenda": "Figurinha de LINK:\nhttps://vydescontos.com.br/busca.html?q=fone%20bluetooth%20at%C3%A9%2030&utm_source=instagram&utm_medium=story&utm_campaign=st20261210092"
+  }
+ ],
  "publicados": {
   "st20261206091": "17983356290917800",
   "st20261206092": "18232844761334489",
