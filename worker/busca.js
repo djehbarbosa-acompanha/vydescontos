@@ -31,7 +31,7 @@ const VENDAS_MIN = 50;
 
 // Cópia de config.json -> bloqueio_replicas (manter igual) + bebida alcoólica
 const BLOQ = {
-  termos: ["réplica", "replica", "1:1", "primeira linha", "linha premium", "inspirado", "inspirada", "inspired",
+  termos: ["réplica", "replica", "1:1", "primeira linha", "linha premium", "inspirado", "inspirada", "inspired", "inspiração", "inspiracao",
     "contratipo", "similar ao", "similar a", "tipo original", "igual original", "estilo original", "first copy",
     "copia", "cópia", "fake",
     // sem bebida alcoólica

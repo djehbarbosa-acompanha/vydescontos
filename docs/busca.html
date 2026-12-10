@@ -67,6 +67,8 @@ select{background:var(--s1);border:1px solid var(--bd2);color:var(--tx);border-r
 .bx:hover .bt{background:linear-gradient(90deg,var(--c1),var(--c2))}
 .tag{display:inline-block;font-size:11px;font-weight:800;border-radius:6px;padding:2px 7px;color:#fff;background:#5b6b7c;vertical-align:middle}
 .tag.Shopee{background:#ee4d2d}.tag.Mercado{background:#ffe600;color:#2d3277}.tag.Magalu{background:#0086ff}.tag.Amazon{background:#ff9900;color:#111}.tag.Vyra{background:#b08d57}
+#area{scroll-margin-top:70px}
+.ideias{margin:22px 0 0;font-size:20px;letter-spacing:-.3px}
 /* melhor opção em cada loja */
 .cmp{margin-top:18px;background:var(--s1);border:1px solid var(--bd);border-radius:18px;padding:16px}
 .cmp h2{margin:0 0 12px;font-size:16px;letter-spacing:-.2px}.cmp h2 small{font-weight:500;color:var(--mu);font-size:12.5px;margin-left:6px}
@@ -140,7 +142,7 @@ const EXEMPLOS=["fone bluetooth até 150","air fryer","perfume feminino até 200
 const SIN={fone:["fones","headphone","headset","earbuds","auricular"],celular:["smartphone"],smartphone:["celular"],tv:["televisao","televisor"],televisao:["tv"],notebook:["laptop"],tenis:["sneaker"],geladeira:["refrigerador"],relogio:["smartwatch"],garrafa:["squeeze"],bolsa:["mochila"],presente:["kit"],perfume:["colonia","fragrancia","eau"],airfryer:["air","fryer","fritadeira"],fritadeira:["air","fryer"]};
 const PARE=new Set("de da do das dos para pra pro com sem a o as os um uma uns umas e ou em no na nos nas que quero queria preciso procuro procurando busco algum alguma bom boa barato barata baratos baratas melhor melhores por favor tipo coisa me eu".split(" "));
 const $=s=>document.querySelector(s);
-let CAT=null,R=[],shown=0,FL=null,ORD="rel",ULT="",EXTRA=[],VEZ=0;
+let GRUPO=new Map(),PRES=null,CAT=null,R=[],shown=0,FL=null,ORD="rel",ULT="",EXTRA=[],VEZ=0;
 // para testar no computador: http://localhost:8000/busca.html?api=http://localhost:8787
 const APIURL=(()=>{try{const a=new URLSearchParams(location.search).get("api");if(a&&/^(localhost|127\.0\.0\.1)$/.test(location.hostname))return a.replace(/\/$/,"")}catch(e){}return API.replace(/\/$/,"")})();
 const norm=t=>(t||"").normalize("NFD").replace(/[̀-ͯ]/g,"").toLowerCase();
@@ -148,8 +150,9 @@ const raiz=w=>w.length>4?w.replace(/(oes|aes|ais|eis|es|s)$/,""):w;
 const brl=v=>v.toLocaleString("pt-BR",{style:"currency",currency:"BRL"});
 const esc=s=>(s||"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 function num(s){s=s.replace(/r\$\s*/,"").replace(/\./g,"").replace(",",".");let m=s.match(/([\d.]+)\s*(mil|k)?/);if(!m)return null;let v=parseFloat(m[1]);if(m[2])v*=1000;return v}
+const JUNTA=[[/\bair ?fr[iy]er\b/g,"air fryer"],[/\bairfry\b/g,"air fryer"],[/\bsmart ?tv\b/g,"smart tv"],[/\bsmartwatch\b/g,"smartwatch"],[/\bpiscapisca\b/g,"pisca pisca"]];
 function entender(q){
-  let t=norm(q),min=null,max=null;
+  let t=norm(q),min=null,max=null;JUNTA.forEach(([a,b])=>t=t.replace(a,b));
   let m=t.match(/entre\s*(r\$\s*)?([\d.,]+\s*(mil|k)?)\s*e\s*(r\$\s*)?([\d.,]+\s*(mil|k)?)/);
   if(m){min=num(m[2]);max=num(m[5]);t=t.replace(m[0]," ")}
   m=t.match(/(ate|abaixo de|menos de|no maximo|max|maximo|<)\s*(r\$\s*)?([\d.,]+\s*(mil|k|reais)?)/);
@@ -178,16 +181,36 @@ function acessorio(it,pal,q){
 // o produto principal costuma vir no começo do título ("Fritadeira Air Fryer 4L…"); acessório vem depois ("Forma de silicone … air fryer")
 function inicio(it,pal){const k=it._w.findIndex(x=>casa(pal[0],[x]));return k>=0&&k<=2?2:0}
 function q100(it){return (it.n||0)/5*1.2+Math.log10((it.v||0)+1)*.45+Math.min(it.d||0,70)/60+(it.m&&it.p&&it.p<=it.m&&it.h>=5?.5:0)+(it.q?.6:0)}
-function buscar(q){
-  const e=entender(q); ULT=q;
-  let base=CAT.itens.concat(EXTRA).filter(it=>(e.max==null||(it.p>0&&it.p<=e.max))&&(e.min==null||(it.p>0&&it.p>=e.min)));
+function pontuar(e,base,q){
   let res=[];
   if(e.pal.length){
-    for(const it of base){let s=0,ok=0;for(const w of e.pal){const b=bate(w,it);if(b){ok++;s+=b}}if(ok===e.pal.length)res.push([it,s*3+q100(it)+inicio(it,e.pal)-(acessorio(it,e.pal,q)?4:0)])}
-    if(!res.length&&e.pal.length>1){for(const it of base){let s=0,ok=0;for(const w of e.pal){const b=bate(w,it);if(b){ok++;s+=b}}if(ok>=Math.ceil(e.pal.length/2))res.push([it,s*2+q100(it)])}}
+    for(const it of base){let s=0,ok=0;for(const w of e.pal){const b=bate(w,it);if(b){ok++;s+=b}}if(ok===e.pal.length)res.push([it,s*3+q100(it)+inicio(it,e.pal)-(ehAcessorio(it,e.pal,q)?4:0)])}
+    if(!res.length&&e.pal.length>1){for(const it of base){let s=0,ok=0;for(const w of e.pal){const b=bate(w,it);if(b){ok++;s+=b}}if(ok>=Math.ceil(e.pal.length/2))res.push([it,s*2+q100(it)-(ehAcessorio(it,e.pal,q)?4:0)])}}
   } else res=base.map(it=>[it,q100(it)]);
-  res.sort((a,b)=>b[1]-a[1]);
-  R=res.map(x=>x[0]);
+  return res.sort((a,b)=>b[1]-a[1])}
+// "presente para mãe até 150": a pessoa quer ideias de presente, não caixa de presente
+const PRESENTE={
+  mulher:{re:/\b(mae|mamae|esposa|namorada|mulher|avo|vovo|sogra|tia|irma|amiga|professora|madrinha|filha)\b/,t:["perfume feminino","escova secadora","kit skincare","bolsa feminina","relogio feminino","jogo de lencol","chapinha","body splash"]},
+  homem:{re:/\b(pai|papai|marido|namorado|homem|avo|vovo|sogro|tio|irmao|amigo|professor|padrinho|filho)\b/,t:["perfume masculino","aparador de pelos","fone bluetooth","relogio masculino","carteira masculina","kit barba","whey protein","camisa polo"]},
+  crianca:{re:/\b(crianca|criancas|menino|menina|bebe|sobrinho|sobrinha|infantil|kids|filhos)\b/,t:["brinquedo","lego","boneca","carrinho","quebra cabeca","patinete","pelucia","jogo infantil"]},
+  geral:{t:["fone bluetooth","perfume","caixa de som","kit skincare","relogio","garrafa termica","luminaria","caneca"]}};
+const REPLICA=/(replica|inspirad[oa]|inspiracao|inspired|contratipo|primeira linha|1:1|similar a)/;
+function buscar(q){
+  const e=entender(q); ULT=q; PRES=null;
+  let base=CAT.itens.concat(EXTRA).filter(it=>(e.max==null||(it.p>0&&it.p<=e.max))&&(e.min==null||(it.p>0&&it.p>=e.min))&&!REPLICA.test(norm(it.t)));
+  const nq=norm(q);
+  if(/\b(presentes?|amigo secreto|amigo oculto|lembrancinhas?)\b/.test(nq)&&!/(caixa|sacola|saco|embalagem|papel|laco)/.test(nq)){
+    const k=/amigo (secreto|oculto)/.test(nq)?"geral":["crianca","mulher","homem"].find(k=>PRESENTE[k].re.test(nq))||"geral";
+    // se além da pessoa veio um produto ("presente pai fone"), busca só o produto
+    const resto=e.pal.filter(w=>w!=="present"&&w!=="presente"&&!PRESENTE.mulher.re.test(w)&&!PRESENTE.homem.re.test(w)&&!PRESENTE.crianca.re.test(w)&&!/^(\d+|dia|natal|amigo|secreto|oculto|lembrancinha|ano|anos|idade|mes|meses|aniversario|crianca|filho|filha)$/.test(w));
+    if(!resto.length){
+      PRES=k;GRUPO=new Map();const vistos=new Set(),mix=[];
+      const listas=PRESENTE[k].t.map(t=>pontuar(entender(t),base,t).filter(([it])=>!ehAcessorio(it,entender(t).pal,t)).slice(0,8).map(x=>x[0]));
+      for(let i=0;i<8;i++)listas.forEach((l,g)=>{const it=l[i];if(it&&!vistos.has(it.i)){vistos.add(it.i);GRUPO.set(it.i,g);mix.push(it)}});
+      R=mix;return e}
+    e.pal=resto;
+  }
+  R=pontuar(e,base,q).map(x=>x[0]);
   return e;
 }
 function filtrados(){let r=FL?R.filter(x=>x.l===FL):R.slice();
@@ -216,14 +239,19 @@ function destaque(cls,icone,rotulo,porque,it){if(!it)return"";
   return `<a class="bx ${cls}" href="${esc(it.u)}" target="_blank" rel="noopener sponsored"><div class="rot" title="${porque}"><i>${icone}</i>${rotulo}</div>
 <div class="corpo"><img src="${esc(it.img)}" alt=""><div><p class="t2">${esc(it.t)}</p>${preco}<div class="mt">${tag(it.l)} ${it.n?`<span class="st">★ ${String(it.n).replace(".",",")}</span>`:""} ${vendTxt(it.v)}</div></div></div>
 <span class="bt">Ver na ${esc(it.l)} →</span></a>`}
-const ACC_INI=/^(\W|\d|kit|jogo|conjunto|un|und)*\s*(forma|formas|capa|capinha|pelicula|suporte|tapete|papel|protetor|refil|acessorio|acessorios|cabo|adesivo|organizador para|tampa|filtro para)\b/;
+const ACC_INI=/^(\W|\d|kit|jogo|conjunto|un|und|mini|[\d/]+|\d+ ?(un|unid|pcs|pecas))*\s*(forma|formas|forminha|forminhas|capa|capinha|pelicula|suporte|tapete|papel|protetor|refil|acessorio|acessorios|cabo|adesivo|organizador para|tampa|filtro para|teclado|controle|botao|cesto|grelha|bandeja|assadeira|caixa|sacola|saco|saquinho|laco|embalagem|etiqueta)\b/;
+// acessório: "forma PARA air fryer" ou título que começa por forma/capa/teclado… (a menos que a pessoa procure isso)
+function ehAcessorio(it,pal,q){return acessorio(it,pal,q)||(ACC_INI.test(norm(it.t))&&!ACC_INI.test(norm(q)))}
+// o produto em si: a 1ª palavra buscada aparece entre as 5 primeiras do título e não é acessório
+function principal(it,pal,q){const k=it._w.findIndex(x=>casa(pal[0],[x]));return k>=0&&k<=4&&!ehAcessorio(it,pal,q)}
 // Os 3 destaques saem de TODOS os resultados relevantes (todas as lojas), não só dos primeiros da lista.
 function escolhas(pal,q){
-  let rel=R.filter(x=>pal.length&&inicio(x,pal)&&!acessorio(x,pal,q));   // o produto em si, não acessório
-  if(rel.length<3)rel=R.slice(0,40);
+  let rel=pal.length?R.filter(x=>principal(x,pal,q)):R.slice(0,40);   // o produto em si, não acessório
+  if(!rel.length)rel=R.filter(x=>!ehAcessorio(x,pal,q)).slice(0,40);
+  if(!rel.length)rel=R.slice(0,40);
   const bons=rel.filter(x=>(x.n||0)>=4.5||!x.n);
   const pool=bons.length>=3?bons:rel;
-  const usados=new Set(),pega=(lista,cmp)=>{const c=lista.filter(x=>!usados.has(x.i)).sort(cmp)[0];if(c)usados.add(c.i);return c};
+  const usados=new Set(),grupos=new Set(),pega=(lista,cmp)=>{const c=lista.filter(x=>!usados.has(x.i)&&!(PRES&&grupos.has(GRUPO.get(x.i)))).sort(cmp)[0];if(c){usados.add(c.i);if(PRES)grupos.add(GRUPO.get(c.i))}return c};
   const melhor=pega(pool,(a,b)=>q100(b)-q100(a));
   // mais barato: só o produto em si. Acessório ("Forma para Air Fryer", "Capa…") costuma custar bem menos que a mediana.
   const ps=pool.filter(x=>x.p>0).map(x=>x.p).sort((a,b)=>a-b),med=ps.length?ps[Math.floor(ps.length/2)]:0;
@@ -253,9 +281,9 @@ function render(e){
   const lojasTxt=nasLojas(e&&(e.orig||e.txt));document.body.classList.toggle("busca",!!ULT);
   if(!R.length){$("#area").innerHTML=`${STATUS?`<div class="status">${STATUS}</div>`:""}<div class="vazio">Nada encontrado aqui para “${esc(ULT)}”${e&&e.max?` até ${brl(e.max)}`:""}.<br>Tente uma palavra mais simples ou aumente o valor máximo.</div>${lojasTxt}`;return}
   const cont={};R.forEach(x=>cont[x.l]=(cont[x.l]||0)+1);
-  const pal=entender(ULT).pal,txt=e&&(e.orig||e.txt);
+  const pal=(e&&e.pal)||entender(ULT).pal,txt=e&&(e.orig||e.txt);
   const {melhor,barato,vendido,rel}=escolhas(pal,ULT);
-  $("#area").innerHTML=`<div class="best">${destaque("b1","🏆","Melhor escolha","nota + vendas + preço",melhor)}${destaque("b2","💰","Mais barato","menor preço com nota boa",barato)}${destaque("b3","🔥","Mais vendido","quem mais comprou",vendido)}</div>${porLoja(rel,txt)}
+  $("#area").innerHTML=`${PRES?`<h2 class="ideias">🎁 Ideias de presente${{mulher:" para ela",homem:" para ele",crianca:" para criança",geral:""}[PRES]}${e&&e.max?` até ${brl(e.max)}`:""}</h2>`:""}<div class="best">${destaque("b1","🏆","Melhor escolha","nota + vendas + preço",melhor)}${destaque("b2","💰","Mais barato","menor preço com nota boa",barato)}${destaque("b3","🔥","Mais vendido","quem mais comprou",vendido)}</div>${porLoja(rel,txt)}
 <div class="status" id="st">${STATUS}</div><div class="bar"><span class="res"><b>${R.length}</b> resultado${R.length>1?"s":""}${e&&(e.max||e.min)?` · ${e.min?"a partir de "+brl(e.min):""}${e.min&&e.max?" e ":""}${e.max?"até "+brl(e.max):""}`:""}</span>
 <select id="ord" aria-label="Ordenar"><option value="rel">Mais relevantes</option><option value="preco">Menor preço</option><option value="desc">Maior desconto</option><option value="vend">Mais vendidos</option><option value="nota">Melhor avaliados</option></select></div>
 <div class="chips" id="lojas"><button class="chip ${FL?"":"on"}" data-l="">Todas as lojas<span class="ct">${R.length}</span></button>${Object.keys(cont).sort().map(l=>`<button class="chip ${FL===l?"on":""}" data-l="${esc(l)}">${esc(l)}<span class="ct">${cont[l]}</span></button>`).join("")}</div>
