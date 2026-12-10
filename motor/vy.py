@@ -25,7 +25,7 @@ PADRAO = {
     "velocidade": 1.05,
     "volume_jingle": 0.22,
     "bolha": {"x": 790, "y": 24, "d": 260},  # canto de cima à direita (as telas do Reels usam a esquerda e o meio)
-    "recorte": {"x": 0.18, "y": 0.06, "l": 0.64},  # rosto dentro do vídeo do avatar (frações da largura/altura)
+    "recorte": {"x": 0.16, "y": 0.19, "l": 0.62},  # rosto dentro do vídeo do avatar (frações da largura/altura)
     "espera_min": 15,
 }
 
@@ -136,7 +136,7 @@ def _achar(obj, chaves):
     return None
 
 
-def _look_existente():
+def _look_existente(nome=NOME):
     """A Vy já criada antes (para não pagar de novo)."""
     try:
         r = _api("GET", "/v3/avatars/looks", params={"ownership": "private", "limit": 50})
@@ -145,18 +145,19 @@ def _look_existente():
         return None
     itens = r if isinstance(r, list) else (r.get("looks") or r.get("items") or r.get("avatar_looks") or [])
     for it in itens:
-        if isinstance(it, dict) and it.get("name") == NOME and it.get("id"):
+        if isinstance(it, dict) and it.get("name") == nome and it.get("id"):
             return it["id"]
     return None
 
 
 def criar(cfg):
     c = conf(cfg)
-    look = estado().get("avatar_id") or _look_existente()
+    nome = c.get("nome") or NOME
+    look = estado().get("avatar_id") or _look_existente(nome)
     if look:
         print("Vy: usando o avatar que já existe", look)
     else:
-        r = _api("POST", "/v3/avatars", {"type": "prompt", "name": NOME, "prompt": c.get("prompt") or PROMPT,
+        r = _api("POST", "/v3/avatars", {"type": "prompt", "name": nome, "prompt": c.get("prompt") or PROMPT,
                                          "aspect_ratio": "9:16"})
         print("Avatar pedido:", json.dumps(r, ensure_ascii=False)[:600])
         look = (r.get("look_id") or (r.get("avatar_item") or {}).get("id") or (r.get("look") or {}).get("id")

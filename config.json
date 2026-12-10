@@ -611,7 +611,7 @@
     "direct_busca": "Não era isso? Busca aqui que eu comparo nas lojas:",
     "aviso": "Link de afiliado: posso receber comissão, sem custo a mais para você. Preço do momento da publicação; pode mudar na loja.",
     "jingle": "alegre",
-    "vy": {"ativo": true, "dias": [0, 1, 2, 3, 4, 5, 6], "velocidade": 1.05, "volume_jingle": 0.22},
+    "vy": {"ativo": true, "nome": "Vy 2 - Vydescontos", "prompt": "Photorealistic vertical 9:16 portrait of a fully synthetic young Brazilian woman, about 24 years old, influencer of online shopping deals, natural red wavy hair past the shoulders, fair skin with light freckles, light natural makeup, bright friendly smile, expressive and energetic, wearing a trendy casual cropped cardigan in teal over a white top, small gold hoop earrings, looking straight at the camera like recording a selfie video, cozy aesthetic bedroom background softly blurred with warm fairy lights and a ring light reflection in the eyes, face in the upper third of the frame, sharp focus. Not resembling any real person or celebrity.", "dias": [0, 1, 2, 3, 4, 5, 6], "velocidade": 1.05, "volume_jingle": 0.22},
     "formatos_sem_tema": [
       "educativo",
       "comparacao",
