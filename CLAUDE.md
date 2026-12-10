@@ -31,7 +31,8 @@ motor/                  Python 3.12, roda no GitHub Actions (só depende de pill
   reels.py              Reels "Procurei X até R$ Y" (12h) → docs/reels/ + data/reels_post.json
   jingle.py             música própria do Reels (sintetizada, presa às trocas de tela)
   vy.py                 Vy, assistente virtual (IA) que narra o Reels (HeyGen API v3, Secret HEYGEN_API_KEY): bolha no canto + voz;
-                        sem chave/avatar ou com erro sai o Reels normal. Setup pelo workflow "Vy (HeyGen)" (criar, vozes, teste) → data/vy.json
+                        sem chave/avatar ou com erro sai o Reels normal. Setup pelo workflow "Vy (HeyGen)" (criar, vozes, teste, apresentacao) → data/vy.json
+  vy_apresentacao.py    vídeo da Vy explicando o site (p/ fixar no perfil) → docs/vy/apresentacao.mp4 + data/apresentacao_post.json; não publica
   ig_post.py            carrossel temático ou educativo (19h) → docs/ig/AAAA-MM-DD/ + data/carrossel_post.json
   educativos.json       conteúdo dos educativos (terça e sexta)
   stories.py            stories: 9h/13h publicados pela API (docs/stories/, "publicar" depois do push); 21h e pedidos "busca …" → Telegram da Djeh

@@ -213,12 +213,15 @@ def vozes(cfg):
 
 
 # ---------------- vídeo ----------------
-def falar(texto, cfg, destino):
-    """Pede o vídeo do avatar falando o texto e baixa o mp4. Devolve o caminho."""
+def falar(texto, cfg, destino, resolucao="720p", legenda=None):
+    """Pede o vídeo do avatar falando o texto e baixa o mp4. Devolve o caminho.
+    legenda="caminho.srt": também baixa as legendas com o tempo de cada frase (se o HeyGen mandar)."""
     c, e = conf(cfg), estado()
     corpo = {"type": "avatar", "avatar_id": e["avatar_id"], "voice_id": e["voice_id"], "script": texto,
-             "title": f"Vy {datetime.now(BRT):%Y-%m-%d}", "aspect_ratio": "9:16", "resolution": "720p",
+             "title": f"Vy {datetime.now(BRT):%Y-%m-%d}", "aspect_ratio": "9:16", "resolution": resolucao,
              "voice_settings": {"speed": c["velocidade"]}}  # sem "locale": a voz já é pt-BR e o HeyGen recusa sotaque pt-BR
+    if legenda:
+        corpo["caption"] = {"file_format": "srt"}
     r = _api("POST", "/v3/videos", corpo)
     vid = r.get("video_id") or _achar(r, ["video_id"]) or r.get("id")
     print("Vy: vídeo pedido", vid)
@@ -228,6 +231,11 @@ def falar(texto, cfg, destino):
         s = _api("GET", f"/v3/videos/{vid}")
         st = _achar(s, ["status"])
         if st == "completed":
+            if legenda and _achar(s, ["subtitle_url"]):
+                try:
+                    _baixar(_achar(s, ["subtitle_url"]), legenda)
+                except Exception as ex:
+                    print("Vy: sem legenda do HeyGen", ex)
             return _baixar(_achar(s, ["video_url"]), destino)
         if st in ("failed", "cancelled"):
             raise RuntimeError(f"HeyGen {s.get('status')}: {s.get('failure_code')} {s.get('failure_message')}")
@@ -344,6 +352,9 @@ if __name__ == "__main__":
         criar(cfg)
     elif acao == "vozes":
         vozes(cfg)
+    elif acao == "apresentacao":
+        import vy_apresentacao
+        vy_apresentacao.gerar(cfg, falso="--falso" in sys.argv)
     elif acao in ("roteiro", "teste"):
         post = _post_de_hoje(cfg, dia)
         if not post:
