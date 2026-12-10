@@ -1,3 +1,12 @@
 {
- "avatar_id": "106535564128a53e3cc411855928a199"
+ "avatar_id": "106535564128a53e3cc411855928a199",
+ "criado": "2026-12-09T23:02-03:00",
+ "engines": [
+  "avatar_v",
+  "avatar_iv",
+  "avatar_iii",
+  "heygen-avatar-6",
+  "heygen-avatar-6-turbo"
+ ],
+ "previa": "docs/vy/previa.jpg"
 }
