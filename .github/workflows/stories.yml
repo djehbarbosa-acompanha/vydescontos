@@ -30,8 +30,9 @@ jobs:
           git config user.email "motor@users.noreply.github.com"
           git add -A data docs
           git diff --cached --quiet || (git commit -q -m "Stories preparados" && git pull --rebase -q && git push)
-      - name: Publicar stories automáticos
+      - name: Publicar stories automáticos e medir o Instagram (métricas 1x por dia, na rodada das 21h)
         run: |
           python motor/stories.py publicar
+          python motor/metricas.py || echo "métricas falharam (não impede os stories)"
           git add data
           git diff --cached --quiet || (git commit -q -m "Stories publicados" && git pull --rebase -q && git push)

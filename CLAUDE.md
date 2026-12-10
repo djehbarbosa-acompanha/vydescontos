@@ -39,6 +39,8 @@ motor/                  Python 3.12, roda no GitHub Actions (só depende de pill
   previa_ig.py          prévia de tudo SEM publicar (pasta previa_ig/, fora do git)
   ig.py, social.py, telegram.py   publicação (social.py roda depois do push)
   comentarios.py        robô "Comenta LINK" no Instagram (links do post + link de busca) e "COMPARA + produto" (comentário ou direct)
+  metricas.py           métricas do Instagram (alcance, visualizações, salvamentos, envios) 1x/dia às 21h → data/ig_metricas.json;
+                        resumo da semana no Telegram da Djeh toda segunda (`python motor/metricas.py relatorio` mostra na hora)
   teste.py              teste de conexões (Shopee, IG, Lomadee)
 data/                   estado versionado (o motor commita)
   ml/AAAA-MM-DD.csv     lotes Mercado Livre (valem 7 dias)
@@ -112,6 +114,9 @@ Objetivo: levar gente ao site e fazer clicar numa oferta (métrica = cliques, n�
 - **Medição:** Shopee com subIds `instagram` + post (ex.: `car20261207`); links do site com `utm_*`; cliques em "Ver na loja" no Worker
   (`/clique`, relatório em `/cliques?dias=30`, precisa do KV `CLIQUES`, ver `worker/LEIAME.md`). ML: etiqueta própria ainda não criada.
 - **Vy (IA):** sempre se apresenta como IA (selo na tela + linha na legenda), nunca dá depoimento ("comprei/usei"); só fala preço, nota e loja do catálogo.
+- **Alcance (10/12/2026):** Reels com 0–6 visualizações e 17 seguidores. Suspeita: conteúdo visto como "não original" (telas fixas com
+  fotos das lojas, sem voz nem pessoa). Proposta à Djeh: Reels gravados por ela 2–3x/semana e menos Reels automáticos; ela escolheu,
+  por ora, só a medição (metricas.py). Conferir os números antes de mudar de novo.
 - Testar sem publicar: `python motor/previa_ig.py --feed-dia 2026-12-07` (no Windows: `pip install pillow imageio-ffmpeg`).
 
 ## Lotes semanais (segunda de manhã)
