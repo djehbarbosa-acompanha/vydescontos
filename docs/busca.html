@@ -49,13 +49,36 @@ select{background:var(--s1);border:1px solid var(--bd2);color:var(--tx);border-r
 .chip{white-space:nowrap;background:var(--s1);border:1px solid var(--bd);border-radius:30px;padding:7px 13px;font-size:13px;color:var(--mu)}
 .chip.on{color:#06121a;background:var(--tx);border-color:var(--tx);font-weight:600}
 .chip .ct{opacity:.6;margin-left:4px;font-size:11px}
-.best{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:18px}
-.bx{background:var(--s1);border:1px solid var(--bd);border-radius:16px;padding:14px;display:flex;gap:12px;align-items:center}
-.bx:hover{border-color:var(--c1)}
-.bx img{width:64px;height:64px;border-radius:10px;object-fit:cover;background:#fff;flex:none}
-.bx small{display:block;font-size:11px;text-transform:uppercase;letter-spacing:.6px;color:var(--c1);font-weight:700}
-.bx .t2{font-size:12.5px;color:#cfd8e2;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;margin:3px 0}
-.bx b{font-size:16px}.bx .lj{font-size:11px;color:var(--mu);margin-left:6px}
+/* destaques: o que comparar primeiro */
+.best{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:20px}
+.bx{position:relative;background:linear-gradient(180deg,var(--s2),var(--s1));border:2px solid var(--bd2);border-radius:20px;padding:0;display:flex;flex-direction:column;overflow:hidden;transition:transform .15s,border-color .15s}
+.bx:hover{transform:translateY(-3px)}
+.bx .rot{display:flex;align-items:center;gap:8px;padding:11px 14px;font-weight:800;font-size:14px;letter-spacing:.2px;color:#06121a}
+.bx .rot i{font-style:normal;font-size:18px}.bx .rot span{font-weight:600;font-size:12px;opacity:.8;margin-left:auto}
+.bx.b1{border-color:var(--c2)}.bx.b1 .rot{background:linear-gradient(90deg,var(--c1),var(--c2))}
+.bx.b2{border-color:#4ade80}.bx.b2 .rot{background:#4ade80}
+.bx.b3{border-color:#ff8a4c}.bx.b3 .rot{background:#ff8a4c}
+.bx .corpo{display:flex;gap:14px;padding:14px;align-items:center;flex:1}
+.bx img{width:96px;height:96px;border-radius:14px;object-fit:cover;background:#fff;flex:none}
+.bx .t2{font-size:13.5px;line-height:1.35;color:#cfd8e2;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;margin:0 0 6px}
+.bx .vl{font-size:26px;font-weight:800;letter-spacing:-.6px;line-height:1.1}.bx .vl.sp{font-size:16px!important}
+.bx .mt{font-size:12px;color:var(--mu);margin-top:4px}.bx .mt .st{color:var(--gold)}
+.bx .bt{margin:0 14px 14px;text-align:center;border-radius:12px;padding:11px;font-weight:800;font-size:14px;background:var(--tx);color:#06121a}
+.bx:hover .bt{background:linear-gradient(90deg,var(--c1),var(--c2))}
+.tag{display:inline-block;font-size:11px;font-weight:800;border-radius:6px;padding:2px 7px;color:#fff;background:#5b6b7c;vertical-align:middle}
+.tag.Shopee{background:#ee4d2d}.tag.Mercado{background:#ffe600;color:#2d3277}.tag.Magalu{background:#0086ff}.tag.Amazon{background:#ff9900;color:#111}.tag.Vyra{background:#b08d57}
+/* melhor opção em cada loja */
+.cmp{margin-top:18px;background:var(--s1);border:1px solid var(--bd);border-radius:18px;padding:16px}
+.cmp h2{margin:0 0 12px;font-size:16px;letter-spacing:-.2px}.cmp h2 small{font-weight:500;color:var(--mu);font-size:12.5px;margin-left:6px}
+.cmp .ls{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px}
+.cmp a{display:flex;flex-direction:column;gap:6px;background:var(--s2);border:1px solid var(--bd2);border-radius:14px;padding:12px;min-height:118px}
+.cmp a:hover{border-color:var(--c1)}
+.cmp .pz{display:flex;gap:10px;align-items:center}.cmp img{width:52px;height:52px;border-radius:10px;object-fit:cover;background:#fff;flex:none}
+.cmp .tt3{font-size:12px;color:#cfd8e2;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.cmp .vl{font-size:19px;font-weight:800;letter-spacing:-.4px}.cmp .vl.sp{font-size:14px;color:var(--c1)}
+.cmp .menor{outline:2px solid #4ade80}.cmp .menor .vl{color:#4ade80}
+.cmp .fora{justify-content:center;color:var(--mu);font-size:13px}.cmp .fora b{color:var(--tx)}
+.cmp .vt{font-size:12px;color:var(--c1);font-weight:700;margin-top:auto}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(205px,1fr));gap:14px;margin-top:18px}
 .card{position:relative;background:var(--s1);border:1px solid var(--bd);border-radius:16px;overflow:hidden;display:flex;flex-direction:column;transition:border-color .15s,transform .15s}
 .card:hover{border-color:var(--bd2);transform:translateY(-2px)}
@@ -81,7 +104,9 @@ select{background:var(--s1);border:1px solid var(--bd2);color:var(--tx);border-r
 .lojas a:hover{border-color:var(--c1)}.lojas a span{color:var(--mu);font-weight:500;font-size:12px}
 .mais{display:block;margin:22px auto 0;background:var(--s1);border:1px solid var(--bd2);border-radius:12px;padding:12px 22px;font-weight:700}
 footer{border-top:1px solid var(--bd);margin-top:50px;padding:26px 0 40px;color:var(--mu);font-size:12px;line-height:1.7}
-@media(max-width:800px){.best{grid-template-columns:1fr}}
+@media(max-width:900px){.best{grid-template-columns:1fr}.cmp .ls{grid-template-columns:1fr 1fr}}
+@media(max-width:560px){.best{gap:10px}.bx{border-radius:16px}.bx .rot{padding:8px 12px;font-size:13px}.bx .corpo{padding:10px 12px;gap:12px}.bx img{width:76px;height:76px}.bx .vl{font-size:22px}.bx .t2{font-size:12.5px;margin-bottom:3px}.bx .bt{display:none}.bx .rot:after{content:"Ver →";margin-left:auto;font-size:12px}.cmp{padding:12px}.cmp a{min-height:0}}
+body.busca .hero h1,body.busca .hero .sub{display:none}body.busca .hero .wrap{padding:18px 20px 16px}body.busca .hero .sbox{margin-top:0}body.busca .ex{display:none}
 @media(max-width:560px){.wrap{padding:0 14px}.grid{grid-template-columns:1fr 1fr;gap:10px}.bd{padding:10px}.pr b{font-size:18px}.sbox input{font-size:16px}.sbox button{padding:12px 14px}}
 </style></head><body>
 <header class="top"><div class="wrap">
@@ -172,12 +197,9 @@ function filtrados(){let r=FL?R.filter(x=>x.l===FL):R.slice();
   else if(ORD==="nota")r.sort((a,b)=>(b.n||0)-(a.n||0)||(b.v||0)-(a.v||0));
   return r}
 // Lojas sem busca ao vivo liberada (sem API): levamos a pessoa à busca da própria loja, com o link de afiliada.
-const ML_AF="matt_word=db20251021132803&matt_tool=43474324", MAGALU_LOJA="magazinein_2469289", AMZ_TAG="vydescontos-20";
 function nasLojas(txt){
   if(!txt)return"";
-  const ml=`https://lista.mercadolivre.com.br/${encodeURIComponent(txt.trim().replace(/\s+/g,"-"))}?${ML_AF}`;
-  const mg=`https://www.magazinevoce.com.br/${MAGALU_LOJA}/busca/${encodeURIComponent(txt.trim()).replace(/%20/g,"+")}/`;
-  const az=`https://www.amazon.com.br/s?k=${encodeURIComponent(txt.trim())}&tag=${AMZ_TAG}`;
+  const ml=linkLoja("Mercado Livre",txt),mg=linkLoja("Magalu",txt),az=linkLoja("Amazon",txt);
   const b=(u,n)=>`<a href="${esc(u)}" target="_blank" rel="noopener sponsored">${n}<span>ver →</span></a>`;
   return `<div class="lojas"><p>Veja também “<b>${esc(txt)}</b>” direto nas lojas (abre a busca da própria loja):</p><div>${b(ml,"Mercado Livre")}${b(mg,"Magalu")}${b(az,"Amazon")}</div></div>`}
 function card(it){
@@ -187,20 +209,53 @@ function card(it){
   const vend=it.v?`${it.v>=1000?(it.v/1000).toFixed(it.v>=10000?0:1).replace(".",",")+" mil":it.v} vendidos`:"";
   return `<a class="card" href="${esc(it.u)}" target="_blank" rel="noopener sponsored"><div class="ph"><img loading="lazy" src="${esc(it.img)}" alt="">${it.d>0&&it.p>0?`<span class="off mono">-${it.d}%</span>`:""}${low}${it.q?`<span class="alta">🔥 Em alta</span>`:""}</div>
 <div class="bd"><div class="meta"><span class="lj2">${esc(it.l)}${it.ao?` <span class="vivo" title="Preço consultado agora na loja">agora</span>`:""}</span><span>${it.n?`<span class="st">★ ${String(it.n).replace(".",",")}</span>`:""} ${vend}</span></div><p class="tt">${esc(it.t)}</p><div class="pr">${preco}</div>${hist}<span class="go">Ver na ${esc(it.l)} →</span></div></a>`}
-function destaque(rotulo,it){if(!it)return"";return `<a class="bx" href="${esc(it.u)}" target="_blank" rel="noopener sponsored"><img src="${esc(it.img)}" alt=""><div><small>${rotulo}</small><div class="t2">${esc(it.t)}</div><b>${it.p>0?brl(it.p):"Ver preço"}</b><span class="lj">${esc(it.l)}</span></div></a>`}
+const vendTxt=v=>v?`${v>=1000?(v/1000).toFixed(v>=10000?0:1).replace(".",",")+" mil":v} vendidos`:"";
+const tag=l=>`<span class="tag ${esc((l||"").split(" ")[0])}">${esc(l)}</span>`;
+function destaque(cls,icone,rotulo,porque,it){if(!it)return"";
+  const preco=it.p>0?`<div class="vl">${brl(it.p)}</div>`:`<div class="vl sp">Ver preço na loja</div>`;
+  return `<a class="bx ${cls}" href="${esc(it.u)}" target="_blank" rel="noopener sponsored"><div class="rot" title="${porque}"><i>${icone}</i>${rotulo}</div>
+<div class="corpo"><img src="${esc(it.img)}" alt=""><div><p class="t2">${esc(it.t)}</p>${preco}<div class="mt">${tag(it.l)} ${it.n?`<span class="st">★ ${String(it.n).replace(".",",")}</span>`:""} ${vendTxt(it.v)}</div></div></div>
+<span class="bt">Ver na ${esc(it.l)} →</span></a>`}
+const ACC_INI=/^(\W|\d|kit|jogo|conjunto|un|und)*\s*(forma|formas|capa|capinha|pelicula|suporte|tapete|papel|protetor|refil|acessorio|acessorios|cabo|adesivo|organizador para|tampa|filtro para)\b/;
+// Os 3 destaques saem de TODOS os resultados relevantes (todas as lojas), não só dos primeiros da lista.
+function escolhas(pal,q){
+  let rel=R.filter(x=>pal.length&&inicio(x,pal)&&!acessorio(x,pal,q));   // o produto em si, não acessório
+  if(rel.length<3)rel=R.slice(0,40);
+  const bons=rel.filter(x=>(x.n||0)>=4.5||!x.n);
+  const pool=bons.length>=3?bons:rel;
+  const usados=new Set(),pega=(lista,cmp)=>{const c=lista.filter(x=>!usados.has(x.i)).sort(cmp)[0];if(c)usados.add(c.i);return c};
+  const melhor=pega(pool,(a,b)=>q100(b)-q100(a));
+  // mais barato: só o produto em si. Acessório ("Forma para Air Fryer", "Capa…") costuma custar bem menos que a mediana.
+  const ps=pool.filter(x=>x.p>0).map(x=>x.p).sort((a,b)=>a-b),med=ps.length?ps[Math.floor(ps.length/2)]:0;
+  const barato=pega(pool.filter(x=>x.p>0&&x.p>=med*.35&&!ACC_INI.test(norm(x.t))),(a,b)=>a.p-b.p);
+  const vendido=pega(pool.filter(x=>x.v>0),(a,b)=>(b.v||0)-(a.v||0))||pega(pool,(a,b)=>(b.n||0)-(a.n||0));
+  return {melhor,barato,vendido,rel}}
+// melhor opção de cada loja lado a lado; loja sem resultado aqui = link para a busca na própria loja (com afiliado)
+const ML_AF="matt_word=db20251021132803&matt_tool=43474324", MAGALU_LOJA="magazinein_2469289", AMZ_TAG="vydescontos-20";
+function linkLoja(l,txt){txt=(txt||"").trim();
+  if(l==="Mercado Livre")return `https://lista.mercadolivre.com.br/${encodeURIComponent(txt.replace(/\s+/g,"-"))}?${ML_AF}`;
+  if(l==="Magalu")return `https://www.magazinevoce.com.br/${MAGALU_LOJA}/busca/${encodeURIComponent(txt).replace(/%20/g,"+")}/`;
+  if(l==="Amazon")return `https://www.amazon.com.br/s?k=${encodeURIComponent(txt)}&tag=${AMZ_TAG}`;
+  return null}
+function porLoja(rel,txt){
+  const lojas=["Shopee","Mercado Livre","Magalu","Amazon"];
+  const melhor={};for(const x of rel){if(x.l==="Vyra Semijoias")continue;const k=lojas.includes(x.l)?x.l:"Outras";const m=melhor[k];if(!m||q100(x)>q100(m))melhor[k]=x}
+  const precos=Object.values(melhor).filter(x=>x.p>0).map(x=>x.p);const menor=precos.length>1?Math.min(...precos):null;
+  const cel=l=>{const it=melhor[l];
+    if(it)return `<a class="${it.p>0&&it.p===menor?"menor":""}" href="${esc(it.u)}" target="_blank" rel="noopener sponsored"><div>${tag(it.l)}</div><div class="pz"><img loading="lazy" src="${esc(it.img)}" alt=""><span class="tt3">${esc(it.t)}</span></div>${it.p>0?`<div class="vl">${brl(it.p)}</div>`:`<div class="vl sp">Ver preço na loja</div>`}</a>`;
+    const u=linkLoja(l,txt);if(!u||!txt)return"";
+    return `<a class="fora" href="${esc(u)}" target="_blank" rel="noopener sponsored"><div>${tag(l)}</div><div>Sem esse item no nosso catálogo hoje.</div><span class="vt">Buscar “${esc(txt)}” na ${esc(l)} →</span></a>`};
+  const cels=lojas.map(cel).join("")+(melhor.Outras?cel("Outras"):"");if(!cels)return"";
+  return `<section class="cmp"><h2>Compare as lojas<small>a melhor opção de cada uma${menor?" · em verde, a mais barata":""}</small></h2><div class="ls">${cels}</div></section>`}
 let STATUS="";
 function render(e){
   const r=filtrados();shown=0;
-  const lojasTxt=nasLojas(e&&(e.orig||e.txt));
+  const lojasTxt=nasLojas(e&&(e.orig||e.txt));document.body.classList.toggle("busca",!!ULT);
   if(!R.length){$("#area").innerHTML=`${STATUS?`<div class="status">${STATUS}</div>`:""}<div class="vazio">Nada encontrado aqui para “${esc(ULT)}”${e&&e.max?` até ${brl(e.max)}`:""}.<br>Tente uma palavra mais simples ou aumente o valor máximo.</div>${lojasTxt}`;return}
   const cont={};R.forEach(x=>cont[x.l]=(cont[x.l]||0)+1);
-  const top=R.slice(0,40),pal=entender(ULT).pal;
-  // "mais barato": entre os mais relevantes e, se houver, só os que são o produto em si (título começa com a busca)
-  let compra=R.slice(0,15).filter(x=>x.p>0);const principal=compra.filter(x=>pal.length&&inicio(x,pal));if(principal.length)compra=principal;
-  const barato=compra.length?compra.reduce((a,b)=>b.p<a.p?b:a):null;
-  const vendido=top.reduce((a,b)=>(b.v||0)>(a.v||0)?b:a);
-  const nota=top.filter(x=>x.v>=100).reduce((a,b)=>((b.n||0)>(a.n||0)?b:a),top[0]);
-  $("#area").innerHTML=`<div class="best">${destaque("Melhor escolha",R[0])}${destaque("Mais barato",barato)}${destaque("Mais vendido",vendido!==R[0]?vendido:nota)}</div>${lojasTxt}
+  const pal=entender(ULT).pal,txt=e&&(e.orig||e.txt);
+  const {melhor,barato,vendido,rel}=escolhas(pal,ULT);
+  $("#area").innerHTML=`<div class="best">${destaque("b1","🏆","Melhor escolha","nota + vendas + preço",melhor)}${destaque("b2","💰","Mais barato","menor preço com nota boa",barato)}${destaque("b3","🔥","Mais vendido","quem mais comprou",vendido)}</div>${porLoja(rel,txt)}
 <div class="status" id="st">${STATUS}</div><div class="bar"><span class="res"><b>${R.length}</b> resultado${R.length>1?"s":""}${e&&(e.max||e.min)?` · ${e.min?"a partir de "+brl(e.min):""}${e.min&&e.max?" e ":""}${e.max?"até "+brl(e.max):""}`:""}</span>
 <select id="ord" aria-label="Ordenar"><option value="rel">Mais relevantes</option><option value="preco">Menor preço</option><option value="desc">Maior desconto</option><option value="vend">Mais vendidos</option><option value="nota">Melhor avaliados</option></select></div>
 <div class="chips" id="lojas"><button class="chip ${FL?"":"on"}" data-l="">Todas as lojas<span class="ct">${R.length}</span></button>${Object.keys(cont).sort().map(l=>`<button class="chip ${FL===l?"on":""}" data-l="${esc(l)}">${esc(l)}<span class="ct">${cont[l]}</span></button>`).join("")}</div>
