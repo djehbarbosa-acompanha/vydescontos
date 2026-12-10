@@ -1,93 +1,93 @@
 {
  "ofertas": [
   {
-   "loja": "Mercado Livre",
-   "id": "ml-d6b4246095eb",
-   "titulo": "Fritadeira sem óleo air fryer 4L Mondial 1500W AFN-40-BFT",
-   "preco": 249.0,
-   "desconto": 65,
-   "comissao": 0.0,
-   "imagem": "https://http2.mlstatic.com/D_Q_NP_2X_775407-MLA99776749612_122025-E.webp",
-   "link": "https://meli.la/1wHChQr",
-   "vendas": 250000,
-   "nota": 4.9,
-   "links": {
-    "telegram": "https://meli.la/1wHChQr",
-    "whatsapp": "https://meli.la/1wHChQr",
-    "instagram": "https://meli.la/1wHChQr",
-    "pinterest": "https://meli.la/1wHChQr",
-    "site": "https://meli.la/1wHChQr"
-   },
-   "data": "2026-12-10",
-   "card": "docs/cards/ml-d6b4246095eb.jpg",
-   "link_vitrine": "https://meli.la/1wHChQr"
-  },
-  {
    "loja": "Magalu",
-   "id": "mg-e67d6ea180c1",
-   "titulo": "Creatina Mono-hidratada Integralmédica",
-   "preco": 48.38,
-   "desconto": 63,
+   "id": "mg-6791a46eac31",
+   "titulo": "Creatina Mono-hidratada Black Skull Turbo em Pó 300g sem Sabor",
+   "preco": 30.29,
+   "desconto": 45,
    "comissao": 0.0,
-   "imagem": "https://a-static.mlcdn.com.br/400x400/creatina-mono-hidratada-integralmedica-hardcore-em-po-300g-sem-sabor/magazineluiza/203494700/30b8df7e08fe59de02de0c1d3edee1eb.jpg",
-   "link": "https://www.magazinevoce.com.br/magazinein_2469289/creatina-mono-hidratada-integralmedica-hardcore-em-po-300g-sem-sabor/p/203494700/sa/sacr/",
+   "imagem": "https://a-static.mlcdn.com.br/400x400/creatina-mono-hidratada-black-skull-turbo-em-po-300g-sem-sabor/magazineluiza/230942500/c9327c18381fe3fb3b1a29b807f0f9af.jpg",
+   "link": "https://www.magazinevoce.com.br/magazinein_2469289/creatina-mono-hidratada-black-skull-turbo-em-po-300g-sem-sabor/p/230942500/sa/sacr/",
    "vendas": 0,
    "nota": 4.8,
    "links": {
-    "telegram": "https://www.magazinevoce.com.br/magazinein_2469289/creatina-mono-hidratada-integralmedica-hardcore-em-po-300g-sem-sabor/p/203494700/sa/sacr/",
-    "whatsapp": "https://www.magazinevoce.com.br/magazinein_2469289/creatina-mono-hidratada-integralmedica-hardcore-em-po-300g-sem-sabor/p/203494700/sa/sacr/",
-    "instagram": "https://www.magazinevoce.com.br/magazinein_2469289/creatina-mono-hidratada-integralmedica-hardcore-em-po-300g-sem-sabor/p/203494700/sa/sacr/",
-    "pinterest": "https://www.magazinevoce.com.br/magazinein_2469289/creatina-mono-hidratada-integralmedica-hardcore-em-po-300g-sem-sabor/p/203494700/sa/sacr/",
-    "site": "https://www.magazinevoce.com.br/magazinein_2469289/creatina-mono-hidratada-integralmedica-hardcore-em-po-300g-sem-sabor/p/203494700/sa/sacr/"
+    "telegram": "https://www.magazinevoce.com.br/magazinein_2469289/creatina-mono-hidratada-black-skull-turbo-em-po-300g-sem-sabor/p/230942500/sa/sacr/",
+    "whatsapp": "https://www.magazinevoce.com.br/magazinein_2469289/creatina-mono-hidratada-black-skull-turbo-em-po-300g-sem-sabor/p/230942500/sa/sacr/",
+    "instagram": "https://www.magazinevoce.com.br/magazinein_2469289/creatina-mono-hidratada-black-skull-turbo-em-po-300g-sem-sabor/p/230942500/sa/sacr/",
+    "pinterest": "https://www.magazinevoce.com.br/magazinein_2469289/creatina-mono-hidratada-black-skull-turbo-em-po-300g-sem-sabor/p/230942500/sa/sacr/",
+    "site": "https://www.magazinevoce.com.br/magazinein_2469289/creatina-mono-hidratada-black-skull-turbo-em-po-300g-sem-sabor/p/230942500/sa/sacr/"
    },
    "data": "2026-12-10",
-   "card": "docs/cards/mg-e67d6ea180c1.jpg",
-   "link_vitrine": "https://www.magazinevoce.com.br/magazinein_2469289/creatina-mono-hidratada-integralmedica-hardcore-em-po-300g-sem-sabor/p/203494700/sa/sacr/"
-  },
-  {
-   "loja": "Shopee",
-   "id": "shopee-44162911290",
-   "titulo": "Areia 4Kg Biodegradável Kadi Grãos Finos para Gatos",
-   "preco": 29.88,
-   "desconto": 41,
-   "comissao": 0.15,
-   "imagem": "https://cf.shopee.com.br/file/sg-11134201-7rdxl-mdet8ey488yyfe",
-   "link": "https://s.shopee.com.br/20xgd4qNnq",
-   "vendas": 9479,
-   "nota": 4.8,
-   "shop": "mypetone",
-   "links": {
-    "telegram": "https://s.shopee.com.br/6VQ5zLdAel",
-    "whatsapp": "https://s.shopee.com.br/7AfmmZaydF",
-    "instagram": "https://s.shopee.com.br/2qWncbvWpb",
-    "pinterest": "https://s.shopee.com.br/9AQrAFXPzF",
-    "site": "https://s.shopee.com.br/5LE8bCmUaw"
-   },
-   "data": "2026-12-10",
-   "card": "docs/cards/shopee-44162911290.jpg",
-   "link_vitrine": "https://s.shopee.com.br/5LE8bCmUaw"
+   "card": "docs/cards/mg-6791a46eac31.jpg",
+   "link_vitrine": "https://www.magazinevoce.com.br/magazinein_2469289/creatina-mono-hidratada-black-skull-turbo-em-po-300g-sem-sabor/p/230942500/sa/sacr/"
   },
   {
    "loja": "Mercado Livre",
-   "id": "ml-69e2cd25bca5",
-   "titulo": "Balança Digital Bioimpedância Profissional smart imc Bluetooth Corporal Aparelho",
-   "preco": 29.9,
-   "desconto": 65,
+   "id": "ml-c33ab3faa389",
+   "titulo": "Mini Mop Esponja Pva Pia Bancada Rodo Auto-torção Cozinha",
+   "preco": 22.87,
+   "desconto": 43,
    "comissao": 0.0,
-   "imagem": "https://http2.mlstatic.com/D_Q_NP_2X_750371-MLA116617370667_082026-AB.webp",
-   "link": "https://meli.la/2Vhfnin",
-   "vendas": 100000,
-   "nota": 4.8,
+   "imagem": "https://http2.mlstatic.com/D_Q_NP_2X_755038-MLB118259499013_092026-E--mini-mop-esponja-pva-pia-bancada-rodo-auto-torcao-cozinha.webp",
+   "link": "https://meli.la/2S9JqQ8",
+   "vendas": 1000,
+   "nota": 4.7,
    "links": {
-    "telegram": "https://meli.la/2Vhfnin",
-    "whatsapp": "https://meli.la/2Vhfnin",
-    "instagram": "https://meli.la/2Vhfnin",
-    "pinterest": "https://meli.la/2Vhfnin",
-    "site": "https://meli.la/2Vhfnin"
+    "telegram": "https://meli.la/2S9JqQ8",
+    "whatsapp": "https://meli.la/2S9JqQ8",
+    "instagram": "https://meli.la/2S9JqQ8",
+    "pinterest": "https://meli.la/2S9JqQ8",
+    "site": "https://meli.la/2S9JqQ8"
    },
    "data": "2026-12-10",
-   "card": "docs/cards/ml-69e2cd25bca5.jpg",
-   "link_vitrine": "https://meli.la/2Vhfnin"
+   "card": "docs/cards/ml-c33ab3faa389.jpg",
+   "link_vitrine": "https://meli.la/2S9JqQ8"
+  },
+  {
+   "loja": "Shopee",
+   "id": "shopee-18699720783",
+   "titulo": "Tênis Sapatênis Spring Joy Menino Infantil Slip On Casual Calce Fácil Super Confortável Estiloso Escola Passeio",
+   "preco": 55.9,
+   "desconto": 38,
+   "comissao": 0.03,
+   "imagem": "https://cf.shopee.com.br/file/br-11134207-7r98o-m98smkec6ou1c4",
+   "link": "https://s.shopee.com.br/qljWneHkX",
+   "vendas": 1473,
+   "nota": 4.9,
+   "shop": "Spring Joy",
+   "links": {
+    "telegram": "https://s.shopee.com.br/LpSvskaa0",
+    "whatsapp": "https://s.shopee.com.br/1Li07igv7t",
+    "instagram": "https://s.shopee.com.br/6AnFsbSmVE",
+    "pinterest": "https://s.shopee.com.br/4fyS5qYUYr",
+    "site": "https://s.shopee.com.br/6L6g4uS9BI"
+   },
+   "data": "2026-12-10",
+   "card": "docs/cards/shopee-18699720783.jpg",
+   "link_vitrine": "https://s.shopee.com.br/6L6g4uS9BI"
+  },
+  {
+   "loja": "Magalu",
+   "id": "mg-49a2e053da52",
+   "titulo": "Kit Mala Viagem 3Pçs P/M/G 15 23 e 30Kg",
+   "preco": 579.99,
+   "desconto": 42,
+   "comissao": 0.0,
+   "imagem": "https://a-static.mlcdn.com.br/400x400/kit-mala-viagem-3pcs-p-m-g-15-23-e-30kg/magazineluiza/241090400/c8a80da498a37477fb61e7fad4a42113.jpg",
+   "link": "https://www.magazinevoce.com.br/magazinein_2469289/kit-mala-viagem-3pcs-p-m-g-15-23-e-30kg/p/241090400/md/csmn/",
+   "vendas": 0,
+   "nota": 4.9,
+   "links": {
+    "telegram": "https://www.magazinevoce.com.br/magazinein_2469289/kit-mala-viagem-3pcs-p-m-g-15-23-e-30kg/p/241090400/md/csmn/",
+    "whatsapp": "https://www.magazinevoce.com.br/magazinein_2469289/kit-mala-viagem-3pcs-p-m-g-15-23-e-30kg/p/241090400/md/csmn/",
+    "instagram": "https://www.magazinevoce.com.br/magazinein_2469289/kit-mala-viagem-3pcs-p-m-g-15-23-e-30kg/p/241090400/md/csmn/",
+    "pinterest": "https://www.magazinevoce.com.br/magazinein_2469289/kit-mala-viagem-3pcs-p-m-g-15-23-e-30kg/p/241090400/md/csmn/",
+    "site": "https://www.magazinevoce.com.br/magazinein_2469289/kit-mala-viagem-3pcs-p-m-g-15-23-e-30kg/p/241090400/md/csmn/"
+   },
+   "data": "2026-12-10",
+   "card": "docs/cards/mg-49a2e053da52.jpg",
+   "link_vitrine": "https://www.magazinevoce.com.br/magazinein_2469289/kit-mala-viagem-3pcs-p-m-g-15-23-e-30kg/p/241090400/md/csmn/"
   }
  ]
 }
