@@ -1,40 +1,19 @@
 {
- "tipo": "comparacao",
- "slug": "cmp20261209",
- "tema": "comparacao",
- "termo": "pisca pisca",
- "ofertas": [
-  {
-   "id": "shopee-20099498532",
-   "titulo": "Pisca Pisca Natal Cordão 100 Leds 10m 8 Funções Varias Cores 110v / 22",
-   "preco": 10.99,
-   "loja": "Shopee",
-   "link": "https://s.shopee.com.br/9AQkn457GS"
-  },
-  {
-   "id": "shopee-58220901761",
-   "titulo": "Pisca Pisca Natal 10m 100 LEDs 8 Funções 110V/220V Colorido ou Amarelo",
-   "preco": 21.9,
-   "loja": "Shopee",
-   "link": "https://s.shopee.com.br/9KkFm2Rrmk"
-  },
-  {
-   "id": "shopee-22298897640",
-   "titulo": "Pisca Pisca Natal Cordão 100 Leds 10m 8 Funções Varias Cores 110V/220V",
-   "preco": 12.99,
-   "loja": "Shopee",
-   "link": "https://s.shopee.com.br/2gDLpmrFIo"
-  }
- ],
- "link_busca": "https://vydescontos.com.br/busca.html?q=pisca%20pisca&utm_source=instagram&utm_medium=direct&utm_campaign=cmp20261209",
- "data_post": "2026-12-09",
- "legenda": "pisca pisca: de R$ 10,99 a R$ 21,90 na mesma busca. Qual vale mais? 👇\nPisca pisca barato e bem avaliado: comparei Shopee, Mercado Livre e Magalu.\n\nMais barato: Pisca Pisca Natal Cordão 100 Leds 10m 8… – R$ 10,99 (Shopee)\nMais vendido: Pisca Pisca Natal 10m 100 LEDs 8… – R$ 21,90 (Shopee)\nMelhor nota: Pisca Pisca Natal Cordão 100 Leds 10m 8… – R$ 12,99 (Shopee)\n\nTodos com nota 4,6 ou mais e muitas vendas. O mais caro nem sempre é o melhor: compare antes. Preço de hoje.\n\n📌 Salva pra consultar antes de comprar\n📤 Manda pra quem vive comprando online\n💬 Comenta LINK que eu te mando os links no direct (ou COMPARA + produto)\n🔎 Procure qualquer coisa no link da bio\n\nLink de afiliado: posso receber comissão, sem custo a mais para você. Preço do momento da publicação; pode mudar na loja.\n\n#vydescontos #achadinhos #ofertas #compararprecos #economia",
+ "tipo": "educativo",
+ "slug": "edu20261210",
+ "tema": "campanha",
+ "termo": null,
+ "ofertas": [],
+ "link_busca": "https://vydescontos.com.br/busca.html?utm_source=instagram&utm_medium=direct&utm_campaign=edu20261210",
+ "data_post": "2026-12-10",
+ "legenda": "Deixa o comparador de preços a um toque, como se fosse app. Leva 10 segundos 👇\n\nAntes de comprar, abre o Vydescontos e compara: Shopee, Mercado Livre, Magalu e Amazon numa busca só.\n\n📌 Salva pra consultar antes de comprar\n📤 Manda pra quem vive comprando online\n🔎 Procure qualquer coisa no link da bio\n\n#vydescontos #achadinhos #ofertas #dicasdecompras #economia",
  "slides": [
-  "docs/ig/2026-12-09/01-capa.jpg",
-  "docs/ig/2026-12-09/02-opcao.jpg",
-  "docs/ig/2026-12-09/03-opcao.jpg",
-  "docs/ig/2026-12-09/04-opcao.jpg",
-  "docs/ig/2026-12-09/05-buscador.jpg"
+  "docs/ig/2026-12-10/01.jpg",
+  "docs/ig/2026-12-10/02.jpg",
+  "docs/ig/2026-12-10/03.jpg",
+  "docs/ig/2026-12-10/04.jpg",
+  "docs/ig/2026-12-10/05.jpg",
+  "docs/ig/2026-12-10/06-buscador.jpg"
  ],
- "nome": null
+ "nome": "tela-inicial"
 }
