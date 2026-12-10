@@ -212,12 +212,7 @@ def falar(texto, cfg, destino):
     c, e = conf(cfg), estado()
     corpo = {"type": "avatar", "avatar_id": e["avatar_id"], "voice_id": e["voice_id"], "script": texto,
              "title": f"Vy {datetime.now(BRT):%Y-%m-%d}", "aspect_ratio": "9:16", "resolution": "720p",
-             "voice_settings": {"speed": c["velocidade"], "locale": "pt-BR"}}
-    try:
-        est = _api("POST", "/v3/pricing/estimate", corpo)
-        print("Vy: custo estimado", json.dumps(est, ensure_ascii=False)[:200])
-    except Exception as ex:
-        print("Vy: sem estimativa de custo", ex)
+             "voice_settings": {"speed": c["velocidade"]}}  # sem "locale": a voz já é pt-BR e o HeyGen recusa sotaque pt-BR
     r = _api("POST", "/v3/videos", corpo)
     vid = r.get("video_id") or _achar(r, ["video_id"]) or r.get("id")
     print("Vy: vídeo pedido", vid)
