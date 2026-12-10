@@ -7,7 +7,7 @@ Montagem: Vy em tela cheia; enquanto ela explica a busca, entram as telas do bus
 catálogo de hoje (com a data, porque o vídeo fica fixado) e ela vai para a bolha do canto; legendas grandes
 (a maioria assiste sem som); selo de IA o tempo todo; aviso de afiliado escrito no fim e na legenda (não falado).
 """
-import json, os, re, shutil, subprocess, tempfile
+import hashlib, json, os, re, shutil, subprocess, tempfile
 from datetime import datetime, timedelta, timezone
 from PIL import Image, ImageDraw
 
@@ -15,6 +15,7 @@ import artes, insta, reels, vy
 
 BRT = timezone(timedelta(hours=-3))
 SAIDA = "docs/vy/apresentacao.mp4"
+FALA, FALA_SRT = "docs/vy/apresentacao_fala.mp4", "docs/vy/apresentacao_fala.srt"
 POST = "data/apresentacao_post.json"
 W, H = 1080, 1920
 
@@ -105,7 +106,7 @@ def _exemplo():
 
 
 def _telas(post, dur, pasta):
-    """Vídeo das telas do site com `dur` segundos: digitação, resultados e o 1º achado."""
+    """Vídeo das telas do site com `dur` segundos: digitação e resultados."""
     telas = []
     consulta = post["busca"]
     passos = [consulta[:k] for k in range(3, len(consulta) + 1, max(1, len(consulta) // 6))]
@@ -114,9 +115,8 @@ def _telas(post, dur, pasta):
     for k, parcial in enumerate(passos):
         artes.reels_busca(post, parcial, os.path.join(pasta, f"b{k}.jpg")); telas.append((f"b{k}.jpg", 0.16))
     artes.reels_busca(post, consulta, os.path.join(pasta, "res.jpg"), mostrar_resultados=True)
-    artes.reels_item(post, post["itens"][0], 1, os.path.join(pasta, "item.jpg"))
-    resto = max(1.0, dur - sum(d for _, d in telas))
-    telas += [("res.jpg", resto * 0.55), ("item.jpg", resto * 0.45)]
+    # só os resultados até a Vy voltar (a tela de achado dos Reels tem "Comenta LINK", que não vale aqui)
+    telas += [("res.jpg", max(1.0, dur - sum(d for _, d in telas)))]
     lista = os.path.join(pasta, "telas.txt")
     with open(lista, "w") as f:
         for n, d in telas:
@@ -204,18 +204,28 @@ def legenda_post(cfg):
         "", "#vydescontos #achadinhos #comparardepreços #comprasonline #economia"])
 
 
-def gerar(cfg, falso=False):
+def gerar(cfg, falso=False, nova=False):
     os.makedirs("docs/vy", exist_ok=True)
     post = _exemplo()
     print("Apresentação: exemplo de busca ->", post["busca"], f"({post['achados']} resultados)")
     tmp = tempfile.mkdtemp(prefix="apav")
-    av, srt = os.path.join(tmp, "avatar.mp4"), os.path.join(tmp, "legenda.srt")
+    av, srt = FALA, FALA_SRT  # a gravação da Vy fica guardada: ajuste visual depois não gasta crédito
     texto = vy.falado(" ".join(ROTEIRO))
     print("Apresentação: roteiro falado ->", texto)
+    assinatura = hashlib.sha1((texto + json.dumps(vy.estado().get("avatar_id")) + json.dumps(vy.estado().get("voice_id"))).encode()).hexdigest()[:12]
+    try:
+        antes = json.load(open(POST, encoding="utf-8")).get("fala")
+    except Exception:
+        antes = None
     if falso:
+        av, srt = os.path.join(tmp, "avatar.mp4"), os.path.join(tmp, "legenda.srt")
         subprocess.run([reels._ffmpeg(), "-y", "-loglevel", "error", "-f", "lavfi", "-i", "testsrc2=s=720x1280:d=31",
                         "-f", "lavfi", "-i", "sine=f=300:d=31", "-c:v", "libx264", "-c:a", "aac", "-shortest", av], check=True)
+    elif antes == assinatura and os.path.exists(av) and not nova:
+        print("Apresentação: reaproveitando a gravação da Vy (sem gastar crédito)")
     else:
+        if os.path.exists(srt):
+            os.remove(srt)
         vy.falar(texto, cfg, av, resolucao="1080p", legenda=srt)
     dur = vy._ffprobe_dur(reels._ffmpeg(), av)
     cues = []
@@ -228,7 +238,7 @@ def gerar(cfg, falso=False):
         print("Apresentação: legendas com tempo estimado")
         cues = _estimadas(dur)
     montar(av, cues, post, SAIDA, cfg)
-    json.dump({"tipo": "apresentacao", "video": SAIDA, "legenda": legenda_post(cfg), "gerado": datetime.now(BRT).isoformat(timespec="minutes"),
+    json.dump({"tipo": "apresentacao", "video": SAIDA, "fala": None if falso else assinatura, "legenda": legenda_post(cfg), "gerado": datetime.now(BRT).isoformat(timespec="minutes"),
                "publicado": False}, open(POST, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
     shutil.rmtree(tmp, ignore_errors=True)
     print("Apresentação pronta (não publicada):", SAIDA)

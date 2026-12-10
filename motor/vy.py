@@ -354,7 +354,7 @@ if __name__ == "__main__":
         vozes(cfg)
     elif acao == "apresentacao":
         import vy_apresentacao
-        vy_apresentacao.gerar(cfg, falso="--falso" in sys.argv)
+        vy_apresentacao.gerar(cfg, falso="--falso" in sys.argv, nova="--nova" in sys.argv)
     elif acao in ("roteiro", "teste"):
         post = _post_de_hoje(cfg, dia)
         if not post:
