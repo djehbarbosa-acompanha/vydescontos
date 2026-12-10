@@ -12,7 +12,7 @@ LOJAS4 = "Shopee · Mercado Livre · Magalu · Amazon"
 
 def _achar(padroes):
     for p in padroes:
-        achou = sorted(glob.glob(p))
+        achou = sorted(glob.glob(p, recursive=True))  # sem recursive o "**" não desce em /opentype/inter/
         if achou:
             return achou[0]
     return None
@@ -21,20 +21,50 @@ def _achar(padroes):
 # Inter/JetBrains Mono no GitHub Actions (apt fonts-inter fonts-jetbrains-mono); Segoe/Consolas no Windows; DejaVu de reserva
 FONTES = {
     "x": _achar(["/usr/share/fonts/**/Inter-ExtraBold.*", "/usr/share/fonts/**/Inter*Bold*.otf", "C:/Windows/Fonts/seguibl.ttf",
-                 "C:/Windows/Fonts/segoeuib.ttf", "/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf"]),
-    "b": _achar(["/usr/share/fonts/**/Inter-Bold.*", "/usr/share/fonts/**/Inter*Bold*.otf", "C:/Windows/Fonts/segoeuib.ttf",
+                 "C:/Windows/Fonts/segoeuib.ttf", "/usr/share/fonts/**/InterVariable.ttf",
                  "/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf"]),
+    "b": _achar(["/usr/share/fonts/**/Inter-Bold.*", "/usr/share/fonts/**/Inter*Bold*.otf", "C:/Windows/Fonts/segoeuib.ttf",
+                 "/usr/share/fonts/**/InterVariable.ttf", "/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf"]),
     "r": _achar(["/usr/share/fonts/**/Inter-Medium.*", "/usr/share/fonts/**/Inter-Regular.*", "C:/Windows/Fonts/segoeui.ttf",
-                 "/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf"]),
+                 "/usr/share/fonts/**/InterVariable.ttf", "/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf"]),
     "m": _achar(["/usr/share/fonts/**/JetBrainsMono-Bold.ttf", "C:/Windows/Fonts/consolab.ttf",
                  "/usr/share/fonts/truetype/dejavu/DejaVuSansMono-Bold.ttf"]),
 }
 
+PESO = {"x": 800, "b": 700, "r": 500}
+
+
 def f(tipo, tam):
     try:
-        return ImageFont.truetype(FONTES[tipo], tam)
+        fonte = ImageFont.truetype(FONTES[tipo], tam)
     except Exception:
         return ImageFont.load_default()
+    if "Variable" in (FONTES[tipo] or "") and tipo in PESO:  # Inter variável (alguns Ubuntu só trazem essa)
+        try:
+            fonte.set_variation_by_axes([PESO[tipo]])
+        except Exception:
+            pass
+    return fonte
+
+
+def caber(txt, tipo, tam, largura=None):
+    """Fonte do maior tamanho (até `tam`) em que o texto cabe numa linha."""
+    largura = largura or (W - 2 * X)
+    medir = ImageDraw.Draw(Image.new("RGB", (1, 1)))
+    fonte = f(tipo, tam)
+    while tam > 20 and medir.textlength(txt, font=fonte) > largura:
+        tam -= 2; fonte = f(tipo, tam)
+    return fonte
+
+
+def linha(d, xy, txt, tipo, tam, cor, largura=None, anchor="ls"):
+    """Uma linha de texto que nunca passa da margem: diminui a fonte até caber."""
+    largura = largura or (W - 2 * X)
+    fonte = f(tipo, tam)
+    while tam > 20 and d.textlength(txt, font=fonte) > largura:
+        tam -= 2; fonte = f(tipo, tam)
+    d.text(xy, txt, font=fonte, fill=cor, anchor=anchor)
+    return fonte
 
 
 def brl(v):
@@ -118,7 +148,7 @@ def pe(im, extra=None):
     im.paste(_grad(180, 6), (X, h - 110))
     d.text((W - X, h - 92), "@vydescontos", font=f("m", 26), fill=MU, anchor="rs")
     if extra:
-        d.text((X, h - 150), extra, font=f("b", 32), fill=TX, anchor="ls")
+        linha(d, (X, h - 150), extra, "b", 32, TX)
 
 
 def pilula(im, xy, txt, cor=C1, tam=28):
@@ -177,7 +207,7 @@ def capa(post, caminho):
     pilula(im, (X, 250), post["rotulo"])
     y = bloco(d, post["titulo"], (X, 360), f("x", 92), TX, W - 2 * X, 1.08, 4)
     im.paste(_grad(140, 8), (X, y + 40))
-    d.text((X, y + 130), f"Preços de hoje ({post['data']}) · arraste →", font=f("r", 38), fill=MU, anchor="ls")
+    linha(d, (X, y + 130), f"Preços de hoje ({post['data']}) · arraste →", "r", 38, MU)
     # miniaturas dos 3 primeiros
     lado, gap = 250, 30; x0 = X; y0 = H - 140 - lado - 30
     for it in post["itens"][:3]:
@@ -217,7 +247,7 @@ def capa_comparacao(post, caminho):
     y = bloco(d, post["titulo"], (X, 330), f("x", 84 if lojas else 76), TX, W - 2 * X, 1.08, 3)
     im.paste(_grad(140, 8), (X, y + 30))
     sub = "O mais barato bem avaliado de cada uma" if lojas else "Todos com nota 4,6+. Qual vale mais?"
-    d.text((X, y + 100), f"{sub} · {post['data']}", font=f("r", 34), fill=MU, anchor="ls")
+    linha(d, (X, y + 100), f"{sub} · {post['data']}", "r", 34, MU)
     yy = y + 150; alt = 150
     barato = min(it["p"] for it in post["itens"])
     for it in post["itens"]:
@@ -397,7 +427,7 @@ def reels_gancho(post, caminho):
     d.text((X, 620), "PROCUREI", font=f("m", 44), fill=C1, anchor="ls")
     y = bloco(d, f"{post['termo']} até R$ {post['teto']}", (X, 700), f("x", 118), TX, W - 2 * X, 1.04, 4)
     y = bloco(d, "nas 4 lojas", (X, y + 10), f("x", 80), MU, W - 2 * X)
-    texto_grad(im, (X, y + 90), "e achei isso ↓", f("x", 96), anchor="ls")
+    texto_grad(im, (X, y + 90), "e achei isso ↓", caber("e achei isso ↓", "x", 96), anchor="ls")
     # o preço aparece já no 1º segundo (quem vê o preço fica para ver o resto)
     menor = min(it["p"] for it in post["itens"])
     d.rounded_rectangle([X, y + 170, W - X, y + 330], 36, fill=S1, outline=C2, width=4)
@@ -409,7 +439,7 @@ def reels_gancho(post, caminho):
 def reels_busca(post, digitado, caminho, mostrar_resultados=False):
     im = fundo(HS); d = ImageDraw.Draw(im); topo(im)
     d.text((X, 300), "Buscando em", font=f("r", 40), fill=MU, anchor="ls")
-    d.text((X, 360), LOJAS4, font=f("b", 40), fill=TX, anchor="ls")
+    linha(d, (X, 360), LOJAS4, "b", 40, TX)
     tela_busca(im, (X - 20, 420, W - X + 20, 1500 if mostrar_resultados else 700), digitado + ("" if mostrar_resultados else "|"),
                post["itens"] if mostrar_resultados else [], post.get("achados") if mostrar_resultados else None)
     pe(im); im.save(caminho, "JPEG", quality=90)
@@ -421,15 +451,15 @@ def reels_item(post, it, k, caminho):
     painel_foto(im, it, (X, 300, W - X, 1100))
     y = bloco(d, it["t"], (X, 1160), f("b", 48), TX, W - 2 * X, 1.18, 2)
     preco_bloco(im, it, X, y + 110, 112)
-    d.text((X, HS - 330), "Salva o vídeo · Comenta LINK", font=f("b", 40), fill=TX, anchor="ls")
+    linha(d, (X, HS - 330), "Salva o vídeo · Comenta LINK", "b", 40, TX)
     pe(im); im.save(caminho, "JPEG", quality=90)
 
 
 def reels_fim(caminho):
     im = fundo(HS); d = ImageDraw.Draw(im); topo(im)
     y = bloco(d, "Busca o seu", (X, 700), f("x", 130), TX, W - 2 * X, 1.04)
-    texto_grad(im, (X, y + 100), "no link da bio", f("x", 120), anchor="ls")
+    texto_grad(im, (X, y + 100), "no link da bio", caber("no link da bio", "x", 120), anchor="ls")
     bloco(d, "Diga o que procura e o valor: eu comparo Shopee, Mercado Livre, Magalu e Amazon.", (X, y + 220),
           f("r", 44), MU, W - 2 * X, 1.4)
-    d.text((X, HS - 330), "Manda pra quem vive comprando online", font=f("b", 44), fill=TX, anchor="ls")
+    linha(d, (X, HS - 330), "Manda pra quem vive comprando online", "b", 44, TX)
     pe(im); im.save(caminho, "JPEG", quality=90)

@@ -34,6 +34,30 @@ def _palavras(t):
     return [w for w in re.findall(r"[a-z]+", _norm(t)) if len(w) > 2 and w not in LIGA]
 
 
+LIGACAO = {"de", "da", "do"}
+
+
+def termo_de(titulo):
+    """As 2 primeiras palavras que dizem o que é o produto, do jeito que se fala:
+    "Kit 2 Cortina De Luz…" -> "cortina de luz"; "Jogo De Lençol…" -> "jogo de lençol".
+    Devolve (chave sem acento p/ agrupar, texto com acento p/ mostrar)."""
+    out, chave = [], []
+    for w in re.findall(r"[^\W\d_]+", (titulo or "").lower()):
+        n = _norm(w)
+        if n in LIGACAO and len(chave) == 1:
+            out.append(w); continue
+        if len(n) <= 2 or n in LIGA:
+            if chave:
+                break  # palavra solta no meio ("cortina 2 m luz"): para aqui
+            continue
+        out.append(w); chave.append(n)
+        if len(chave) == 2:
+            break
+    while out and _norm(out[-1]) in LIGACAO:
+        out.pop()
+    return (" ".join(chave), " ".join(out)) if len(chave) == 2 else (None, None)
+
+
 def top_shopee(paginas=2):
     """Lista oficial de mais vendidos da Shopee (programa de afiliados). Falhou = lista vazia."""
     import shopee
@@ -105,19 +129,21 @@ def calcular(por_id, hist, termos_conhecidos, hoje, bloqueio=None):
     vel_por = dict(rapidos)
 
     # termos em alta: as 2 primeiras palavras do título dizem o que é o produto ("fone bluetooth", "air fryer")
-    pontos = Counter()
+    pontos, jeito = Counter(), defaultdict(Counter)
     for pid in ids:
-        ws = _palavras(por_id[pid].get("titulo"))[:2]
-        if len(ws) == 2:
-            pontos[" ".join(ws)] += 1 + min(vel_por.get(pid, 0) / 50, 5)
+        chave, texto = termo_de(por_id[pid].get("titulo"))
+        if chave:
+            pontos[chave] += 1 + min(vel_por.get(pid, 0) / 50, 5)
+            jeito[chave][texto] += 1
     conhecidos = {_norm(t) for t in termos_conhecidos}
     termos, primeiras = [], set()
     for t, p in pontos.most_common(40):  # um por assunto ("nivea creme" e "nivea locao" contam como um)
         if p >= 2 and t.split()[0] not in primeiras:
-            primeiras.add(t.split()[0]); termos.append({"termo": t, "pontos": round(p, 1)})
+            primeiras.add(t.split()[0])
+            termos.append({"termo": jeito[t].most_common(1)[0][0], "pontos": round(p, 1)})  # com acento e "de"
     import filtro
-    novos = [t["termo"] for t in termos if t["termo"] not in conhecidos
-             and not any(t["termo"] in c or c in t["termo"] for c in conhecidos)
+    novos = [t["termo"] for t in termos if _norm(t["termo"]) not in conhecidos
+             and not any(_norm(t["termo"]) in c or c in _norm(t["termo"]) for c in conhecidos)
              and filtro.filtrar([{"titulo": t["termo"], "loja": "x"}], bloqueio)]
     saida = {"data": hoje, "produtos": [{"id": pid, "por_dia": round(vel_por.get(pid, 0), 1)} for pid in ids],
              "termos": termos[:15], "novos_termos": novos[:MAX_NOVOS],

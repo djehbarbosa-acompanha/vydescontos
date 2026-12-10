@@ -12,7 +12,7 @@ Uso (no GitHub Actions, workflow "Vy (HeyGen)", ou local com a chave exportada):
   python motor/vy.py teste     -> monta o Reels de hoje com a Vy em docs/vy/teste.mp4 (não publica)
   python motor/vy.py roteiro   -> só mostra o roteiro de hoje (sem chave)
 """
-import json, os, shutil, subprocess, sys, tempfile, time, urllib.error, urllib.parse, urllib.request
+import json, os, re, shutil, subprocess, sys, tempfile, time, urllib.error, urllib.parse, urllib.request
 from datetime import datetime, timedelta, timezone
 sys.path.insert(0, os.path.dirname(__file__))
 
@@ -104,7 +104,13 @@ def roteiro(post):
               f"Separei mais {len(itens) - 1} opções boas aqui." if len(itens) > 1 else "",
               "Eu sou a Vy, assistente virtual do Vydescontos.",
               "Busca o seu no link da bio!"]
-    return " ".join(p for p in partes if p)
+    return falado(" ".join(p for p in partes if p))
+
+
+def falado(texto):
+    """Como a voz deve pronunciar (a tela continua escrita "Vydescontos" e "Vy"): "Videscontos" e "Vi"."""
+    texto = re.sub(r"\bVydescontos\b", "Videscontos", texto, flags=re.I)
+    return re.sub(r"\bVy\b", "Vi", texto)
 
 
 # ---------------- setup: avatar e voz ----------------
