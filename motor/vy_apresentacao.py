@@ -242,3 +242,23 @@ def gerar(cfg, falso=False, nova=False):
                "publicado": False}, open(POST, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
     shutil.rmtree(tmp, ignore_errors=True)
     print("Apresentação pronta (não publicada):", SAIDA)
+
+
+def publicar():
+    """Publica o vídeo já gerado como Reels (só quando a Djeh pede: ação "publicar_apresentacao" do workflow).
+    Fixar no topo do perfil é pelo app (a API não fixa)."""
+    import ig, social
+    reg = json.load(open(POST, encoding="utf-8"))
+    if reg.get("publicado"):
+        print("Apresentação já publicada:", reg.get("link") or reg.get("media_id")); return
+    c = ig.post(f"{ig.conta()}/media", media_type="REELS", video_url=social.url_publica(reg["video"]),
+                share_to_feed="true", caption=reg["legenda"])["id"]
+    social._aguardar(c)
+    mid = ig.post(f"{ig.conta()}/media_publish", creation_id=c)["id"]
+    try:
+        link = ig.get(mid, fields="permalink").get("permalink")
+    except Exception:
+        link = None
+    reg.update(publicado=True, media_id=mid, link=link, publicado_em=datetime.now(BRT).isoformat(timespec="minutes"))
+    json.dump(reg, open(POST, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
+    print("Apresentação publicada:", mid, link or "")

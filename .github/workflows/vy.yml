@@ -4,9 +4,9 @@ on:
   workflow_dispatch:
     inputs:
       acao:
-        description: "criar = cria a Vy · vozes = escolhe a voz · teste = Reels de hoje com a Vy (não publica) · apresentacao = vídeo da Vy explicando o site (não publica)"
+        description: "criar = cria a Vy · vozes = escolhe a voz · teste = Reels de hoje com a Vy (não publica) · apresentacao = vídeo da Vy explicando o site (não publica) · publicar_apresentacao = publica esse vídeo no Instagram"
         type: choice
-        options: [criar, vozes, teste, apresentacao]
+        options: [criar, vozes, teste, apresentacao, publicar_apresentacao]
         default: teste
 concurrency: { group: vydescontos, cancel-in-progress: false }
 permissions:
@@ -16,6 +16,8 @@ jobs:
     runs-on: ubuntu-latest
     env:
       HEYGEN_API_KEY: ${{ secrets.HEYGEN_API_KEY }}
+      IG_TOKEN: ${{ secrets.IG_TOKEN }}
+      IG_USER_ID: ${{ secrets.IG_USER_ID }}
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
