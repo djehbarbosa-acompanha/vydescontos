@@ -30,6 +30,8 @@ motor/                  Python 3.12, roda no GitHub Actions (só depende de pill
   artes.py              artes do Instagram (visual do site: escuro, ciano→verde), feed 1080x1350 e vertical 1080x1920
   reels.py              Reels "Procurei X até R$ Y" (12h) → docs/reels/ + data/reels_post.json
   jingle.py             música própria do Reels (sintetizada, presa às trocas de tela)
+  vy.py                 Vy, assistente virtual (IA) que narra o Reels (HeyGen API v3, Secret HEYGEN_API_KEY): bolha no canto + voz;
+                        sem chave/avatar ou com erro sai o Reels normal. Setup pelo workflow "Vy (HeyGen)" (criar, vozes, teste) → data/vy.json
   ig_post.py            carrossel temático ou educativo (19h) → docs/ig/AAAA-MM-DD/ + data/carrossel_post.json
   educativos.json       conteúdo dos educativos (terça e sexta)
   stories.py            stories: 9h/13h publicados pela API (docs/stories/, "publicar" depois do push); 21h e pedidos "busca …" → Telegram da Djeh
@@ -108,6 +110,7 @@ Objetivo: levar gente ao site e fazer clicar numa oferta (métrica = cliques, n�
   "🔎 Procure qualquer coisa no link da bio" · aviso · até 5 hashtags. Alcance: salvar e enviar pesam mais que curtir.
 - **Medição:** Shopee com subIds `instagram` + post (ex.: `car20261207`); links do site com `utm_*`; cliques em "Ver na loja" no Worker
   (`/clique`, relatório em `/cliques?dias=30`, precisa do KV `CLIQUES`, ver `worker/LEIAME.md`). ML: etiqueta própria ainda não criada.
+- **Vy (IA):** sempre se apresenta como IA (selo na tela + linha na legenda), nunca dá depoimento ("comprei/usei"); só fala preço, nota e loja do catálogo.
 - Testar sem publicar: `python motor/previa_ig.py --feed-dia 2026-12-07` (no Windows: `pip install pillow imageio-ffmpeg`).
 
 ## Lotes semanais (segunda de manhã)

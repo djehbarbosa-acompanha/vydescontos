@@ -611,6 +611,7 @@
     "direct_busca": "Não era isso? Busca aqui que eu comparo nas lojas:",
     "aviso": "Link de afiliado: posso receber comissão, sem custo a mais para você. Preço do momento da publicação; pode mudar na loja.",
     "jingle": "alegre",
+    "vy": {"ativo": true, "dias": [0, 1, 2, 3, 4, 5, 6], "velocidade": 1.05, "volume_jingle": 0.22},
     "formatos_sem_tema": [
       "educativo",
       "comparacao",

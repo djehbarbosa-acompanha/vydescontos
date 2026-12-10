@@ -19,6 +19,7 @@ jobs:
       IG_USER_ID: ${{ secrets.IG_USER_ID }}
       PINTEREST_TOKEN: ${{ secrets.PINTEREST_TOKEN }}
       PINTEREST_BOARD: ${{ secrets.PINTEREST_BOARD }}
+      HEYGEN_API_KEY: ${{ secrets.HEYGEN_API_KEY }}
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5

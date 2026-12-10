@@ -88,8 +88,14 @@ def gerar(cfg, dia):
         print("Reels: nenhuma busca com 3 achados hoje."); return None
     saida = f"docs/reels/{dia.isoformat()}.mp4"
     video(post, saida, insta.estrategia(cfg).get("jingle"))
+    import vy  # Vy, a assistente virtual (IA), narra o Reels; sem HeyGen ou com erro, fica o vídeo normal
+    com_vy = vy.aplicar(post, saida, cfg, dia)
+    legenda = insta.legenda(cfg, post)
+    if com_vy:
+        legenda = legenda.replace("\n\n#", "\n\n🤖 Narração da Vy, a assistente virtual (IA) do Vydescontos.\n\n#", 1) \
+            if "\n\n#" in legenda else legenda + "\n\n🤖 Narração da Vy, a assistente virtual (IA) do Vydescontos."
     reg = insta.registro(post); reg.update({"termo": post["termo"], "data_post": dia.isoformat(),
-                                             "legenda": insta.legenda(cfg, post), "video": saida})
+                                             "legenda": legenda, "video": saida, "vy": com_vy})
     json.dump(reg, open(POST, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
     for f in os.listdir("docs/reels"):
         if f < f"{(dia - timedelta(days=3)).isoformat()}":
