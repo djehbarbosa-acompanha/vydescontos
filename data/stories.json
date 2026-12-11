@@ -126,20 +126,7 @@
    "shopee-8514428979"
   ]
  },
- "pendentes": [
-  {
-   "arq": "docs/stories/2026-12-11/09h-1-oferta.jpg",
-   "slot": "09",
-   "slug": "st20261211091",
-   "legenda": "Figurinha de LINK:\nhttps://vydescontos.com.br/busca.html?q=body%20splash%20at%C3%A9%2030&utm_source=instagram&utm_medium=story&utm_campaign=st20261211091"
-  },
-  {
-   "arq": "docs/stories/2026-12-11/09h-2-oferta.jpg",
-   "slot": "09",
-   "slug": "st20261211092",
-   "legenda": "Figurinha de LINK:\nhttps://vydescontos.com.br/busca.html?q=kit%20presente%20at%C3%A9%2030&utm_source=instagram&utm_medium=story&utm_campaign=st20261211092"
-  }
- ],
+ "pendentes": [],
  "publicados": {
   "st20261206091": "17983356290917800",
   "st20261206092": "18232844761334489",
@@ -157,6 +144,8 @@
   "st20261209132": "18027044132770455",
   "st20261210091": "18131661200513480",
   "st20261210092": "17884693908543718",
-  "st20261210133": "18357252433271868"
+  "st20261210133": "18357252433271868",
+  "st20261211091": "18021918317958443",
+  "st20261211092": "18376552444246088"
  }
 }
