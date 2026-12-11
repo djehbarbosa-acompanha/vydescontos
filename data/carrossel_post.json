@@ -1,19 +1,56 @@
 {
- "tipo": "educativo",
- "slug": "edu20261210",
+ "tipo": "carrossel",
+ "slug": "car20261211",
  "tema": "campanha",
  "termo": null,
- "ofertas": [],
- "link_busca": "https://vydescontos.com.br/busca.html?utm_source=instagram&utm_medium=direct&utm_campaign=edu20261210",
- "data_post": "2026-12-10",
- "legenda": "Deixa o comparador de preços a um toque, como se fosse app. Leva 10 segundos 👇\n\nAntes de comprar, abre o Vydescontos e compara: Shopee, Mercado Livre, Magalu e Amazon numa busca só.\n\n📌 Salva pra consultar antes de comprar\n📤 Manda pra quem vive comprando online\n🔎 Procure qualquer coisa no link da bio\n\n#vydescontos #achadinhos #ofertas #dicasdecompras #economia",
- "slides": [
-  "docs/ig/2026-12-10/01.jpg",
-  "docs/ig/2026-12-10/02.jpg",
-  "docs/ig/2026-12-10/03.jpg",
-  "docs/ig/2026-12-10/04.jpg",
-  "docs/ig/2026-12-10/05.jpg",
-  "docs/ig/2026-12-10/06-buscador.jpg"
+ "ofertas": [
+  {
+   "id": "shopee-21798200941",
+   "titulo": "Fone P47 Headphone Sem Fio Estéreo Redução de Ruídos Bluetooth 5.0 Uni",
+   "preco": 18.68,
+   "loja": "Shopee",
+   "link": "https://s.shopee.com.br/80EtH0T7Zm"
+  },
+  {
+   "id": "shopee-22693960720",
+   "titulo": "Bluetooth Sem fio Fone de ouvido Ergonômico TWS Suporte Orelha Pendura",
+   "preco": 25.3,
+   "loja": "Shopee",
+   "link": "https://s.shopee.com.br/2LaWWaoh4l"
+  },
+  {
+   "id": "shopee-23794382435",
+   "titulo": "Caixa Presente Rígida Dobrável Magnético Fita de Cetim, Kit 1 /3 Unida",
+   "preco": 27.9,
+   "loja": "Shopee",
+   "link": "https://s.shopee.com.br/3qPMPetIIN"
+  },
+  {
+   "id": "shopee-58252076983",
+   "titulo": "Y10 Motocicleta Sem Fio Bluetooth 5.3 Fone de Ouvido Capacete Kit de C",
+   "preco": 35.5,
+   "loja": "Shopee",
+   "link": "https://s.shopee.com.br/3VmTujkFiK"
+  },
+  {
+   "id": "shopee-58216407854",
+   "titulo": "X55 Fones De Ouvido TWS Sleep Sem Fio Bluetooth Display Led HIFI Som E",
+   "preco": 25.88,
+   "loja": "Shopee",
+   "link": "https://s.shopee.com.br/W8sLDvfna"
+  }
  ],
- "nome": "tela-inicial"
+ "link_busca": "https://vydescontos.com.br/busca.html?q=kit%20presente%20at%C3%A9%2050&utm_source=instagram&utm_medium=direct&utm_campaign=car20261211",
+ "data_post": "2026-12-11",
+ "legenda": "12.12: separei 5 ofertas até R$ 50 que passaram no meu filtro 👇\nAchados de 12.12 baratos e bem avaliados na Shopee, Mercado Livre e Magalu.\n\n1. Fone P47 Headphone Sem Fio Estéreo Redução de… – R$ 18,68 (46% OFF)\n2. Bluetooth Sem fio Fone de ouvido Ergonômico TWS… – R$ 25,30 (68% OFF)\n3. Caixa Presente Rígida Dobrável Magnético Fita… – R$ 27,90 (63% OFF)\n4. Y10 Motocicleta Sem Fio Bluetooth 5.3 Fone de… – R$ 35,50 (65% OFF)\n5. X55 Fones De Ouvido TWS Sleep Sem Fio Bluetooth… – R$ 25,88 (56% OFF)\n\n📌 Salva pra consultar antes de comprar\n📤 Manda pra quem vive comprando online\n💬 Comenta LINK que eu te mando os links no direct (ou COMPARA + produto)\n🔎 Procure qualquer coisa no link da bio\n\nLink de afiliado: posso receber comissão, sem custo a mais para você. Preço do momento da publicação; pode mudar na loja.\n\n#vydescontos #achadinhos #ofertas #1212 #1212shopee",
+ "slides": [
+  "docs/ig/2026-12-11/01-capa.jpg",
+  "docs/ig/2026-12-11/02-produto.jpg",
+  "docs/ig/2026-12-11/03-produto.jpg",
+  "docs/ig/2026-12-11/04-produto.jpg",
+  "docs/ig/2026-12-11/05-produto.jpg",
+  "docs/ig/2026-12-11/06-produto.jpg",
+  "docs/ig/2026-12-11/07-buscador.jpg"
+ ],
+ "nome": null
 }
