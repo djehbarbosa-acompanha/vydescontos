@@ -105,6 +105,10 @@ select{background:var(--s1);border:1px solid var(--bd2);color:var(--tx);border-r
 .lojas a{flex:1 1 160px;display:flex;justify-content:space-between;align-items:center;gap:8px;background:var(--s2);border:1px solid var(--bd2);border-radius:12px;padding:11px 14px;font-weight:700;font-size:14px}
 .lojas a:hover{border-color:var(--c1)}.lojas a span{color:var(--mu);font-weight:500;font-size:12px}
 .mais{display:block;margin:22px auto 0;background:var(--s1);border:1px solid var(--bd2);border-radius:12px;padding:12px 22px;font-weight:700}
+/* achados: o que aparece antes de qualquer busca (quem chega pelo anúncio ou pela bio) */
+.ach{margin-top:26px}.ach h2{margin:0;font-size:22px;letter-spacing:-.4px}.ach p{margin:6px 0 0;color:var(--mu);font-size:13.5px}
+.ach .cats{display:flex;gap:8px;overflow-x:auto;margin-top:14px;padding-bottom:4px;scrollbar-width:none}.ach .cats::-webkit-scrollbar{display:none}
+@media(max-width:560px){.ach{margin-top:18px}.ach h2{font-size:19px}body:not(.busca) .hero .sub{display:none}body:not(.busca) .hero .wrap{padding:22px 14px 16px}body:not(.busca) h1{font-size:26px}body:not(.busca) .ex button:nth-child(n+5){display:none}}
 footer{border-top:1px solid var(--bd);margin-top:50px;padding:26px 0 40px;color:var(--mu);font-size:12px;line-height:1.7}
 @media(max-width:900px){.best{grid-template-columns:1fr}.cmp .ls{grid-template-columns:1fr 1fr}}
 @media(max-width:560px){.best{gap:10px}.bx{border-radius:16px}.bx .rot{padding:8px 12px;font-size:13px}.bx .corpo{padding:10px 12px;gap:12px}.bx img{width:76px;height:76px}.bx .vl{font-size:22px}.bx .t2{font-size:12.5px;margin-bottom:3px}.bx .bt{display:none}.bx .rot:after{content:"Ver →";margin-left:auto;font-size:12px}.cmp{padding:12px}.cmp a{min-height:0}}
@@ -313,17 +317,65 @@ function aoVivo(q,e){
     const fl=FL;buscar(q);FL=fl&&R.some(x=>x.l===fl)?fl:null;render(e);
   }).catch(()=>{if(vez!==VEZ)return;STATUS="";const s=document.getElementById("st");if(s)s.textContent=""});
 }
+
+// ===== Achados do dia: vitrine que aparece antes da busca =====
+// Produto que chama atenção: marca conhecida, desconto real (25–70%, ou mais só com histórico), nota ≥4,7, muita venda, R$ 19–300.
+// Nada de item "chato" (fusível, fita, refil…) nem acessório. Mistura categorias e lojas.
+const MARCAS=/\b(mondial|britania|philco|electrolux|oster|arno|walita|philips|tramontina|wap|black ?decker|jbl|xiaomi|redmi|samsung|motorola|lenovo|multilaser|positivo|roku|alexa|echo|kindle|apple|lupo|boticario|natura|nivea|la roche|cerave|eudora|avon|kokeshi|celimax|principia|vult|ruby rose|taiff|gama|lizze|kappa|nike|adidas|olympikus|mizuno|havaianas|puma|fila|lego|hot wheels|barbie|mattel|hasbro|stanley|tupperware|dark lab|growth|max titanium|integralmedica|insider|hering|vitafor|dove|loreal|pantene|siege|wella|truss|baseus|ugreen|anker|edifier|qcy|haylou|amazfit)\b/;
+const CHATO=/\b(fusive(l|is)?|fitas?|ganchos?|parafusos?|areia|racao|cera|refil|etiquetas?|adesivos?|abracadeiras?|lixas?|pilhas?|extensao|tomadas?|pregos?|buchas?|cola|grampos?|elasticos?|sacos?|sacolas?|embalage(m|ns)|lencol|lencois|fronhas?|cuecas?|calcinhas?|meias?|sutias?|papel|guardanapos?|descartave(l|is)|umedecid[oa]s?|fraldas?|absorventes?)\b/;
+const CATP={tech:.9,beleza:.8,presentes:.7,casa:.6,moda:.5,saude:.4,infantil:.4,pet:.1};
+const TIPOS=[[/air ?fryer|fritadeira/,"airfryer"],[/reborn|boneca/,"boneca"],[/whey|hipercalorico|creatina/,"suplemento"],[/fone|headphone|earbud/,"fone"],[/secador|escova secadora|chapinha|prancha/,"cabelo"],[/power ?bank|carregador portatil/,"powerbank"],[/parafusadeira|furadeira/,"ferramenta"],[/natal|pisca|arvore/,"natal"],[/t-?shirt|camisetas?|camisas?/,"camiseta"]];
+const LIM_LOJA={"Mercado Livre":5,"Magalu":3};
+function achados(n){
+  const c=[];
+  for(const it of CAT.itens){
+    if(!["Shopee","Mercado Livre","Magalu"].includes(it.l))continue;
+    const p=it.p||0,d=it.d||0,t=norm(it.t);
+    if(p<19||p>300||(it.n||0)<4.7)continue;
+    if(!((it.v||0)>=1000||(it.l==="Magalu"&&!it.v)))continue;
+    if(!((d>=25&&d<=70)||(d>70&&it.h>=14&&it.m&&p<=it.m)))continue;
+    if(CHATO.test(t)||ACC_INI.test(t)||REPLICA.test(t))continue;
+    c.push([q100(it)+(MARCAS.test(t)?1:0)+(CATP[it.c]||0)+(p>=40&&p<=200?.4:0)+(it.l!=="Shopee"?.6:0),it]);
+  }
+  c.sort((a,b)=>b[0]-a[0]);
+  const out=[],porCat={},porLoja={},tipos=new Set();
+  for(const[,it]of c){
+    const nt=norm(it.t),gr=TIPOS.find(([re])=>re.test(nt));
+    const tipo=gr?gr[1]:(it._w||[]).find(w=>w.length>3)||it.i;
+    if(tipos.has(tipo)||(porCat[it.c]||0)>=3)continue;
+    if(LIM_LOJA[it.l]!=null&&(porLoja[it.l]||0)>=LIM_LOJA[it.l]*Math.ceil(out.length/12+.01))continue;
+    tipos.add(tipo);porCat[it.c]=(porCat[it.c]||0)+1;porLoja[it.l]=(porLoja[it.l]||0)+1;out.push(it);
+    if(out.length>=n)break;
+  }
+  return out}
+const CATS=[["🎄 Natal até 100","presente de natal até 100"],["🍟 Air fryer","air fryer"],["🎧 Fone bluetooth","fone bluetooth"],["💄 Beleza","kit skincare"],["💪 Suplementos","creatina"],["⌚ Smartwatch","smartwatch"],["👟 Tênis","tênis"],["🏠 Casa","organizador"]];
+// título da vitrine conforme a data (horário de Brasília)
+function titAchados(){const d=new Date(Date.now()-3*3600e3),m=d.getUTCMonth()+1,dia=d.getUTCDate();
+  if(m===12&&dia===12)return"🔥 HOJE É 12.12: os achados que valem a pena";
+  if(m===12&&dia>=13&&dia<=24)return"🎄 Achados de Natal que valem a pena";
+  if(m===11&&dia>=23&&dia<=30)return"🖤 Black Friday: achados que valem a pena";
+  return"🔥 Achados de hoje que valem a pena"}
+function vitrine(){
+  document.body.classList.remove("busca");ULT="";
+  const l=achados(24);if(!l.length){$("#area").innerHTML="";return}
+  $("#area").innerHTML=`<section class="ach"><h2>${titAchados()}</h2><p>Desconto real, nota alta e muita gente comprando. Toque para ver na loja ou procure o que você quer lá em cima.</p>
+<div class="cats" id="cats">${CATS.map(([r,q])=>`<button class="chip" data-q="${esc(q)}">${r}</button>`).join("")}</div>
+<div class="grid" id="g">${l.slice(0,12).map(card).join("")}</div>${l.length>12?`<button class="mais" id="mais">Ver mais achados</button>`:""}</section>`;
+  $("#cats").onclick=ev=>{const b=ev.target.closest(".chip");if(!b)return;$("#q").value=b.dataset.q;executar(b.dataset.q)};
+  const m=$("#mais");if(m)m.onclick=()=>{$("#g").insertAdjacentHTML("beforeend",l.slice(12).map(card).join(""));m.remove()};
+}
 function executar(q){q=(q||"").trim();if(!CAT)return;
+  if(!q){const u=new URL(location.href);u.searchParams.delete("q");history.replaceState(null,"",u);vitrine();return}
   FL=null;let e=buscar(q);aoVivo(q,e);render(e);
   const u=new URL(location.href);if(q)u.searchParams.set("q",q);else u.searchParams.delete("q");history.replaceState(null,"",u);
   if(q)document.getElementById("area").scrollIntoView({behavior:"smooth",block:"start"})}
 $("#f").onsubmit=ev=>{ev.preventDefault();$("#q").blur();executar($("#q").value)};
-function exemplos(alta){const a=(alta||[]).slice(0,5);$("#ex").innerHTML=a.map(x=>`<button type="button" class="q">🔥 ${esc(x)}</button>`).join("")+EXEMPLOS.slice(0,8-a.length).map(x=>`<button type="button">${esc(x)}</button>`).join("")}
+function exemplos(alta){const a=(alta||[]).filter(x=>!CHATO.test(norm(x))).slice(0,3);$("#ex").innerHTML=a.map(x=>`<button type="button" class="q">🔥 ${esc(x)}</button>`).join("")+EXEMPLOS.slice(0,8-a.length).map(x=>`<button type="button">${esc(x)}</button>`).join("")}
 exemplos();
 $("#ex").onclick=ev=>{const b=ev.target.closest("button");if(!b)return;const t=b.textContent.replace(/^🔥\s*/,"");$("#q").value=t;executar(t)};
 fetch("/catalogo.json",{cache:"no-cache"}).then(r=>r.json()).then(d=>{CAT=d;idx();exemplos(d.alta);
   $("#info").innerHTML=`<span class="mono">${d.itens.length.toLocaleString("pt-BR")}</span> produtos de ${d.lojas.join(", ").replace(/, ([^,]*)$/," e $1")} · catálogo atualizado ${esc(d.gerado)}`;
-  const q=new URLSearchParams(location.search).get("q");if(q){$("#q").value=q;executar(q)}
+  const q=new URLSearchParams(location.search).get("q");if(q){$("#q").value=q;executar(q)}else vitrine()
 }).catch(()=>{$("#info").textContent="Não foi possível carregar o catálogo agora. Tente de novo em instantes."});
 </script>
 <script src="/clique.js" defer></script>

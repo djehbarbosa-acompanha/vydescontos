@@ -56,7 +56,7 @@ docs/                   site publicado
   index.html            vitrine (gerada — não editar à mão, editar vitrine.py)
   clique.js             conta cliques em "Ver na loja" (loja + origem UTM) no Worker → /cliques
   ig/, reels/           artes e vídeos do Instagram (precisam estar públicos para a API)
-  busca.html            buscador (estático, lê /catalogo.json)
+  busca.html            buscador (estático, lê /catalogo.json); sem busca mostra "Achados de hoje" (marca, desconto real, nota ≥4,7, ≥1000 vendas; título muda no 12.12/Natal/Black Friday)
   catalogo.json         gerado por catalogo.py: {data, gerado, lojas, itens:[{i,l,t,p,d,n,v,img,u,c,a?,m?,x?,h?}]}
   posts.html            artes de carrossel (?post=<nome>)
   logo.html, marca/     logo (gradiente ciano→verde)
@@ -97,7 +97,8 @@ Objetivo: levar gente ao site e fazer clicar numa oferta (métrica = cliques, n�
   Música: jingle próprio gerado por `motor/jingle.py` (variante em `instagram_estrategia.jingle`, padrão "alegre": pop dançante de 122 bpm,
   bumbo em todo tempo, palmas, acordes no contratempo; a batida entra com a digitação e um "plim" leve de 2 notas marca cada troca de tela). Nunca usar música de terceiros.
 - **Feed 19h (desde 05/12/2026):** seg casa · ter educativo · qua **Comparação** · qui educativo · sex **Preço caiu** · sáb educativo · dom mais vendidos.
-  Campanha troca só o tema dos carrosséis/Reels/stories; educativo, Comparação e Preço caiu continuam. Reels/stories desses dias usam `tema_apoio`.
+  Campanha troca só o tema dos carrosséis/Reels/stories; educativo, Comparação e Preço caiu continuam — exceto no `dia_forte` da campanha (ex.: 12/12), que vira carrossel da campanha com `gancho_dia_forte`.
+  `alta_ignorar`: termos do radar "em alta" sem apelo (fita, fusível, lençol…) que não viram Reels/stories. Reels/stories desses dias usam `tema_apoio`.
   - Comparação: mesma busca em cada loja (só se os preços forem parecidos, até 1,8x); sem itens de 2 lojas, "mesma busca, 3 escolhas"
     (mais barato · mais vendido · melhor nota). Nunca dizer que é o mesmo produto.
   - Preço caiu: preço de hoje = menor do nosso histórico, queda ≥15% e ≥14 dias de histórico; sem isso, vai carrossel do tema de apoio.

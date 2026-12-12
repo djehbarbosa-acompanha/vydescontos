@@ -67,15 +67,20 @@
       "fim": "2026-12-12",
       "chamada": "12.12: ofertas relâmpago",
       "palavras": [
-        "kit presente",
-        "maquiagem",
         "fone bluetooth",
-        "utilidades casa"
+        "smartwatch",
+        "perfume",
+        "maquiagem",
+        "kit skincare",
+        "kit presente"
       ],
       "faixa_max": 150,
       "frase": "12.12",
       "busca": "kit presente",
       "gancho": "12.12: separei {n} ofertas até R$ {teto} que passaram no meu filtro 👇",
+      "dia_forte": "2026-12-12",
+      "gancho_dia_forte": "HOJE É 12.12 🔥 Último dia: separei {n} ofertas até R$ {teto} que passaram no meu filtro 👇",
+      "excluir": ["famosos", "brand collection", "importado", "inspirad"],
       "hashtags": [
         "#1212",
         "#1212shopee",
@@ -277,6 +282,7 @@
     "canal": "vydescontos"
   },
   "instagram_estrategia": {
+    "alta_ignorar": ["fita", "fusive", "gancho", "lencol", "parafuso", "abracadeira", "etiqueta", "refil", "adesivo"],
     "_leia": "Estratégia do Instagram (dez/2026): levar gente ao site. Código em motor/insta.py. Alcance: salvar e enviar pesam mais que curtir.",
     "bio": "Diga o que procura e o valor: eu comparo Shopee, Mercado Livre, Magalu e Amazon 👇",
     "link_bio": "https://vydescontos.com.br/busca.html?utm_source=instagram&utm_medium=bio&utm_campaign=bio",
@@ -333,6 +339,11 @@
       "alcool",
       "replica",
       "inspired",
+      "inspirad",
+      "brand collection",
+      "famosos",
+      "perfumes importados",
+      "perfume importado",
       "inspirado",
       "1a linha",
       "primeira linha",

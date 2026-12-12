@@ -55,7 +55,7 @@ def termos_em_alta(itens, e, tema=None, minimo=3):
     pool = _pool(itens, e, tema) if tema else [it for it in itens if elegivel(it, e)]
     out = []
     for t in ALTA:
-        if t and not _evitar({"t": t}, e) and len([it for it in buscar(pool, t) if principal(it, t)]) >= minimo:
+        if t and not _evitar({"t": t}, e) and not any(norm(x) in norm(t) for x in e.get("alta_ignorar", [])) and len([it for it in buscar(pool, t) if principal(it, t)]) >= minimo:
             out.append(t)
     return out
 
@@ -167,10 +167,11 @@ def tema_do_dia(cfg, dia, apoio=False):
     e = estrategia(cfg)
     camp = campanha_ativa(cfg, dia)
     if camp:
+        forte = camp.get("dia_forte") == dia.isoformat()   # o dia da data (ex.: 12/12): chamada própria
         return {"id": "campanha", "nome": camp["nome"], "rotulo": camp["nome"].upper(), "frase": camp.get("frase", "presente"),
-                "gancho": camp.get("gancho") or camp["chamada"], "categorias": [], "termos": camp["palavras"],
+                "gancho": (forte and camp.get("gancho_dia_forte")) or camp.get("gancho") or camp["chamada"], "categorias": [], "termos": camp["palavras"],
                 "busca": camp.get("busca") or camp["palavras"][0], "hashtags": camp.get("hashtags", []),
-                "faixa_max": camp.get("faixa_max")}
+                "faixa_max": camp.get("faixa_max"), "excluir": camp.get("excluir", []) + e.get("alta_ignorar", [])}
     tid = e["rodizio"][DIAS[dia.weekday()]]
     if apoio and tid in e.get("formatos_sem_tema", ["educativo"]):
         # Reels e stories dos dias de educativo/comparação/preço caiu: tema de apoio do dia
@@ -373,8 +374,9 @@ def formato_do_dia(cfg, dia):
     """O que sai no feed das 19h: educativo, comparacao, preco_caiu ou um tema de carrossel.
     Campanha (12.12, Natal…) troca só o tema dos carrosséis, do Reels e dos stories; os formatos fixos continuam."""
     e = estrategia(cfg); f = e["rodizio"][DIAS[dia.weekday()]]
-    if campanha_ativa(cfg, dia) and f not in e.get("formatos_sem_tema", ["educativo"]):
-        return "campanha"
+    camp = campanha_ativa(cfg, dia)
+    if camp and (f not in e.get("formatos_sem_tema", ["educativo"]) or camp.get("dia_forte") == dia.isoformat()):
+        return "campanha"   # no dia da data (dia_forte) a campanha vale até nos dias de formato fixo
     return f
 
 
