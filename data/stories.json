@@ -1,97 +1,71 @@
 {
- "data": "2026-12-11",
+ "data": "2026-12-12",
  "plano": [
   {
    "hora": "09",
    "tipo": "oferta",
-   "slug": "st20261211091",
+   "slug": "st20261212091",
    "item": {
-    "i": "shopee-22299033125",
+    "i": "shopee-54508095749",
     "l": "Shopee",
-    "t": "kit 2 body splash 250ml lilly beauty com glitter",
-    "p": 29.65,
-    "d": 70,
-    "n": 4.7,
-    "v": 1023,
-    "img": "https://cf.shopee.com.br/file/br-11134207-81z1k-mfo14i42pds7c4",
-    "u": "https://s.shopee.com.br/6AnFb59xyI",
-    "c": "beleza",
-    "a": 98.83,
-    "m": 29.65,
-    "x": 29.67,
-    "h": 5
+    "t": "Fone de Ouvido Sem Fio PODSPRO 6 Estereo Com Cancelamento De Ruído Bluetooth Pop-Up para iOS E Android",
+    "p": 39.98,
+    "d": 60,
+    "n": 4.8,
+    "v": 6250,
+    "img": "https://cf.shopee.com.br/file/sg-11134201-82608-mmfzk1001czo45",
+    "u": "https://s.shopee.com.br/5LE866dGz0",
+    "c": "tech",
+    "a": 99.95,
+    "m": 39.98,
+    "x": 42.98,
+    "h": 8
    },
-   "termo": "body splash",
-   "busca": "body splash até 30",
-   "link": "https://vydescontos.com.br/busca.html?q=body%20splash%20at%C3%A9%2030&utm_source=instagram&utm_medium=story&utm_campaign=st20261211091"
+   "termo": "fone bluetooth",
+   "busca": "fone bluetooth até 50",
+   "link": "https://vydescontos.com.br/busca.html?q=fone%20bluetooth%20at%C3%A9%2050&utm_source=instagram&utm_medium=story&utm_campaign=st20261212091"
   },
   {
    "hora": "09",
    "tipo": "oferta",
-   "slug": "st20261211092",
+   "slug": "st20261212092",
    "item": {
-    "i": "shopee-20199494213",
+    "i": "shopee-22294347174",
     "l": "Shopee",
-    "t": "Kit com 2/4/10/20/30 Fios de Fada 2 Metros Led Para Decoração Festa Arte Presente Ambiente Decorado Baterias",
-    "p": 10.0,
-    "d": 50,
+    "t": "Kit 10/20/30/40/50 Sacola Transparente PVC para Presente Lembrancinha Festa Infantil Casamento Embalagem Reutilizável",
+    "p": 29.99,
+    "d": 67,
     "n": 4.9,
-    "v": 9584,
-    "img": "https://cf.shopee.com.br/file/sg-11134201-7rdw1-m147xy78fm6x70",
-    "u": "https://s.shopee.com.br/2qWncwIjGq",
-    "c": "tech",
-    "a": 20.0,
-    "m": 10.0,
-    "x": 10.0,
-    "h": 5,
-    "q": 1
+    "v": 1817,
+    "img": "https://cf.shopee.com.br/file/br-11134207-820mf-mw6unevpnl6r54",
+    "u": "https://s.shopee.com.br/LpUFE6cP0",
+    "c": "infantil",
+    "a": 90.88,
+    "m": 29.99,
+    "x": 29.99,
+    "h": 9
    },
    "termo": "kit presente",
    "busca": "kit presente até 30",
-   "link": "https://vydescontos.com.br/busca.html?q=kit%20presente%20at%C3%A9%2030&utm_source=instagram&utm_medium=story&utm_campaign=st20261211092"
+   "link": "https://vydescontos.com.br/busca.html?q=kit%20presente%20at%C3%A9%2030&utm_source=instagram&utm_medium=story&utm_campaign=st20261212092"
   },
   {
    "hora": "13",
    "tipo": "pedido",
-   "slug": "st20261211133",
+   "slug": "st20261212133",
    "busca": null,
-   "link": "https://vydescontos.com.br/busca.html?utm_source=instagram&utm_medium=story&utm_campaign=st20261211133"
-  },
-  {
-   "hora": "13",
-   "tipo": "oferta",
-   "slug": "st20261211134",
-   "item": {
-    "i": "shopee-8514428979",
-    "l": "Shopee",
-    "t": "Fone De Ouvido Sem Fio E6s Bluetooth 5.0  Tws Preto",
-    "p": 14.93,
-    "d": 70,
-    "n": 4.7,
-    "v": 3134,
-    "img": "https://cf.shopee.com.br/file/sg-11134201-822yz-mi8voaunyole28",
-    "u": "https://s.shopee.com.br/8fUa4EQaDq",
-    "c": "tech",
-    "a": 49.77,
-    "m": 14.93,
-    "x": 19.99,
-    "h": 7
-   },
-   "termo": "fone bluetooth",
-   "busca": "fone bluetooth até 30",
-   "link": "https://vydescontos.com.br/busca.html?q=fone%20bluetooth%20at%C3%A9%2030&utm_source=instagram&utm_medium=story&utm_campaign=st20261211134"
+   "link": "https://vydescontos.com.br/busca.html?utm_source=instagram&utm_medium=story&utm_campaign=st20261212133"
   },
   {
    "hora": "21",
    "tipo": "buscador",
-   "slug": "st20261211215",
+   "slug": "st20261212214",
    "busca": null,
-   "link": "https://vydescontos.com.br/busca.html?utm_source=instagram&utm_medium=story&utm_campaign=st20261211215"
+   "link": "https://vydescontos.com.br/busca.html?utm_source=instagram&utm_medium=story&utm_campaign=st20261212214"
   }
  ],
  "enviados": [
-  "09",
-  "13"
+  "09"
  ],
  "historico": {
   "2026-12-05": [
@@ -125,9 +99,26 @@
    "shopee-22299033125",
    "shopee-20199494213",
    "shopee-8514428979"
+  ],
+  "2026-12-12": [
+   "shopee-54508095749",
+   "shopee-22294347174"
   ]
  },
- "pendentes": [],
+ "pendentes": [
+  {
+   "arq": "docs/stories/2026-12-12/09h-1-oferta.jpg",
+   "slot": "09",
+   "slug": "st20261212091",
+   "legenda": "Figurinha de LINK:\nhttps://vydescontos.com.br/busca.html?q=fone%20bluetooth%20at%C3%A9%2050&utm_source=instagram&utm_medium=story&utm_campaign=st20261212091"
+  },
+  {
+   "arq": "docs/stories/2026-12-12/09h-2-oferta.jpg",
+   "slot": "09",
+   "slug": "st20261212092",
+   "legenda": "Figurinha de LINK:\nhttps://vydescontos.com.br/busca.html?q=kit%20presente%20at%C3%A9%2030&utm_source=instagram&utm_medium=story&utm_campaign=st20261212092"
+  }
+ ],
  "publicados": {
   "st20261206091": "17983356290917800",
   "st20261206092": "18232844761334489",
