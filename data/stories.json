@@ -105,20 +105,7 @@
    "shopee-22294347174"
   ]
  },
- "pendentes": [
-  {
-   "arq": "docs/stories/2026-12-12/09h-1-oferta.jpg",
-   "slot": "09",
-   "slug": "st20261212091",
-   "legenda": "Figurinha de LINK:\nhttps://vydescontos.com.br/busca.html?q=fone%20bluetooth%20at%C3%A9%2050&utm_source=instagram&utm_medium=story&utm_campaign=st20261212091"
-  },
-  {
-   "arq": "docs/stories/2026-12-12/09h-2-oferta.jpg",
-   "slot": "09",
-   "slug": "st20261212092",
-   "legenda": "Figurinha de LINK:\nhttps://vydescontos.com.br/busca.html?q=kit%20presente%20at%C3%A9%2030&utm_source=instagram&utm_medium=story&utm_campaign=st20261212092"
-  }
- ],
+ "pendentes": [],
  "publicados": {
   "st20261206091": "17983356290917800",
   "st20261206092": "18232844761334489",
@@ -140,6 +127,8 @@
   "st20261211091": "18021918317958443",
   "st20261211092": "18376552444246088",
   "st20261211133": "18005031009017341",
-  "st20261211134": "17998360455117784"
+  "st20261211134": "17998360455117784",
+  "st20261212091": "17974119345194950",
+  "st20261212092": "18089260625329570"
  }
 }
