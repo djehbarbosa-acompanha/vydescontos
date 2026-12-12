@@ -352,6 +352,12 @@ if __name__ == "__main__":
         criar(cfg)
     elif acao == "vozes":
         vozes(cfg)
+    elif acao == "vsl":
+        import vy_vsl
+        vy_vsl.gerar(cfg, falso="--falso" in sys.argv, nova="--nova" in sys.argv)
+    elif acao == "publicar_vsl":
+        import vy_vsl
+        vy_vsl.publicar()
     elif acao == "publicar_apresentacao":
         import vy_apresentacao
         vy_apresentacao.publicar()

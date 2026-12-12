@@ -49,10 +49,10 @@ def _srt(caminho):
     return out
 
 
-def _estimadas(dur):
+def _estimadas(dur, roteiro=None):
     """Sem .srt do HeyGen: divide o tempo pelas frases, proporcional ao tamanho (com o texto escrito, não o falado)."""
     pedacos = []
-    for frase in ROTEIRO:
+    for frase in roteiro or ROTEIRO:
         palavras = frase.split()
         while palavras:  # no máximo ~7 palavras por legenda
             pedacos.append(" ".join(palavras[:7])); palavras = palavras[7:]
@@ -130,7 +130,8 @@ def _telas(post, dur, pasta):
 
 
 # ---------- montagem ----------
-def montar(avatar, cues, post, saida, cfg):
+def montar(avatar, cues, post, saida, cfg, rodape=AVISO, manchete=None):
+    """rodape: texto escrito nos 2 s finais (embaixo do link). manchete: frase grande no topo nos 3 primeiros segundos."""
     ff = reels._ffmpeg(); c = vy.conf(cfg); b, rc = c["bolha"], c["recorte"]
     tmp = tempfile.mkdtemp(prefix="apres")
     dur = vy._ffprobe_dur(ff, avatar)
@@ -144,7 +145,9 @@ def montar(avatar, cues, post, saida, cfg):
     _png_texto("Vy · assistente virtual (IA)", os.path.join(tmp, "selo.png"))
     hoje = datetime.now(BRT).strftime("%d/%m/%Y")
     _png_texto(f"Busca real no Vydescontos · preços de {hoje}", os.path.join(tmp, "data.png"), 26, (138, 152, 168, 255))
-    _png_texto(AVISO, os.path.join(tmp, "aviso.png"), 26, (207, 216, 226, 255))
+    _png_texto(rodape, os.path.join(tmp, "aviso.png"), 30, (207, 216, 226, 255))
+    if manchete:
+        _png_legenda(manchete, os.path.join(tmp, "manchete.png"))
     _png_texto("vydescontos.com.br/buscar", os.path.join(tmp, "link.png"), 44, (34, 211, 238, 255))
     for k, (_, _, txt) in enumerate(cues):
         _png_legenda(_escrito(txt), os.path.join(tmp, f"leg{k}.png"))
@@ -157,7 +160,7 @@ def montar(avatar, cues, post, saida, cfg):
 
     entradas = ["-i", avatar, "-i", telas, "-loop", "1", "-i", os.path.join(tmp, "mascara.png"),
                 "-loop", "1", "-i", os.path.join(tmp, "deco.png"), "-i", musica]
-    pngs = ["selo", "data", "aviso", "link"] + [f"leg{k}" for k in range(len(cues))]
+    pngs = ["selo", "data", "aviso", "link"] + (["manchete"] if manchete else []) + [f"leg{k}" for k in range(len(cues))]
     for n in pngs:
         entradas += ["-loop", "1", "-i", os.path.join(tmp, f"{n}.png")]
     idx = {n: 5 + k for k, n in enumerate(pngs)}
@@ -176,6 +179,8 @@ def montar(avatar, cues, post, saida, cfg):
           f"[v5][{idx['link']}:v]overlay=0:{H - 470}:enable='gte(t,{dur - 2.2:.2f})'[v6]",
           f"[v6][{idx['aviso']}:v]overlay=0:{H - 390}:enable='gte(t,{dur - 2.2:.2f})'[v7]"]
     ult = "v7"
+    if manchete:
+        fc.append(f"[{ult}][{idx['manchete']}:v]overlay=0:230:enable='lt(t,3.2)'[vm]"); ult = "vm"
     for k, (a, z, _) in enumerate(cues):
         y = 1180 if a >= t1 - 0.05 and a < t2 else 1240
         fc.append(f"[{ult}][{idx[f'leg{k}']}:v]overlay=0:{y}:enable='between(t,{a:.2f},{z:.2f})'[l{k}]"); ult = f"l{k}"
@@ -204,23 +209,27 @@ def legenda_post(cfg):
         "", "#vydescontos #achadinhos #comparardepreços #comprasonline #economia"])
 
 
-def gerar(cfg, falso=False, nova=False):
+def gerar(cfg, falso=False, nova=False, roteiro=None, saida=SAIDA, fala=FALA, fala_srt=FALA_SRT, post_arq=POST,
+          legenda=None, rodape=AVISO, manchete=None, tipo="apresentacao"):
+    """Também gera a VSL (motor/vy_vsl.py), com outro roteiro, outros arquivos e outro rodapé."""
+    roteiro = roteiro or ROTEIRO
     os.makedirs("docs/vy", exist_ok=True)
     post = _exemplo()
     print("Apresentação: exemplo de busca ->", post["busca"], f"({post['achados']} resultados)")
     tmp = tempfile.mkdtemp(prefix="apav")
-    av, srt = FALA, FALA_SRT  # a gravação da Vy fica guardada: ajuste visual depois não gasta crédito
-    texto = vy.falado(" ".join(ROTEIRO))
+    av, srt = fala, fala_srt  # a gravação da Vy fica guardada: ajuste visual depois não gasta crédito
+    texto = vy.falado(" ".join(roteiro))
     print("Apresentação: roteiro falado ->", texto)
     assinatura = hashlib.sha1((texto + json.dumps(vy.estado().get("avatar_id")) + json.dumps(vy.estado().get("voice_id"))).encode()).hexdigest()[:12]
     try:
-        antes = json.load(open(POST, encoding="utf-8")).get("fala")
+        antes = json.load(open(post_arq, encoding="utf-8")).get("fala")
     except Exception:
         antes = None
     if falso:
+        dfalso = round(len(texto.split()) / 2.6)  # ~ritmo da voz da Vy
         av, srt = os.path.join(tmp, "avatar.mp4"), os.path.join(tmp, "legenda.srt")
-        subprocess.run([reels._ffmpeg(), "-y", "-loglevel", "error", "-f", "lavfi", "-i", "testsrc2=s=720x1280:d=31",
-                        "-f", "lavfi", "-i", "sine=f=300:d=31", "-c:v", "libx264", "-c:a", "aac", "-shortest", av], check=True)
+        subprocess.run([reels._ffmpeg(), "-y", "-loglevel", "error", "-f", "lavfi", "-i", f"testsrc2=s=720x1280:d={dfalso}",
+                        "-f", "lavfi", "-i", f"sine=f=300:d={dfalso}", "-c:v", "libx264", "-c:a", "aac", "-shortest", av], check=True)
     elif antes == assinatura and os.path.exists(av) and not nova:
         print("Apresentação: reaproveitando a gravação da Vy (sem gastar crédito)")
     else:
@@ -236,19 +245,20 @@ def gerar(cfg, falso=False, nova=False):
             print("Apresentação: legenda do HeyGen ilegível", ex)
     if not cues:
         print("Apresentação: legendas com tempo estimado")
-        cues = _estimadas(dur)
-    montar(av, cues, post, SAIDA, cfg)
-    json.dump({"tipo": "apresentacao", "video": SAIDA, "fala": None if falso else assinatura, "legenda": legenda_post(cfg), "gerado": datetime.now(BRT).isoformat(timespec="minutes"),
-               "publicado": False}, open(POST, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
+        cues = _estimadas(dur, roteiro)
+    montar(av, cues, post, saida, cfg, rodape, manchete)
+    json.dump({"tipo": tipo, "video": saida, "fala": None if falso else assinatura, "legenda": (legenda or legenda_post)(cfg),
+               "gerado": datetime.now(BRT).isoformat(timespec="minutes"), "publicado": False},
+              open(post_arq, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
     shutil.rmtree(tmp, ignore_errors=True)
-    print("Apresentação pronta (não publicada):", SAIDA)
+    print(f"{tipo} pronto (não publicado):", saida)
 
 
-def publicar():
+def publicar(post_arq=POST):
     """Publica o vídeo já gerado como Reels (só quando a Djeh pede: ação "publicar_apresentacao" do workflow).
     Fixar no topo do perfil é pelo app (a API não fixa)."""
     import ig, social
-    reg = json.load(open(POST, encoding="utf-8"))
+    reg = json.load(open(post_arq, encoding="utf-8"))
     if reg.get("publicado"):
         print("Apresentação já publicada:", reg.get("link") or reg.get("media_id")); return
     c = ig.post(f"{ig.conta()}/media", media_type="REELS", video_url=social.url_publica(reg["video"]),
@@ -260,5 +270,5 @@ def publicar():
     except Exception:
         link = None
     reg.update(publicado=True, media_id=mid, link=link, publicado_em=datetime.now(BRT).isoformat(timespec="minutes"))
-    json.dump(reg, open(POST, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
-    print("Apresentação publicada:", mid, link or "")
+    json.dump(reg, open(post_arq, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
+    print("Publicado:", mid, link or "")

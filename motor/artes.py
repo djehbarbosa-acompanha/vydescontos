@@ -282,7 +282,19 @@ def tela_busca(im, caixa, consulta, itens, achados=None):
     if achados:
         d.text((x0 + 40, y), f"{achados} resultados · {LOJAS4}", font=f("r", 26), fill=MU, anchor="ls")
     y += 24
-    rotulos = ["MELHOR ESCOLHA", "MAIS BARATO", "MAIS VENDIDO", "OUTRA OPÇÃO"]
+    # selos verdadeiros: "mais barato"/"mais vendido" só no item que é mesmo o mais barato/vendido da lista mostrada
+    caber = itens[:max(0, int((y1 - 24 - y) // 146))]
+    barato = min(caber, key=lambda it: it["p"])["i"] if caber else None
+    vendido = max(caber, key=lambda it: it.get("v") or 0) if caber else None
+    vendido = vendido["i"] if vendido and vendido.get("v") else None
+    def rotulo(k, it):
+        if k == 0:
+            return "MELHOR ESCOLHA"
+        if it["i"] == barato:
+            return "MAIS BARATO"
+        if it["i"] == vendido:
+            return "MAIS VENDIDO"
+        return "OUTRA OPÇÃO"
     alt = 146
     for k, it in enumerate(itens):
         if y + alt > y1 - 24:
@@ -290,7 +302,7 @@ def tela_busca(im, caixa, consulta, itens, achados=None):
         d.rounded_rectangle([x0 + 30, y, x1 - 30, y + alt - 18], 22, fill=S2, outline=BD, width=2)
         painel_foto(im, it, (x0 + 50, y + 16, x0 + 50 + alt - 50, y + alt - 34), 16, selo=False)
         tx = x0 + 50 + alt - 30
-        d.text((tx, y + 40), rotulos[k % 4], font=f("b", 22), fill=C1, anchor="ls")
+        d.text((tx, y + 40), rotulo(k, it), font=f("b", 22), fill=C1, anchor="ls")
         t = it["t"]; ft = f("r", 26)
         while d.textlength(t, font=ft) > x1 - 60 - tx and len(t) > 10:
             t = t[:-2]
