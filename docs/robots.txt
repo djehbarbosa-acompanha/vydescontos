@@ -1,4 +1,18 @@
 # Vydescontos
+# Buscadores e assistentes de IA são bem-vindos (resumo do site em /llms.txt)
+User-agent: OAI-SearchBot
+Allow: /
+User-agent: ChatGPT-User
+Allow: /
+User-agent: GPTBot
+Allow: /
+User-agent: PerplexityBot
+Allow: /
+User-agent: Google-Extended
+Allow: /
+User-agent: Bingbot
+Allow: /
+
 User-agent: *
 Allow: /
 # páginas de apoio, artes e vídeos (não são páginas para o Google)

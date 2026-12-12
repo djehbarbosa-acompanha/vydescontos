@@ -45,5 +45,6 @@ jobs:
         run: |
           sleep 20
           python motor/social.py
+          python motor/indexnow.py || true
           git add data
           git diff --cached --quiet || (git commit -m "Registro Instagram" && git pull --rebase -q && git push)

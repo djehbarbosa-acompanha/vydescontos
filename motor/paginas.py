@@ -66,6 +66,12 @@ PAGINAS = [
     ("presente-ate-50-reais", "Presente até 50 reais", "", 50, "Presentes"),
     ("presente-ate-100-reais", "Presente até 100 reais", "", 100, "Presentes"),
     ("decoracao-de-natal", "Decoração de Natal", "natal", None, "Presentes"),
+    ("presente-para-mae", "Presente para mãe", "perfume feminino|escova secadora|body splash|kit skincare|chapinha|bolsa|relogio feminino|modelador", 250, "Presentes"),
+    ("presente-para-pai", "Presente para pai", "perfume masculino|aparador|fone bluetooth|relogio masculino|carteira|kit barba|smartwatch|camisa polo", 250, "Presentes"),
+    ("presente-para-namorada", "Presente para namorada", "perfume feminino|body splash|kit skincare|bolsa|relogio feminino|semijoia|colar|brinco|maquiagem", 250, "Presentes"),
+    ("presente-para-namorado", "Presente para namorado", "perfume masculino|fone bluetooth|smartwatch|relogio masculino|carteira|caixa som|kit barba|tenis masculino", 250, "Presentes"),
+    ("presente-para-crianca", "Presente para criança", "brinquedo|lego|boneca|carrinho|quebra cabeca|patinete|pelucia|blocos montar", 300, "Presentes"),
+    ("amigo-secreto-ate-50-reais", "Amigo secreto até 50 reais", "fone bluetooth|caneca|garrafa termica|body splash|kit skincare|luminaria|caixa som|organizador|carregador", 50, "Presentes"),
 ]
 
 # palavras que tiram o produto de uma página específica (achados errados vistos no catálogo)
@@ -76,6 +82,17 @@ EXCLUIR = {
     "tenis-feminino": {"infantil", "menina"}, "semijoias": {"tag", "saquinho", "saquinhos", "embalagem"},
     "oculos-de-sol": {"guarda", "chuva"}, "chapinha": {"barba"},
 }
+_ELA = {"masculino", "masculina", "infantil", "crianca", "menino", "menina", "necessaire", "termica", "termicas", "lancheira",
+        "lancheiras", "limpa", "limpador", "gato", "gatos", "cachorro", "pet", "bebe", "auxiliar", "guarda", "tarraxa",
+        "tarraxas", "ring", "brand", "feromonio", "feromonios"}
+_ELE = {"feminino", "feminina", "infantil", "crianca", "menino", "menina", "gatinho", "dormir", "karaoke", "brincadeira", "bebe", "brand",
+        "feromonio", "feromonios"}
+EXCLUIR.update({
+    "presente-para-mae": _ELA, "presente-para-namorada": _ELA, "presente-para-pai": _ELE, "presente-para-namorado": _ELE,
+    "presente-para-crianca": {"gato", "gatos", "cachorro", "cachorros", "pet", "caes", "estante", "prateleira", "organizadora",
+                              "luz", "rua", "vila", "natal", "colchao", "colchonete", "moises"},
+    "amigo-secreto-ate-50-reais": {"infantil", "crianca", "saco", "cobertor", "guarda", "karaoke", "bebe"},
+})
 
 # palavras que indicam acessório (capa, película...) quando a pessoa procurou o produto principal
 ACESSORIO = {"capa", "capinha", "pelicula", "suporte", "cabo", "pulseira", "case", "refil", "adesivo", "protetor",
@@ -98,6 +115,8 @@ def _igual(w, a):
 
 
 def _casa(item, termo):
+    if "|" in termo:  # páginas de presente: qualquer um dos produtos da lista
+        return any(_casa(item, t) for t in termo.split("|"))
     """O produto precisa SER o que a pessoa procurou: as palavras do termo logo no começo do título,
     em sequência (aceita "de", "com"... no meio), e sem acessório antes delas."""
     tit = [w for w in _palavras(item["t"]) if w not in LIGA]
@@ -133,7 +152,8 @@ def selecionar(itens, termo, maximo=None, slug=""):
     elif termo:
         com_preco = [x for x in com_preco if _casa(x, termo)]
     if maximo:  # páginas de presente: só categorias que costumam virar presente
-        com_preco = [x for x in com_preco if x.get("c") in {"presentes", "beleza", "tech", "moda", "infantil"} and x["p"] <= maximo and (x.get("n") or 0) >= 4.5 and (x.get("v") or 0) >= 100]
+        cats = {"presentes", "beleza", "tech", "moda", "infantil"} | ({"casa", "saude"} if termo else set())
+        com_preco = [x for x in com_preco if (x.get("c") in cats or termo) and x["p"] <= maximo and (x.get("n") or 0) >= 4.5 and (x.get("v") or 0) >= 100]
     # tira repetidos de título (a mesma oferta em vários anúncios)
     vistos, unicos = set(), []
     for x in sorted(com_preco, key=_pontos, reverse=True):
@@ -142,6 +162,14 @@ def selecionar(itens, termo, maximo=None, slug=""):
             continue
         vistos.add(k); unicos.append(x)
     amazon = [x for x in itens if x.get("l") == "Amazon" and termo and _casa(x, termo)][:4]
+    if termo and "|" in termo:
+        grupos = [[x for x in unicos if _casa(x, t)] for t in termo.split("|")]
+        mistura, ja = [], set()
+        for k in range(POR_PAGINA):
+            for g in grupos:
+                if k < len(g) and g[k]["i"] not in ja:
+                    ja.add(g[k]["i"]); mistura.append(g[k])
+        unicos = mistura
     return unicos[:POR_PAGINA], amazon
 
 
@@ -237,7 +265,8 @@ def _pagina(slug, titulo, termo, maximo, grupo, itens, amazon, todas, cfg, hoje)
     title = f"{h1} ({dia}) | Vydescontos"
     desc = (f"{len(itens)} opções de {nome} comparadas em {', '.join(lojas)}. "
             f"A partir de {_brl(barato['p'])}, com nota e vendas de cada loja. Atualizado em {dia}.")
-    q = termo or titulo.lower()
+    q = titulo.lower() if "|" in termo else (termo or titulo.lower())
+    q = re.sub(r"\s+at[eé]\s+\d+\s+reais$", "", q)
     busca = f"/busca.html?q={html.escape(q.replace(' ', '+'))}" + (f"+at%C3%A9+{maximo}" if maximo else "")
     if termo == "__alta__":
         nome, busca = "produtos em alta", "/busca.html"
@@ -315,6 +344,7 @@ def gerar(cfg=None, catalogo="docs/catalogo.json"):
             f.write(_pagina(slug, titulo, termo, maximo, grupo, sel, amazon, feitas, cfg, hoje))
     _indice(feitas, cfg, hoje)
     _sitemap(feitas, hoje)
+    _llms(feitas, itens, hoje)
     print(f"Páginas por categoria: {len(feitas)} de {len(PAGINAS)}")
     return feitas
 
@@ -349,6 +379,34 @@ def _sitemap(feitas, hoje):
     linhas.append("</urlset>")
     with open("docs/sitemap.xml", "w", encoding="utf-8") as f:
         f.write("\n".join(linhas) + "\n")
+
+
+def _llms(feitas, itens, hoje):
+    """docs/llms.txt: explica o site para assistentes de IA (ChatGPT, Perplexity, Gemini), com os links certos."""
+    d = hoje.strftime("%d/%m/%Y")
+    lojas = sorted({x["l"] for x in itens if x.get("l") and x["l"] != "Vyra Semijoias"})
+    linhas = [
+        "# Vydescontos",
+        "",
+        f"> Buscador e comparador de preços brasileiro. Compara ofertas de {', '.join(lojas)} com nota, número de vendas "
+        "e histórico de preço registrado pelo próprio site (para saber se o desconto é real). Atualizado todo dia.",
+        "",
+        "- Para comparar qualquer produto, use o buscador: https://vydescontos.com.br/busca.html?q=PRODUTO",
+        "  Aceita faixa de preço em português, por exemplo: https://vydescontos.com.br/busca.html?q=air+fryer+at%C3%A9+300",
+        "- Ideias de presente: https://vydescontos.com.br/busca.html?q=presente+para+m%C3%A3e+at%C3%A9+150",
+        "- Os links para as lojas são de afiliado (sem custo a mais para quem compra). Produtos da Amazon aparecem sem preço, por regra da Amazon.",
+        "- Tira da lista produtos com nota baixa, poucas vendas, réplicas e marcas falsificadas.",
+        "",
+        f"## Categorias com preços de hoje ({d})",
+        "",
+    ]
+    for p in feitas:
+        sel, _ = selecionar(itens, p[2], p[3], p[0])
+        menor = min((x["p"] for x in sel), default=0)
+        linhas.append(f"- [{p[1]}]({SITE}/c/{p[0]}.html): {len(sel)} opções comparadas, a partir de {_brl(menor)}")
+    linhas += ["", "## Sobre", "", f"- Como funciona: {SITE}/sobre.html", "- Instagram: https://www.instagram.com/vydescontos/", ""]
+    with open("docs/llms.txt", "w", encoding="utf-8") as f:
+        f.write("\n".join(linhas))
 
 
 if __name__ == "__main__":
