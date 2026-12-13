@@ -105,6 +105,46 @@ export async function assinaturaShopee(appId, ts, payload, secret) {
   return sha256hex(appId + ts + payload + secret);
 }
 
+// Link de afiliada para a BUSCA da Shopee (quando a pessoa não achou o produto no site):
+// a API gera um s.shopee.com.br que leva à busca com o rastreio de afiliada (cookie de 7 dias).
+export function urlBuscaShopee(q) {
+  return `https://shopee.com.br/search?keyword=${encodeURIComponent(q)}`;
+}
+export async function linkAfiliadoShopee(destino, env, subIds = ["site", "busca"]) {
+  const appId = (env.SHOPEE_APP_ID || "").trim(), secret = (env.SHOPEE_SECRET || "").trim();
+  if (!appId || !secret) return null;
+  const query = `mutation{generateShortLink(input:{originUrl:${JSON.stringify(destino)},subIds:${JSON.stringify(subIds)}}){shortLink}}`;
+  const payload = JSON.stringify({ query });
+  for (let tentativa = 1; tentativa <= 3; tentativa++) {
+    const ts = String(Math.floor(Date.now() / 1000));
+    const sig = await assinaturaShopee(appId, ts, payload, secret);
+    try {
+      const r = await fetch(SHOPEE_URL, { method: "POST", body: payload,
+        headers: { "Content-Type": "application/json", Authorization: `SHA256 Credential=${appId}, Timestamp=${ts}, Signature=${sig}` } });
+      const d = JSON.parse(await r.text());
+      const link = d && d.data && d.data.generateShortLink && d.data.generateShortLink.shortLink;
+      if (link) return link;
+    } catch { /* tenta de novo */ }
+    await new Promise((ok) => setTimeout(ok, 300 * tentativa));
+  }
+  return null;
+}
+
+async function irShopee(url, env) {
+  const q = (url.searchParams.get("q") || "").trim().replace(/\s+/g, " ").slice(0, 80);
+  const destino = q ? urlBuscaShopee(q) : "https://shopee.com.br/";
+  const chave = new Request(`https://cache.vydescontos/ir/shopee?q=${encodeURIComponent(norm(q))}`);
+  const cache = typeof caches !== "undefined" ? caches.default : null;
+  let link = null;
+  if (cache) { const hit = await cache.match(chave); if (hit) link = await hit.text(); }
+  if (!link) {
+    link = await linkAfiliadoShopee(destino, env);
+    if (link && cache) await cache.put(chave, new Response(link, { headers: { "Cache-Control": "max-age=604800" } }));
+  }
+  // sem a API (falha rara): leva à busca mesmo assim, para a pessoa não ficar sem resposta
+  return new Response(null, { status: 302, headers: { Location: link || destino, "Cache-Control": "no-store" } });
+}
+
 // Várias "fatias" da base toda da Shopee (a API devolve no máximo 50 por pedido):
 // mais vendidos (2 páginas), mais relevantes e mais baratos. sortType: 1 relevância, 2 vendas, 4 menor preço.
 export const FATIAS_SHOPEE = [[2, 1], [2, 2], [1, 1], [4, 1]];
@@ -290,7 +330,7 @@ async function relatorio(url, env, origem) {
 
 // ---------- travas ----------
 // Limite por IP e por minuto (memória da instância: barra robôs e abuso; não é contabilidade exata).
-const LIMITES = { "/buscar": 30, "/clique": 60 };
+const LIMITES = { "/buscar": 30, "/clique": 60, "/ir/shopee": 30 };
 const janela = new Map();
 export function passouDoLimite(ip, rota, agora = Date.now()) {
   const max = LIMITES[rota];
@@ -355,10 +395,11 @@ export default {
   async fetch(req, env, ctx) {
     const url = new URL(req.url), origem = req.headers.get("Origin") || "";
     if (req.method === "OPTIONS") return new Response(null, { status: 204, headers: cors(origem) });
-    if (url.pathname === "/") return json({ ok: true, servico: "Vydescontos busca ao vivo" }, 200, origem);
+    if (url.pathname === "/") return json({ ok: true, servico: "Vydescontos busca ao vivo", ir_shopee: true }, 200, origem);
     const ip = req.headers.get("CF-Connecting-IP") || "";
     if (passouDoLimite(ip, url.pathname)) return json({ erro: "muitas buscas seguidas; tente em 1 minuto" }, 429, origem, { "Retry-After": "60" });
     if (url.pathname === "/clique" && req.method === "POST") return clique(req, env, origem);
+    if (url.pathname === "/ir/shopee" && req.method === "GET") return irShopee(url, env);
     if (url.pathname === "/cliques" && req.method === "GET") {
       if (!chaveOk(url, env)) return json({ erro: "acesso restrito" }, 401, origem);
       return relatorio(url, env, origem);

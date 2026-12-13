@@ -81,7 +81,8 @@ def atualizar(cfg, vitrine_itens):
         fontes += _shopee(cfg)
     for nome, fn in (("Mercado Livre", lambda: mercadolivre.carregar()),
                      ("Magalu", lambda: mercadolivre.carregar_magalu(cfg.get("magalu", {}).get("loja", "magazinein_2469289"))),
-                     ("Amazon", lambda: amazon.carregar(cfg))):
+                     ("Amazon", lambda: amazon.carregar(cfg)),
+                     ("Escolhidos", lambda: mercadolivre.carregar_escolhidos())):
         try:
             fontes += fn()
         except Exception as e:

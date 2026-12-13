@@ -57,3 +57,9 @@ def carregar_magalu(loja_mv="magazinein_2469289"):
     return carregar(caminho="data/magalu.csv", pasta="data/magalu", loja="Magalu", pre="mg-",
                     base=f"https://www.magazinevoce.com.br/{loja_mv}/",
                     base_img="https://a-static.mlcdn.com.br/400x400/")
+
+
+def carregar_escolhidos():
+    """Produtos da Shopee escolhidos à mão pela Djeh (link de afiliada s.shopee.com.br que ela gerou),
+    em data/escolhidos/AAAA-MM-DD.csv, mesmo formato dos lotes. Valem DIAS_LOTE dias, como os lotes (o preço muda)."""
+    return carregar(caminho="data/escolhidos.csv", pasta="data/escolhidos", loja="Shopee", pre="esc-")

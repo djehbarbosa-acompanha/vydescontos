@@ -146,7 +146,7 @@ const EXEMPLOS=["fone bluetooth até 150","air fryer","perfume feminino até 200
 const SIN={fone:["fones","headphone","headset","earbuds","auricular"],celular:["smartphone"],smartphone:["celular"],tv:["televisao","televisor"],televisao:["tv"],notebook:["laptop"],tenis:["sneaker"],geladeira:["refrigerador"],relogio:["smartwatch"],garrafa:["squeeze"],bolsa:["mochila"],presente:["kit"],perfume:["colonia","fragrancia","eau"],airfryer:["air","fryer","fritadeira"],fritadeira:["air","fryer"]};
 const PARE=new Set("de da do das dos para pra pro com sem a o as os um uma uns umas e ou em no na nos nas que quero queria preciso procuro procurando busco algum alguma bom boa barato barata baratos baratas melhor melhores por favor tipo coisa me eu".split(" "));
 const $=s=>document.querySelector(s);
-let GRUPO=new Map(),PRES=null,CAT=null,R=[],shown=0,FL=null,ORD="rel",ULT="",EXTRA=[],VEZ=0;
+let IR_SHOPEE=false,GRUPO=new Map(),PRES=null,CAT=null,R=[],shown=0,FL=null,ORD="rel",ULT="",EXTRA=[],VEZ=0;
 // para testar no computador: http://localhost:8000/busca.html?api=http://localhost:8787
 const APIURL=(()=>{try{const a=new URLSearchParams(location.search).get("api");if(a&&/^(localhost|127\.0\.0\.1)$/.test(location.hostname))return a.replace(/\/$/,"")}catch(e){}return API.replace(/\/$/,"")})();
 const norm=t=>(t||"").normalize("NFD").replace(/[̀-ͯ]/g,"").toLowerCase();
@@ -226,9 +226,9 @@ function filtrados(){let r=FL?R.filter(x=>x.l===FL):R.slice();
 // Lojas sem busca ao vivo liberada (sem API): levamos a pessoa à busca da própria loja, com o link de afiliada.
 function nasLojas(txt){
   if(!txt)return"";
-  const ml=linkLoja("Mercado Livre",txt),mg=linkLoja("Magalu",txt),az=linkLoja("Amazon",txt);
-  const b=(u,n)=>`<a href="${esc(u)}" target="_blank" rel="noopener sponsored">${n}<span>ver →</span></a>`;
-  return `<div class="lojas"><p>Veja também “<b>${esc(txt)}</b>” direto nas lojas (abre a busca da própria loja):</p><div>${b(ml,"Mercado Livre")}${b(mg,"Magalu")}${b(az,"Amazon")}</div></div>`}
+  const sp=linkLoja("Shopee",txt),ml=linkLoja("Mercado Livre",txt),mg=linkLoja("Magalu",txt),az=linkLoja("Amazon",txt);
+  const b=(u,n)=>!u?"":`<a href="${esc(u)}" target="_blank" rel="noopener sponsored">${n}<span>ver →</span></a>`;
+  return `<div class="lojas"><p>Não achou o que queria? Procure “<b>${esc(txt)}</b>” direto nas lojas (abre a busca da própria loja):</p><div>${b(sp,"Shopee")}${b(ml,"Mercado Livre")}${b(mg,"Magalu")}${b(az,"Amazon")}</div></div>`}
 function card(it){
   const preco=it.p>0?`<b>${brl(it.p)}</b>${it.a?`<s>${brl(it.a)}</s>`:""}`:`<b class="sp">Ver preço na loja</b>`;
   const low=it.h>=5&&it.p>0&&it.p<=it.m?`<span class="low">Menor preço em 30 dias</span>`:"";
@@ -265,6 +265,7 @@ function escolhas(pal,q){
 // melhor opção de cada loja lado a lado; loja sem resultado aqui = link para a busca na própria loja (com afiliado)
 const ML_AF="matt_word=db20251021132803&matt_tool=43474324", MAGALU_LOJA="magazinein_2469289", AMZ_TAG="vydescontos-20";
 function linkLoja(l,txt){txt=(txt||"").trim();
+  if(l==="Shopee")return IR_SHOPEE?`${APIURL}/ir/shopee?q=${encodeURIComponent(txt)}`:null;   // o Worker devolve o seu link de afiliada da busca
   if(l==="Mercado Livre")return `https://lista.mercadolivre.com.br/${encodeURIComponent(txt.replace(/\s+/g,"-"))}?${ML_AF}`;
   if(l==="Magalu")return `https://www.magazinevoce.com.br/${MAGALU_LOJA}/busca/${encodeURIComponent(txt).replace(/%20/g,"+")}/`;
   if(l==="Amazon")return `https://www.amazon.com.br/s?k=${encodeURIComponent(txt)}&tag=${AMZ_TAG}`;
@@ -291,7 +292,7 @@ function render(e){
 <div class="status" id="st">${STATUS}</div><div class="bar"><span class="res"><b>${R.length}</b> resultado${R.length>1?"s":""}${e&&(e.max||e.min)?` · ${e.min?"a partir de "+brl(e.min):""}${e.min&&e.max?" e ":""}${e.max?"até "+brl(e.max):""}`:""}</span>
 <select id="ord" aria-label="Ordenar"><option value="rel">Mais relevantes</option><option value="preco">Menor preço</option><option value="desc">Maior desconto</option><option value="vend">Mais vendidos</option><option value="nota">Melhor avaliados</option></select></div>
 <div class="chips" id="lojas"><button class="chip ${FL?"":"on"}" data-l="">Todas as lojas<span class="ct">${R.length}</span></button>${Object.keys(cont).sort().map(l=>`<button class="chip ${FL===l?"on":""}" data-l="${esc(l)}">${esc(l)}<span class="ct">${cont[l]}</span></button>`).join("")}</div>
-<div class="grid" id="g"></div><button class="mais" id="mais">Ver mais</button>`;
+<div class="grid" id="g"></div><button class="mais" id="mais">Ver mais</button>${lojasTxt}`;
   $("#ord").value=ORD;
   $("#ord").onchange=ev=>{ORD=ev.target.value;render(e)};
   $("#lojas").onclick=ev=>{const b=ev.target.closest(".chip");if(!b)return;FL=b.dataset.l||null;render(e)};
@@ -373,6 +374,7 @@ $("#f").onsubmit=ev=>{ev.preventDefault();$("#q").blur();executar($("#q").value)
 function exemplos(alta){const a=(alta||[]).filter(x=>!CHATO.test(norm(x))).slice(0,3);$("#ex").innerHTML=a.map(x=>`<button type="button" class="q">🔥 ${esc(x)}</button>`).join("")+EXEMPLOS.slice(0,8-a.length).map(x=>`<button type="button">${esc(x)}</button>`).join("")}
 exemplos();
 $("#ex").onclick=ev=>{const b=ev.target.closest("button");if(!b)return;const t=b.textContent.replace(/^🔥\s*/,"");$("#q").value=t;executar(t)};
+if(APIURL)fetch(APIURL+"/").then(r=>r.json()).then(d=>{IR_SHOPEE=!!d.ir_shopee}).catch(()=>{});
 fetch("/catalogo.json",{cache:"no-cache"}).then(r=>r.json()).then(d=>{CAT=d;idx();exemplos(d.alta);
   $("#info").innerHTML=`<span class="mono">${d.itens.length.toLocaleString("pt-BR")}</span> produtos de ${d.lojas.join(", ").replace(/, ([^,]*)$/," e $1")} · catálogo atualizado ${esc(d.gerado)}`;
   const q=new URLSearchParams(location.search).get("q");if(q){$("#q").value=q;executar(q)}else vitrine()
