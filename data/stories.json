@@ -135,20 +135,7 @@
    "shopee-43503562332"
   ]
  },
- "pendentes": [
-  {
-   "arq": "docs/stories/2026-12-13/13h-3-pedido.jpg",
-   "slot": "13",
-   "slug": "st20261213133",
-   "legenda": "Story de pedido: sem figurinha (as pessoas mandam COMPARA + produto no direct)."
-  },
-  {
-   "arq": "docs/stories/2026-12-13/13h-4-oferta.jpg",
-   "slot": "13",
-   "slug": "st20261213134",
-   "legenda": "Figurinha de LINK:\nhttps://vydescontos.com.br/busca.html?q=fio%20de%20fada%20at%C3%A9%2030&utm_source=instagram&utm_medium=story&utm_campaign=st20261213134"
-  }
- ],
+ "pendentes": [],
  "publicados": {
   "st20261206091": "17983356290917800",
   "st20261206092": "18232844761334489",
@@ -175,6 +162,8 @@
   "st20261212092": "18089260625329570",
   "st20261212133": "18389020285241759",
   "st20261213091": "18123915839076575",
-  "st20261213092": "17958669699324683"
+  "st20261213092": "17958669699324683",
+  "st20261213133": "18418964737093291",
+  "st20261213134": "18096301952215150"
  }
 }
