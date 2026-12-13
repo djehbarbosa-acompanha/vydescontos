@@ -28,6 +28,7 @@ const POR_LOJA_SHOPEE = 50; // igual ao catálogo
 // Mesmo critério do catálogo (config.json: busca_nota_minima / busca_vendas_minimas)
 const NOTA_MIN = 4.5;
 const VENDAS_MIN = 50;
+const NOTA_MIN_NICHO = 4.3, VENDAS_MIN_NICHO = 3, POUCOS = 30;
 
 // Cópia de config.json -> bloqueio_replicas (manter igual) + bebida alcoólica
 const BLOQ = {
@@ -168,8 +169,8 @@ async function shopeePagina(q, sort, page, appId, secret) {
     try { d = JSON.parse(txt); } catch { msg = `HTTP ${r.status} ${txt.slice(0, 40).trim()} 10000`; }
     if (d && !d.errors) return (d.data && d.data.productOfferV2 && d.data.productOfferV2.nodes) || [];
     if (d) msg = JSON.stringify(d.errors).slice(0, 200);
-    if (tentativa >= 3 || !msg.includes("10000")) throw new Error(msg);
-    await new Promise((ok) => setTimeout(ok, 400 * tentativa));
+    if (tentativa >= 5 || !msg.includes("10000")) throw new Error(msg);
+    await new Promise((ok) => setTimeout(ok, 500 * tentativa + Math.floor(Math.random() * 300)));
   }
 }
 
@@ -178,12 +179,18 @@ async function shopee(q, env) {
   if (!appId || !secret) return { status: "sem chave", itens: [] };
   // pedidos espaçados (250 ms): vários juntos fazem a Shopee devolver "System Error 10000"
   const espera = (ms) => new Promise((ok) => setTimeout(ok, ms));
-  const res = await Promise.allSettled(FATIAS_SHOPEE.map(([s, pg], k) => espera(250 * k).then(() => shopeePagina(q, s, pg, appId, secret))));
+  // uma fatia por vez: em paralelo a Shopee quase sempre devolve "System Error 10000" em alguma delas
+  const res = [];
+  for (const [s, pg] of FATIAS_SHOPEE) {
+    try { res.push({ status: "fulfilled", value: await shopeePagina(q, s, pg, appId, secret) }); }
+    catch (e) { res.push({ status: "rejected", reason: e }); }
+    await espera(300);
+  }
   const ok = res.filter((r) => r.status === "fulfilled");
   if (!ok.length) throw res[0].reason;
   const nodes = ok.flatMap((r) => r.value);
   const vistos = new Set();
-  const itens = [];
+  const itens = [], reserva = [];
   for (const n of nodes) {
     if (vistos.has(n.itemId)) continue;
     vistos.add(n.itemId);
@@ -195,10 +202,12 @@ async function shopee(q, env) {
       u: propria ? `https://shopee.com.br/product/${LOJA_PROPRIA}/${n.itemId}` : n.offerLink,
     };
     if (!o.u || !(o.p > 0)) continue;
-    if (!propria && (o.n < NOTA_MIN || o.v < VENDAS_MIN)) continue;
     if (!propria && bloqueado(o.t, o.s)) continue;
-    itens.push(item(o));
+    if (propria || (o.n >= NOTA_MIN && o.v >= VENDAS_MIN)) itens.push(item(o));
+    else if (o.n >= NOTA_MIN_NICHO && o.v >= VENDAS_MIN_NICHO) reserva.push(item(o));
   }
+  // produto de nicho (vitrola, fantasia…) quase não tem 50 vendas: com poucos resultados, entram os bem avaliados com menos vendas
+  if (itens.length < POUCOS) itens.push(...reserva.sort((a, b) => b.v - a.v).slice(0, POUCOS * 2 - itens.length));
   const falhas = res.map((r, k) => r.status === "rejected" ? `${FATIAS_SHOPEE[k].join("/")}: ${String(r.reason).slice(0, 80)}` : null).filter(Boolean);
   return { status: ok.length === res.length ? "ok" : "parcial", itens, falhas };
 }
@@ -422,8 +431,9 @@ export default {
     const algumOk = Object.values(out.fontes).some((v) => v === "ok" || v === "parcial");
     const tudoOk = Object.values(out.fontes).every((v) => v === "ok" || v === "parcial");
     if (cache && tudoOk) {  // com alguma loja falhando, não guarda: a próxima busca tenta de novo
+      const seg = Object.values(out.fontes).every((v) => v === "ok") ? CACHE_SEG : 5 * 60; // parcial: guarda pouco
       ctx.waitUntil(cache.put(chave, new Response(JSON.stringify(out), {
-        headers: { "Content-Type": "application/json", "Cache-Control": `public, max-age=${CACHE_SEG}` },
+        headers: { "Content-Type": "application/json", "Cache-Control": `public, max-age=${seg}` },
       })));
     }
     return json(out, algumOk ? 200 : 502, origem, { "Cache-Control": "public, max-age=300" });

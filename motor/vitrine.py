@@ -32,8 +32,9 @@ def categoria(titulo):
     t = _norm(titulo)
     for chave, _, _, palavras in CATEGORIAS:
         if any(re.search(r"(?<![a-z])" + re.escape(p.strip()) + r"(?![a-z])", t) for p in palavras):
-            # maquiagem/perfume de brinquedo não é beleza
-            if chave == "beleza" and re.search(r"(?<![a-z])brinquedos?(?![a-z])", t):
+            # maquiagem de brinquedo não é beleza; cozinha/ferramenta de brinquedo não é casa
+            if chave in ("beleza", "casa") and re.search(r"(?<![a-z])brinquedos?(?![a-z])", t) and (
+                    chave == "beleza" or re.search(r"(?<![a-z])(infantil|menino|menina|criancas?|faz de conta|de brinquedo)(?![a-z])", t)):
                 return "infantil"
             return chave
     return "outros"
