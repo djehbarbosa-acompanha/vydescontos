@@ -136,20 +136,7 @@
    "shopee-23393062164"
   ]
  },
- "pendentes": [
-  {
-   "arq": "docs/stories/2026-12-14/09h-1-oferta.jpg",
-   "slot": "09",
-   "slug": "st20261214091",
-   "legenda": "Figurinha de LINK:\nhttps://vydescontos.com.br/busca.html?q=conjunto%20infantil%20at%C3%A9%2050&utm_source=instagram&utm_medium=story&utm_campaign=st20261214091"
-  },
-  {
-   "arq": "docs/stories/2026-12-14/09h-2-oferta.jpg",
-   "slot": "09",
-   "slug": "st20261214092",
-   "legenda": "Figurinha de LINK:\nhttps://vydescontos.com.br/busca.html?q=cortina%20de%20led%20at%C3%A9%2080&utm_source=instagram&utm_medium=story&utm_campaign=st20261214092"
-  }
- ],
+ "pendentes": [],
  "publicados": {
   "st20261206091": "17983356290917800",
   "st20261206092": "18232844761334489",
@@ -178,6 +165,8 @@
   "st20261213091": "18123915839076575",
   "st20261213092": "17958669699324683",
   "st20261213133": "18418964737093291",
-  "st20261213134": "18096301952215150"
+  "st20261213134": "18096301952215150",
+  "st20261214091": "17947435593399868",
+  "st20261214092": "18103126139449761"
  }
 }
