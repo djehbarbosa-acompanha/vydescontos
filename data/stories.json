@@ -1,96 +1,92 @@
 {
- "data": "2026-12-13",
+ "data": "2026-12-14",
  "plano": [
   {
    "hora": "09",
    "tipo": "oferta",
-   "slug": "st20261213091",
+   "slug": "st20261214091",
    "item": {
-    "i": "shopee-58251737363",
+    "i": "shopee-21297732100",
     "l": "Shopee",
-    "t": "Kit 2 Cortina De Luz 600 Pisca Pisca Led Decoração De Natal Fio Fada 8 Modos De Piscagem Ajustáveis Com 10 Ganchos",
-    "p": 44.1,
-    "d": 66,
+    "t": "Conjunto 8pçs Talheres de Silicone p/ Bebê c/ Ventosa, Colher, Garfo, Canudo e Babador Infantil",
+    "p": 42.99,
+    "d": 57,
     "n": 4.9,
-    "v": 3350,
-    "img": "https://cf.shopee.com.br/file/br-11134207-81z1k-mi2togn8pmv7a2",
-    "u": "https://s.shopee.com.br/6AnKNjtcIG",
-    "c": "tech",
-    "a": 129.71,
-    "m": 44.1,
-    "x": 48.0,
-    "h": 7
+    "v": 6305,
+    "img": "https://cf.shopee.com.br/file/sg-11134201-8258g-mvr81kw3csuaf2",
+    "u": "https://s.shopee.com.br/1qeLDn0ZAD",
+    "c": "moda",
+    "a": 99.98,
+    "m": 38.99,
+    "x": 42.99,
+    "h": 6
    },
-   "termo": "cortina de luz",
-   "busca": "cortina de luz até 50",
-   "link": "https://vydescontos.com.br/busca.html?q=cortina%20de%20luz%20at%C3%A9%2050&utm_source=instagram&utm_medium=story&utm_campaign=st20261213091"
+   "termo": "conjunto infantil",
+   "busca": "conjunto infantil até 50",
+   "link": "https://vydescontos.com.br/busca.html?q=conjunto%20infantil%20at%C3%A9%2050&utm_source=instagram&utm_medium=story&utm_campaign=st20261214091"
   },
   {
    "hora": "09",
    "tipo": "oferta",
-   "slug": "st20261213092",
+   "slug": "st20261214092",
    "item": {
-    "i": "shopee-28620926406",
+    "i": "shopee-58269228792",
     "l": "Shopee",
-    "t": "Conjunto de mini pe?as e personagens para montar, brinquedo educativo infantil.",
-    "p": 7.95,
-    "d": 69,
+    "t": "Cortina de Luz LED Natal Pisca Pisca Cascata 5m 148 LEDs Decoração Natalina para Janela Porta Parede",
+    "p": 69.99,
+    "d": 53,
     "n": 4.8,
-    "v": 4745,
-    "img": "https://cf.shopee.com.br/file/sg-11134201-7rfie-m3vxlfg4tkbf4c",
-    "u": "https://s.shopee.com.br/1W1UpB1pqB",
-    "c": "moda",
-    "a": 25.65,
-    "m": 7.95,
-    "x": 7.95,
-    "h": 12
+    "v": 10065,
+    "img": "https://cf.shopee.com.br/file/br-11134207-820ld-mtp0rmc3egw2f1",
+    "u": "https://s.shopee.com.br/907XLXHTox",
+    "c": "tech",
+    "a": 148.91,
+    "m": 69.99,
+    "x": 69.99,
+    "h": 4
    },
-   "termo": "conjunto infantil",
-   "busca": "conjunto infantil até 30",
-   "link": "https://vydescontos.com.br/busca.html?q=conjunto%20infantil%20at%C3%A9%2030&utm_source=instagram&utm_medium=story&utm_campaign=st20261213092"
+   "termo": "cortina de led",
+   "busca": "cortina de led até 80",
+   "link": "https://vydescontos.com.br/busca.html?q=cortina%20de%20led%20at%C3%A9%2080&utm_source=instagram&utm_medium=story&utm_campaign=st20261214092"
   },
   {
    "hora": "13",
    "tipo": "pedido",
-   "slug": "st20261213133",
+   "slug": "st20261214133",
    "busca": null,
-   "link": "https://vydescontos.com.br/busca.html?utm_source=instagram&utm_medium=story&utm_campaign=st20261213133"
+   "link": "https://vydescontos.com.br/busca.html?utm_source=instagram&utm_medium=story&utm_campaign=st20261214133"
   },
   {
    "hora": "13",
    "tipo": "oferta",
-   "slug": "st20261213134",
+   "slug": "st20261214134",
    "item": {
-    "i": "shopee-43503562332",
+    "i": "shopee-23393062164",
     "l": "Shopee",
-    "t": "Fio De Fada 2 Metros Luz Da Corda Tirar Festa 20 Leds Pilha Luzes Led Para Bolha Cabine",
-    "p": 7.99,
-    "d": 65,
-    "n": 4.8,
-    "v": 11350,
-    "img": "https://cf.shopee.com.br/file/cn-11134207-820l4-mv8n4zyfnbb927",
-    "u": "https://s.shopee.com.br/qlo1wDv6i",
+    "t": "Kit 10 Fios de Fada 2M Led Para Decoração Festa Arte Presente Ambiente Decorado Charme Baterias",
+    "p": 19.99,
+    "d": 49,
+    "n": 4.9,
+    "v": 1944,
+    "img": "https://cf.shopee.com.br/file/sg-11134201-825at-mti2iibb7lkx1b",
+    "u": "https://s.shopee.com.br/5LEEz75ch5",
     "c": "tech",
-    "a": 22.83,
-    "m": 7.99,
-    "x": 7.99,
-    "h": 7
+    "a": 39.2
    },
-   "termo": "fio de fada",
-   "busca": "fio de fada até 30",
-   "link": "https://vydescontos.com.br/busca.html?q=fio%20de%20fada%20at%C3%A9%2030&utm_source=instagram&utm_medium=story&utm_campaign=st20261213134"
+   "termo": "fios de fada",
+   "busca": "fios de fada até 30",
+   "link": "https://vydescontos.com.br/busca.html?q=fios%20de%20fada%20at%C3%A9%2030&utm_source=instagram&utm_medium=story&utm_campaign=st20261214134"
   },
   {
    "hora": "21",
    "tipo": "buscador",
-   "slug": "st20261213215",
+   "slug": "st20261214215",
    "busca": null,
-   "link": "https://vydescontos.com.br/busca.html?utm_source=instagram&utm_medium=story&utm_campaign=st20261213215"
+   "link": "https://vydescontos.com.br/busca.html?utm_source=instagram&utm_medium=story&utm_campaign=st20261214215"
   }
  ],
  "enviados": [
-  "09",
-  "13"
+  "09"
  ],
  "historico": {
   "2026-12-05": [
@@ -133,9 +129,27 @@
    "shopee-58251737363",
    "shopee-28620926406",
    "shopee-43503562332"
+  ],
+  "2026-12-14": [
+   "shopee-21297732100",
+   "shopee-58269228792",
+   "shopee-23393062164"
   ]
  },
- "pendentes": [],
+ "pendentes": [
+  {
+   "arq": "docs/stories/2026-12-14/09h-1-oferta.jpg",
+   "slot": "09",
+   "slug": "st20261214091",
+   "legenda": "Figurinha de LINK:\nhttps://vydescontos.com.br/busca.html?q=conjunto%20infantil%20at%C3%A9%2050&utm_source=instagram&utm_medium=story&utm_campaign=st20261214091"
+  },
+  {
+   "arq": "docs/stories/2026-12-14/09h-2-oferta.jpg",
+   "slot": "09",
+   "slug": "st20261214092",
+   "legenda": "Figurinha de LINK:\nhttps://vydescontos.com.br/busca.html?q=cortina%20de%20led%20at%C3%A9%2080&utm_source=instagram&utm_medium=story&utm_campaign=st20261214092"
+  }
+ ],
  "publicados": {
   "st20261206091": "17983356290917800",
   "st20261206092": "18232844761334489",
