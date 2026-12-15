@@ -104,6 +104,15 @@ select{background:var(--s1);border:1px solid var(--bd2);color:var(--tx);border-r
 .lojas div{display:flex;gap:10px;flex-wrap:wrap}
 .lojas a{flex:1 1 160px;display:flex;justify-content:space-between;align-items:center;gap:8px;background:var(--s2);border:1px solid var(--bd2);border-radius:12px;padding:11px 14px;font-weight:700;font-size:14px}
 .lojas a:hover{border-color:var(--c1)}.lojas a span{color:var(--mu);font-weight:500;font-size:12px}
+.lojas a.Shopee{background:#ee4d2d;border-color:#ee4d2d;color:#fff}.lojas a.Mercado{background:#ffe600;border-color:#ffe600;color:#2d3277}
+.lojas a.Magalu{background:#0086ff;border-color:#0086ff;color:#fff}.lojas a.Amazon{background:#ff9900;border-color:#ff9900;color:#111}
+.lojas a.Shopee span,.lojas a.Magalu span{color:rgba(255,255,255,.85)}.lojas a.Mercado span,.lojas a.Amazon span{color:rgba(0,0,0,.6)}
+.lojas a:hover{filter:brightness(1.08);transform:translateY(-1px)}
+.lojas.forte{border:2px solid var(--c1);background:linear-gradient(135deg,rgba(34,211,238,.10),rgba(74,222,128,.08))}
+.lojas.forte p{font-size:15px;color:var(--tx)}.lojas.forte a{padding:14px 16px;font-size:15px}
+.lojas.mini{margin-top:12px;padding:10px 12px;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.lojas.mini p{margin:0;flex:0 0 auto}.lojas.mini div{flex:1 1 auto}.lojas.mini a{flex:1 1 110px;padding:8px 12px;font-size:13px}
+@media(max-width:640px){.lojas.mini a{flex:1 1 calc(50% - 10px)}.lojas a span{display:none}}
 .mais{display:block;margin:22px auto 0;background:var(--s1);border:1px solid var(--bd2);border-radius:12px;padding:12px 22px;font-weight:700}
 /* achados: o que aparece antes de qualquer busca (quem chega pelo anúncio ou pela bio) */
 .ach{margin-top:26px}.ach h2{margin:0;font-size:22px;letter-spacing:-.4px}.ach p{margin:6px 0 0;color:var(--mu);font-size:13.5px}
@@ -224,11 +233,15 @@ function filtrados(){let r=FL?R.filter(x=>x.l===FL):R.slice();
   else if(ORD==="nota")r.sort((a,b)=>(b.n||0)-(a.n||0)||(b.v||0)-(a.v||0));
   return r}
 // Lojas sem busca ao vivo liberada (sem API): levamos a pessoa à busca da própria loja, com o link de afiliada.
-function nasLojas(txt){
+// modo: "fim" (depois dos resultados), "mini" (faixa logo abaixo dos destaques), "forte" (no topo, quando achamos pouco)
+function nasLojas(txt,modo="fim"){
   if(!txt)return"";
   const sp=linkLoja("Shopee",txt),ml=linkLoja("Mercado Livre",txt),mg=linkLoja("Magalu",txt),az=linkLoja("Amazon",txt);
-  const b=(u,n)=>!u?"":`<a href="${esc(u)}" target="_blank" rel="noopener sponsored">${n}<span>ver →</span></a>`;
-  return `<div class="lojas"><p>Não achou o que queria? Procure “<b>${esc(txt)}</b>” direto nas lojas (abre a busca da própria loja):</p><div>${b(sp,"Shopee")}${b(ml,"Mercado Livre")}${b(mg,"Magalu")}${b(az,"Amazon")}</div></div>`}
+  const b=(u,n)=>!u?"":`<a class="${n.split(" ")[0]}" href="${esc(u)}" target="_blank" rel="noopener sponsored">${n}<span>${modo==="mini"?"→":"ver tudo →"}</span></a>`;
+  const bts=`<div>${b(sp,"Shopee")}${b(ml,"Mercado Livre")}${b(mg,"Magalu")}${b(az,"Amazon")}</div>`;
+  if(modo==="mini")return `<div class="lojas mini"><p>Ver “<b>${esc(txt)}</b>” em cada loja:</p>${bts}</div>`;
+  if(modo==="forte")return `<div class="lojas forte"><p>🔎 Achamos poucos “<b>${esc(txt)}</b>” no nosso catálogo. Veja <b>todos</b> direto em cada loja:</p>${bts}</div>`;
+  return `<div class="lojas"><p>Não achou o que queria? Procure “<b>${esc(txt)}</b>” direto nas lojas (abre a busca completa da própria loja):</p>${bts}</div>`}
 function card(it){
   const preco=it.p>0?`<b>${brl(it.p)}</b>${it.a?`<s>${brl(it.a)}</s>`:""}`:`<b class="sp">Ver preço na loja</b>`;
   const low=it.h>=5&&it.p>0&&it.p<=it.m?`<span class="low">Menor preço em 30 dias</span>`:"";
@@ -284,11 +297,12 @@ let STATUS="";
 function render(e){
   const r=filtrados();shown=0;
   const lojasTxt=nasLojas(e&&(e.orig||e.txt));document.body.classList.toggle("busca",!!ULT);
-  if(!R.length){$("#area").innerHTML=`${STATUS?`<div class="status">${STATUS}</div>`:""}<div class="vazio">Nada encontrado aqui para “${esc(ULT)}”${e&&e.max?` até ${brl(e.max)}`:""}.<br>Tente uma palavra mais simples ou aumente o valor máximo.</div>${lojasTxt}`;return}
+  if(!R.length){$("#area").innerHTML=`${STATUS?`<div class="status">${STATUS}</div>`:""}${nasLojas(e&&(e.orig||e.txt),"forte")}<div class="vazio">Nada encontrado no nosso catálogo para “${esc(ULT)}”${e&&e.max?` até ${brl(e.max)}`:""}.<br>Use os botões acima para ver tudo em cada loja, ou tente uma palavra mais simples.</div>`;return}
   const cont={};R.forEach(x=>cont[x.l]=(cont[x.l]||0)+1);
   const pal=(e&&e.pal)||entender(ULT).pal,txt=e&&(e.orig||e.txt);
   const {melhor,barato,vendido,rel}=escolhas(pal,ULT);
-  $("#area").innerHTML=`${PRES?`<h2 class="ideias">🎁 Ideias de presente${{mulher:" para ela",homem:" para ele",crianca:" para criança",geral:""}[PRES]}${e&&e.max?` até ${brl(e.max)}`:""}</h2>`:""}<div class="best">${destaque("b1","🏆","Melhor escolha","nota + vendas + preço",melhor)}${destaque("b2","💰","Mais barato","menor preço com nota boa",barato)}${destaque("b3","🔥","Mais vendido","quem mais comprou",vendido)}</div>${porLoja(rel,txt)}
+  const fraca=rel.filter(x=>principal(x,pal,ULT)).length<8;  // poucos produtos que são mesmo o que a pessoa buscou
+  $("#area").innerHTML=`${PRES?`<h2 class="ideias">🎁 Ideias de presente${{mulher:" para ela",homem:" para ele",crianca:" para criança",geral:""}[PRES]}${e&&e.max?` até ${brl(e.max)}`:""}</h2>`:""}${fraca?nasLojas(txt,"forte"):""}<div class="best">${destaque("b1","🏆","Melhor escolha","nota + vendas + preço",melhor)}${destaque("b2","💰","Mais barato","menor preço com nota boa",barato)}${destaque("b3","🔥","Mais vendido","quem mais comprou",vendido)}</div>${fraca?"":nasLojas(txt,"mini")}${porLoja(rel,txt)}
 <div class="status" id="st">${STATUS}</div><div class="bar"><span class="res"><b>${R.length}</b> resultado${R.length>1?"s":""}${e&&(e.max||e.min)?` · ${e.min?"a partir de "+brl(e.min):""}${e.min&&e.max?" e ":""}${e.max?"até "+brl(e.max):""}`:""}</span>
 <select id="ord" aria-label="Ordenar"><option value="rel">Mais relevantes</option><option value="preco">Menor preço</option><option value="desc">Maior desconto</option><option value="vend">Mais vendidos</option><option value="nota">Melhor avaliados</option></select></div>
 <div class="chips" id="lojas"><button class="chip ${FL?"":"on"}" data-l="">Todas as lojas<span class="ct">${R.length}</span></button>${Object.keys(cont).sort().map(l=>`<button class="chip ${FL===l?"on":""}" data-l="${esc(l)}">${esc(l)}<span class="ct">${cont[l]}</span></button>`).join("")}</div>
