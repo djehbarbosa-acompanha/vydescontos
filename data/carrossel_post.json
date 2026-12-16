@@ -1,19 +1,40 @@
 {
- "tipo": "educativo",
- "slug": "edu20261215",
- "tema": "campanha",
- "termo": null,
- "ofertas": [],
- "link_busca": "https://vydescontos.com.br/busca.html?utm_source=instagram&utm_medium=direct&utm_campaign=edu20261215",
- "data_post": "2026-12-15",
- "legenda": "O preço da vitrine não é o preço que você paga. Compare o total 👇\n\nNo link da bio eu comparo Shopee, Mercado Livre, Magalu e Amazon numa busca só.\n\n📌 Salva pra consultar antes de comprar\n📤 Manda pra quem vive comprando online\n🔎 Procure qualquer coisa no link da bio\n\n#vydescontos #achadinhos #ofertas #economia #comprasonline",
- "slides": [
-  "docs/ig/2026-12-15/01.jpg",
-  "docs/ig/2026-12-15/02.jpg",
-  "docs/ig/2026-12-15/03.jpg",
-  "docs/ig/2026-12-15/04.jpg",
-  "docs/ig/2026-12-15/05.jpg",
-  "docs/ig/2026-12-15/06-buscador.jpg"
+ "tipo": "comparacao",
+ "slug": "cmp20261216",
+ "tema": "comparacao",
+ "termo": "conjunto infantil",
+ "ofertas": [
+  {
+   "id": "shopee-28620926406",
+   "titulo": "Conjunto de mini pe?as e personagens para montar, brinquedo educativo ",
+   "preco": 7.95,
+   "loja": "Shopee",
+   "link": "https://s.shopee.com.br/7Aftv9I15A"
+  },
+  {
+   "id": "shopee-22393516179",
+   "titulo": "Conjunto Infantil Masculino De Verão - Camisa + Bermuda - Tamanho 2 Ao",
+   "preco": 29.9,
+   "loja": "Shopee",
+   "link": "https://s.shopee.com.br/qlrDp2pKa"
+  },
+  {
+   "id": "shopee-23793589948",
+   "titulo": "Conjunto De Talheres Infantil De Aço Inoxidável Colher e garfo com Est",
+   "preco": 13.8,
+   "loja": "Shopee",
+   "link": "https://s.shopee.com.br/9pghXAtMkm"
+  }
  ],
- "nome": "preco-final"
+ "link_busca": "https://vydescontos.com.br/busca.html?q=conjunto%20infantil&utm_source=instagram&utm_medium=direct&utm_campaign=cmp20261216",
+ "data_post": "2026-12-16",
+ "legenda": "conjunto infantil: de R$ 7,95 a R$ 29,90 na mesma busca. Qual vale mais? 👇\nConjunto infantil barato e bem avaliado: comparei Shopee, Mercado Livre e Magalu.\n\nMais barato: Conjunto de mini pe?as e personagens… – R$ 7,95 (Shopee)\nMais vendido: Conjunto Infantil Masculino De Verão… – R$ 29,90 (Shopee)\nMelhor nota: Conjunto De Talheres Infantil De Aço… – R$ 13,80 (Shopee)\n\nTodos com nota 4,6 ou mais e muitas vendas. O mais caro nem sempre é o melhor: compare antes. Preço de hoje.\n\n📌 Salva pra consultar antes de comprar\n📤 Manda pra quem vive comprando online\n💬 Comenta LINK que eu te mando os links no direct (ou COMPARA + produto)\n🔎 Procure qualquer coisa no link da bio\n\nLink de afiliado: posso receber comissão, sem custo a mais para você. Preço do momento da publicação; pode mudar na loja.\n\n#vydescontos #achadinhos #ofertas #compararprecos #economia",
+ "slides": [
+  "docs/ig/2026-12-16/01-capa.jpg",
+  "docs/ig/2026-12-16/02-opcao.jpg",
+  "docs/ig/2026-12-16/03-opcao.jpg",
+  "docs/ig/2026-12-16/04-opcao.jpg",
+  "docs/ig/2026-12-16/05-buscador.jpg"
+ ],
+ "nome": null
 }
