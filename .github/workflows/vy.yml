@@ -8,7 +8,7 @@ on:
         type: choice
         options: [criar, looks, vozes, teste, apresentacao, publicar_apresentacao, vsl, publicar_vsl]
         default: teste
-concurrency: { group: vydescontos, cancel-in-progress: false }
+concurrency: { group: vy-heygen, cancel-in-progress: false }
 permissions:
   contents: write
 jobs:
