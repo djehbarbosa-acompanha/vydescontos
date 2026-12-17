@@ -16,5 +16,15 @@
   "Lucilene (madura, clara)": "e808da2329754929803c8bd98dc36857",
   "Thaís (jovem, animada)": "a8c7b58e38c44719b3ab36342f080e95",
   "Lourdes (mais velha, calorosa)": "8514c9f3863c454d80cb32d1488d4e63"
+ },
+ "looks": {
+  "natal": {
+   "id": "1bd07f7196f8563d4aa593947669919a",
+   "status": "processing"
+  },
+  "jeans": {
+   "id": "b3bda0be2a01bfc94672982e18c0247d",
+   "status": "processing"
+  }
  }
 }

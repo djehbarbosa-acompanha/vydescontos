@@ -246,14 +246,26 @@ def looks(cfg):
     os.makedirs("docs/vy/looks", exist_ok=True)
     pedidos = {}
     for nome, roupa in ROUPAS:
-        if (feitos.get(nome) or {}).get("status") == "completed":
+        atual = feitos.get(nome) or {}
+        if atual.get("status") == "completed":
             continue
-        r = _api("POST", "/v3/avatars", {"type": "prompt", "name": f"Vy - {nome}", "prompt": _QUADRO + roupa,
-                                         "avatar_id": base, "aspect_ratio": "9:16"})
+        if atual.get("status") == "processing" and atual.get("id"):  # já pedido antes: só acompanha
+            pedidos[nome] = atual["id"]
+            continue
+        try:
+            r = _api("POST", "/v3/avatars", {"type": "prompt", "name": f"Vy - {nome}", "prompt": _QUADRO + roupa,
+                                             "avatar_id": base, "aspect_ratio": "9:16"})
+        except RuntimeError as erro:
+            if "402" in str(erro) or "insufficient_credit" in str(erro):
+                print("Vy: sem créditos no HeyGen; as outras roupas ficam para depois")
+                break
+            raise
         look = (r.get("avatar_item") or {}).get("id") or _achar(r, ["look_id", "id"])
         print("Vy: look pedido", nome, look)
         if look:
             pedidos[nome] = look
+            feitos[nome] = {"id": look, "status": "processing"}
+            _salvar_estado(e)
         time.sleep(2)
     fim = time.time() + 20 * 60
     while pedidos and time.time() < fim:
