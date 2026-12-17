@@ -41,6 +41,66 @@
     "heygen-avatar-6-turbo"
    ],
    "previa": "docs/vy/looks/jeans.jpg"
+  },
+  "blazer": {
+   "id": "b87e60818349fc7c37833c964d6d99a6",
+   "status": "completed",
+   "engines": [
+    "avatar_v",
+    "avatar_iv",
+    "avatar_iii",
+    "heygen-avatar-6",
+    "heygen-avatar-6-turbo"
+   ],
+   "previa": "docs/vy/looks/blazer.jpg"
+  },
+  "verao": {
+   "id": "5b42e1ce0d767fe2fd0c000a1ba240b8",
+   "status": "completed",
+   "engines": [
+    "avatar_v",
+    "avatar_iv",
+    "avatar_iii",
+    "heygen-avatar-6",
+    "heygen-avatar-6-turbo"
+   ],
+   "previa": "docs/vy/looks/verao.jpg"
+  },
+  "moletom": {
+   "id": "7dd1535acbab046bff41e005a306103c",
+   "status": "completed",
+   "engines": [
+    "avatar_v",
+    "avatar_iv",
+    "avatar_iii",
+    "heygen-avatar-6",
+    "heygen-avatar-6-turbo"
+   ],
+   "previa": "docs/vy/looks/moletom.jpg"
+  },
+  "listrada": {
+   "id": "21a8f10f435584c09f7c401d6ce6ac8f",
+   "status": "completed",
+   "engines": [
+    "avatar_v",
+    "avatar_iv",
+    "avatar_iii",
+    "heygen-avatar-6",
+    "heygen-avatar-6-turbo"
+   ],
+   "previa": "docs/vy/looks/listrada.jpg"
+  },
+  "verde": {
+   "id": "d05ef915af9030f4596772913c2020d5",
+   "status": "completed",
+   "engines": [
+    "avatar_v",
+    "avatar_iv",
+    "avatar_iii",
+    "heygen-avatar-6",
+    "heygen-avatar-6-turbo"
+   ],
+   "previa": "docs/vy/looks/verde.jpg"
   }
  }
 }
