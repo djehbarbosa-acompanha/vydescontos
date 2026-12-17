@@ -23,7 +23,7 @@ POR_PAGINA = 24
 PAGINAS = [
     ("mais-vendidos-da-semana", "Mais vendidos da semana", "__alta__", None, "Em alta"),
     ("air-fryer-barata", "Air fryer barata", "air fryer", None, "Casa e cozinha"),
-    ("fritadeira-eletrica", "Fritadeira elétrica sem óleo", "fritadeira", None, "Casa e cozinha"),
+    ("fritadeira-eletrica", "Fritadeira elétrica", "fritadeira|air fryer", None, "Casa e cozinha"),
     ("panela-de-pressao", "Panela de pressão", "panela pressao", None, "Casa e cozinha"),
     ("jogo-de-panelas", "Jogo de panelas", "jogo panelas", None, "Casa e cozinha"),
     ("frigideira-antiaderente", "Frigideira antiaderente", "frigideira", None, "Casa e cozinha"),
@@ -74,6 +74,16 @@ PAGINAS = [
     ("amigo-secreto-ate-50-reais", "Amigo secreto até 50 reais", "fone bluetooth|caneca|garrafa termica|body splash|kit skincare|luminaria|caixa som|organizador|carregador", 50, "Presentes"),
 ]
 
+# páginas feitas para uma busca exata do Google (ex.: "fritadeira eletrica menor preço", vista no Search Console):
+# título e H1 com as palavras da busca, e quadro "menor preço por loja" em destaque
+FOCO = {
+    "fritadeira-eletrica": {"title": "Fritadeira elétrica: menor preço hoje ({dia}) em {n} lojas | Vydescontos",
+                            "sub": "menor preço hoje", "nome": "fritadeira elétrica (air fryer)"},
+}
+# preço mínimo para não entrar acessório (forma de papel, cesto...) na página do aparelho
+PRECO_MIN = {"fritadeira-eletrica": 100, "air-fryer-barata": 100}
+_FORMAS = {"papel", "forma", "formas", "tapete", "cesto", "descartavel", "descartaveis", "silicone", "grelha", "capa", "refil", "assadeira"}
+
 # palavras que tiram o produto de uma página específica (achados errados vistos no catálogo)
 EXCLUIR = {
     "protetor-solar": {"carro", "parabrisa", "brisa", "veicular"}, "bolsa-feminina": {"necessaire", "elastico", "elasticos"},
@@ -81,6 +91,7 @@ EXCLUIR = {
     "pote-hermetico": {"cachorro", "racao", "pet"}, "tenis-masculino": {"infantil", "menino"},
     "tenis-feminino": {"infantil", "menina"}, "semijoias": {"tag", "saquinho", "saquinhos", "embalagem"},
     "oculos-de-sol": {"guarda", "chuva"}, "chapinha": {"barba"},
+    "fritadeira-eletrica": _FORMAS, "air-fryer-barata": _FORMAS,
 }
 _ELA = {"masculino", "masculina", "infantil", "crianca", "menino", "menina", "necessaire", "termica", "termicas", "lancheira",
         "lancheiras", "limpa", "limpador", "gato", "gatos", "cachorro", "pet", "bebe", "auxiliar", "guarda", "tarraxa",
@@ -143,9 +154,21 @@ def _pontos(it):
             + (1.5 if it.get("q") else 0))  # em alta sobe
 
 
+def menor_por_loja(itens, termo, slug=""):
+    """O mais barato de cada loja entre os confiáveis (nota ≥ 4,5 e vendas, quando a loja informa): responde "menor preço"."""
+    fora, piso = EXCLUIR.get(slug, set()), PRECO_MIN.get(slug, 0)
+    ok = [x for x in itens if (x.get("p") or 0) >= max(piso, 0.01) and x.get("u") and x.get("l") != "Amazon"
+          and not fora & set(_palavras(x["t"])) and (x.get("n") or 0) >= 4.5
+          and ((x.get("v") or 0) >= 50 or x.get("l") == "Magalu") and _casa(x, termo)]
+    por = {}
+    for x in sorted(ok, key=lambda x: x["p"]):
+        por.setdefault(x["l"], x)
+    return sorted(por.values(), key=lambda x: x["p"])
+
+
 def selecionar(itens, termo, maximo=None, slug=""):
-    fora = EXCLUIR.get(slug, set())
-    com_preco = [x for x in itens if (x.get("p") or 0) > 0 and x.get("u") and not fora & set(_palavras(x["t"]))]
+    fora, piso = EXCLUIR.get(slug, set()), PRECO_MIN.get(slug, 0)
+    com_preco = [x for x in itens if (x.get("p") or 0) > max(piso, 0) and x.get("u") and not fora & set(_palavras(x["t"]))]
     if termo == "__alta__":  # radar em alta (motor/alta.py): o que mais acelerou nas vendas
         com_preco = [x for x in com_preco if x.get("q") and (x.get("n") or 0) >= 4.5]
         termo = ""
@@ -222,6 +245,9 @@ CSS = """<style>
 .cta{display:inline-block;margin:6px 0 10px;padding:12px 18px;border-radius:12px;border:1px solid var(--bd2);color:var(--tx);text-decoration:none;font-weight:700}
 .outras{display:flex;flex-wrap:wrap;gap:8px}.outras a{font-size:13px;padding:6px 11px;border:1px solid var(--bd);border-radius:999px;color:var(--mu);text-decoration:none}
 .wrap.larga{max-width:1240px}
+.menores{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px;margin:12px 0 18px}
+.menores a{display:flex;flex-direction:column;gap:4px;background:var(--s1);border:1px solid var(--bd2);border-radius:14px;padding:12px 14px;text-decoration:none;color:var(--mu)}
+.menores b{font-size:22px;color:var(--tx)}.menores small{font-size:12px;line-height:1.35}.menores .ir{color:var(--c2);font-weight:700;font-size:13px;margin-top:2px}
 </style>"""
 
 TOPO = """<!doctype html><html lang="pt-BR"><head><meta charset="utf-8">
@@ -254,15 +280,21 @@ RODAPE = """</main>
 """
 
 
-def _pagina(slug, titulo, termo, maximo, grupo, itens, amazon, todas, cfg, hoje):
+def _pagina(slug, titulo, termo, maximo, grupo, itens, amazon, todas, cfg, hoje, menores=()):
     url = f"{SITE}/c/{slug}.html"
-    nome = re.sub(r"\s+barat[oa]$", "", titulo.lower())  # "Air fryer barata" -> "air fryer"
+    foco = FOCO.get(slug) or {}
+    nome = foco.get("nome") or re.sub(r"\s+barat[oa]$", "", titulo.lower())  # "Air fryer barata" -> "air fryer"
     dia = hoje.strftime("%d/%m/%Y")
+    # o grid mostra também o mais barato de cada loja (quem procura "menor preço" quer vê-lo)
+    for x in menores:
+        if x["i"] not in {y["i"] for y in itens}:
+            itens = (itens[:-1] if len(itens) >= POR_PAGINA else itens) + [x]
+    melhor = itens[0]
     lojas = sorted({x["l"] for x in itens} | ({"Amazon"} if amazon else set()))
     barato = min(itens, key=lambda x: x["p"])
-    melhor = itens[0]
-    h1 = f"{titulo}: melhores preços hoje" if not maximo else f"{titulo}: achados bem avaliados"
-    title = f"{h1} ({dia}) | Vydescontos"
+    sub = foco.get("sub") or ("melhores preços hoje" if not maximo else "achados bem avaliados")
+    h1 = f"{titulo}: {sub}"
+    title = foco["title"].format(dia=dia, n=len(lojas)) if foco.get("title") else f"{h1} ({dia}) | Vydescontos"
     desc = (f"{len(itens)} opções de {nome} comparadas em {', '.join(lojas)}. "
             f"A partir de {_brl(barato['p'])}, com nota e vendas de cada loja. Atualizado em {dia}.")
     q = titulo.lower() if "|" in termo else (termo or titulo.lower())
@@ -281,6 +313,9 @@ def _pagina(slug, titulo, termo, maximo, grupo, itens, amazon, todas, cfg, hoje)
         (f"Qual {nome} tem melhor avaliação?" if not maximo else "Qual presente tem melhor avaliação?",
          f"Entre os que comparamos, {melhor['t']} ({melhor['l']}) tem nota {melhor['n']:.1f}".replace(".", ",", 1)
          + (f" e {melhor['v']:,} vendas.".replace(",", ".") if melhor.get("v") else ".")),
+    ] + ([(f"Onde comprar {nome} com menor preço?",
+            "Hoje, o mais barato de cada loja (entre os bem avaliados): "
+            + "; ".join(f"{x['l']} {_brl(x['p'])}" for x in menores) + ".")] if len(menores) >= 2 else []) + [
         ("Os preços são confiáveis?",
          "Mostramos o preço que cada loja informa no dia da atualização. Preço, frete e cupom podem mudar: vale sempre o que aparecer na loja na hora da compra."),
     ]
@@ -296,7 +331,7 @@ def _pagina(slug, titulo, termo, maximo, grupo, itens, amazon, todas, cfg, hoje)
     ]
     corpo = [
         f'<p class="atual"><a href="/c/">Categorias</a> › {_e(grupo)}</p>',
-        f"<h1>{_e(titulo)}: <em>{'o que está em alta' if termo == '__alta__' else 'melhores preços hoje' if not maximo else 'achados bem avaliados'}</em></h1>",
+        f"<h1>{_e(titulo)}: <em>{'o que está em alta' if termo == '__alta__' else _e(sub)}</em></h1>",
         f'<p class="lead">Comparamos {len(itens)} opções de {_e(nome)} em {_e(", ".join(lojas))}, '
         f"só com produtos bem avaliados e com muitas vendas. Atualizado em {dia}.</p>",
         '<div class="resumo">'
@@ -304,8 +339,15 @@ def _pagina(slug, titulo, termo, maximo, grupo, itens, amazon, todas, cfg, hoje)
         f'<div>Melhor avaliado<b>★ {melhor["n"]:.1f}</b>{_e(melhor["l"])}</div>'.replace(".", ",", 1)
         + f'<div>Lojas comparadas<b>{len(lojas)}</b>{_e(", ".join(lojas))}</div></div>',
         f'<a class="cta" href="{busca}">🔎 Ver todos os resultados no buscador (atualiza na hora)</a>',
-        '<div class="grid">' + "".join(_card(x) for x in itens) + "</div>",
     ]
+    if len(menores) >= 2:
+        corpo.append(f"<h2>Menor preço de {_e(nome)} em cada loja hoje</h2><div class=\"menores\">"
+                     + "".join(f'<a href="{_e(x["u"])}" target="_blank" rel="sponsored nofollow noopener">'
+                               f'<span class="loja">{_e(x["l"])}</span><b>{_brl(x["p"])}</b><small>{_e(x["t"][:70])}</small>'
+                               f'<small>★ {x["n"]:.1f}'.replace(".", ",", 1) + (f' · {x["v"]:,} vendidos'.replace(",", ".") if x.get("v") else "")
+                               + '</small><span class="ir">Ver na loja ›</span></a>' for x in menores) + "</div>")
+        corpo.append(f"<h2>Todas as opções de {_e(nome)} comparadas</h2>")
+    corpo.append('<div class="grid">' + "".join(_card(x) for x in itens) + "</div>")
     if amazon:
         corpo.append("<h2>Também na Amazon</h2><div class=\"grid\">" + "".join(_card_amazon(x) for x in amazon) + "</div>")
     corpo.append("<h2>Perguntas frequentes</h2>" + "".join(f"<h3 style=\"font-size:16px;margin:18px 0 4px\">{_e(p)}</h3><p>{_e(r)}</p>" for p, r in perguntas))
@@ -341,7 +383,8 @@ def gerar(cfg=None, catalogo="docs/catalogo.json"):
         slug, titulo, termo, maximo, grupo = p
         sel, amazon = selecionar(itens, termo, maximo, slug)
         with open(f"{PASTA}/{slug}.html", "w", encoding="utf-8") as f:
-            f.write(_pagina(slug, titulo, termo, maximo, grupo, sel, amazon, feitas, cfg, hoje))
+            menores = menor_por_loja(itens, termo, slug) if termo and termo != "__alta__" and not maximo else []
+            f.write(_pagina(slug, titulo, termo, maximo, grupo, sel, amazon, feitas, cfg, hoje, menores))
     _indice(feitas, cfg, hoje)
     _sitemap(feitas, hoje)
     _llms(feitas, itens, hoje)
