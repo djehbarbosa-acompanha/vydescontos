@@ -22,7 +22,13 @@ def _chamar(query):
 def buscar(palavra, limite=30):
     """sortType 2 = mais vendidos."""
     q = "{productOfferV2(keyword:%s,sortType:2,page:1,limit:%d){nodes{%s}}}" % (json.dumps(palavra, ensure_ascii=False), limite, CAMPOS)
-    return _ofertas(_chamar(q))
+    for t in range(1, 4):  # a Shopee devolve "System Error 10000" à toa: tenta de novo
+        try:
+            return _ofertas(_chamar(q))
+        except RuntimeError as e:
+            if t == 3 or "10000" not in str(e):
+                raise
+            time.sleep(1.5 * t)
 
 
 def buscar_categoria(cat_id, pagina=1, limite=50, tentativas=3):

@@ -76,12 +76,22 @@ def _shopee(cfg):
         print("Catálogo: termos em alta incluídos:", ", ".join(extras))
     termos += extras
     itens = alta.top_shopee()  # lista oficial de mais vendidos (marcados com top=True)
+    falhos = []
     for t in termos:
         try:
             itens += shopee.buscar(t, limite=50)
         except Exception as e:
-            print("Catálogo: Shopee falhou em", t, e)
+            falhos.append(t)
         time.sleep(0.4)
+    if falhos:  # segunda passada, mais devagar, nas buscas que falharam
+        time.sleep(5)
+        for t in list(falhos):
+            try:
+                itens += shopee.buscar(t, limite=50); falhos.remove(t)
+            except Exception as e:
+                print("Catálogo: Shopee falhou em", t, str(e)[:80])
+            time.sleep(1.0)
+    print(f"Catálogo: {len(termos) - len(falhos)} de {len(termos)} buscas da Shopee deram certo")
     # mais vendidos de cada categoria da Shopee: pega o que nenhuma palavra da lista cobre (vitrola, fantasia…)
     paginas = int(cfg.get("busca_categorias_paginas", 2))
     # A API usa números "globais" de categoria (não os do link do site): descobre pelos produtos de várias buscas
