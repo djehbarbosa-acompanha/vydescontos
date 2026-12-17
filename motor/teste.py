@@ -41,6 +41,12 @@ except Exception as e:
 print(f"Conexão OK: {len(ofertas)} ofertas recebidas.")
 for o in ofertas:
     print(f"- {o['titulo'][:70]} | R$ {o['preco']:.2f} | {o['desconto']}% OFF | comissão {o['comissao']*100:.1f}%")
+try:  # mais vendidos por categoria (catálogo): Áudio e Brinquedos
+    for cat in (11059971, 11059982):
+        cats = shopee.buscar_categoria(cat, 1, limite=5)
+        print(f"Categoria {cat}: {len(cats)} ofertas -", " / ".join(o["titulo"][:40] for o in cats[:3]))
+except Exception as e:
+    print("Aviso: busca por categoria falhou:", e)
 if os.environ.get("TELEGRAM_TOKEN"):
     print("Telegram configurado.")
 else:

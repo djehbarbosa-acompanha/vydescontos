@@ -22,7 +22,23 @@ def _chamar(query):
 def buscar(palavra, limite=30):
     """sortType 2 = mais vendidos."""
     q = "{productOfferV2(keyword:%s,sortType:2,page:1,limit:%d){nodes{%s}}}" % (json.dumps(palavra, ensure_ascii=False), limite, CAMPOS)
-    d = _chamar(q)
+    return _ofertas(_chamar(q))
+
+
+def buscar_categoria(cat_id, pagina=1, limite=50, tentativas=3):
+    """Mais vendidos de uma categoria inteira da Shopee (productCatId; o número está no link: ...-cat.11059973).
+    Tenta de novo no "System Error 10000", que a Shopee devolve à toa."""
+    q = "{productOfferV2(productCatId:%d,sortType:2,page:%d,limit:%d){nodes{%s}}}" % (int(cat_id), pagina, limite, CAMPOS)
+    for t in range(1, tentativas + 1):
+        try:
+            return _ofertas(_chamar(q))
+        except RuntimeError as e:
+            if t == tentativas or "10000" not in str(e):
+                raise
+            time.sleep(1.0 * t)
+
+
+def _ofertas(d):
     ofertas = []
     for n in d["productOfferV2"]["nodes"]:
         ofertas.append({

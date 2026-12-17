@@ -9,6 +9,8 @@ Uso (no GitHub Actions, workflow "Vy (HeyGen)", ou local com a chave exportada):
   python motor/vy.py criar     -> cria o avatar a partir do prompt (config → instagram_estrategia.vy.prompt),
                                   salva o id em data/vy.json e a foto em docs/vy/previa.jpg
   python motor/vy.py vozes     -> lista vozes femininas em português e grava a 1ª em data/vy.json
+  python motor/vy.py looks     -> cria as roupas novas da Vy (mesmo rosto) listadas em ROUPAS; fotos em docs/vy/looks/
+                                  O Reels de cada dia usa uma roupa diferente (rodízio); sem looks prontos, usa a roupa de sempre.
   python motor/vy.py teste     -> monta o Reels de hoje com a Vy em docs/vy/teste.mp4 (não publica)
   python motor/vy.py roteiro   -> só mostra o roteiro de hoje (sem chave)
 """
@@ -123,6 +125,27 @@ PROMPT = ("Photorealistic vertical 9:16 half-body portrait of a fully synthetic 
 
 NOME = "Vy - Vydescontos"
 
+# Guarda-roupa da Vy: cada item vira um "look" no HeyGen, gerado a partir do rosto da Vy de sempre (avatar_id).
+# Mesmo enquadramento do avatar base (selfie, rosto no terço de cima) para a bolha do Reels continuar certa.
+_QUADRO = ("Same woman, same face, same red wavy hair. Vertical 9:16 selfie-video framing, half body, face in the upper third, "
+           "looking straight at the camera, bright friendly smile, sharp focus. ")
+ROUPAS = [
+    ("natal", "Wearing a cozy red knit Christmas sweater with a subtle white snowflake pattern, small gold earrings; "
+              "living room with a softly blurred decorated Christmas tree and warm lights behind her."),
+    ("jeans", "Wearing a light-wash denim jacket over a plain white t-shirt, thin gold necklace; "
+              "bright modern apartment with plants, natural daylight, softly blurred."),
+    ("blazer", "Wearing an elegant lilac blazer over a simple black top, small pearl earrings; "
+               "clean home office with a laptop and shelves softly blurred, natural light."),
+    ("verao", "Wearing a light yellow linen shirt with rolled sleeves over a white tank top, hair loose; "
+              "sunny balcony with plants and a blurred city view, summer daylight."),
+    ("moletom", "Wearing a comfy oversized pastel pink hoodie, hair in a loose high ponytail; "
+                "cozy bedroom with soft blurred fairy lights, relaxed weekend vibe."),
+    ("listrada", "Wearing a navy and white striped long-sleeve top, small silver hoop earrings; "
+                 "bright kitchen with shelves and plants softly blurred, morning light."),
+    ("verde", "Wearing an emerald green satin blouse, gold hoop earrings; "
+              "stylish living room with a ring light reflection in the eyes, warm evening light, softly blurred."),
+]
+
 
 def _achar(obj, chaves):
     """Primeiro valor de uma das chaves, procurando em qualquer nível do JSON (a resposta do HeyGen varia)."""
@@ -213,11 +236,68 @@ def vozes(cfg):
 
 
 # ---------------- vídeo ----------------
-def falar(texto, cfg, destino, resolucao="720p", legenda=None):
+def looks(cfg):
+    """Cria no HeyGen as roupas de ROUPAS que ainda não existem, sempre a partir do rosto da Vy base."""
+    e = estado()
+    base = e.get("avatar_id")
+    if not base:
+        sys.exit("Crie a Vy primeiro (python motor/vy.py criar).")
+    feitos = e.setdefault("looks", {})
+    os.makedirs("docs/vy/looks", exist_ok=True)
+    pedidos = {}
+    for nome, roupa in ROUPAS:
+        if (feitos.get(nome) or {}).get("status") == "completed":
+            continue
+        r = _api("POST", "/v3/avatars", {"type": "prompt", "name": f"Vy - {nome}", "prompt": _QUADRO + roupa,
+                                         "avatar_id": base, "aspect_ratio": "9:16"})
+        look = (r.get("avatar_item") or {}).get("id") or _achar(r, ["look_id", "id"])
+        print("Vy: look pedido", nome, look)
+        if look:
+            pedidos[nome] = look
+        time.sleep(2)
+    fim = time.time() + 20 * 60
+    while pedidos and time.time() < fim:
+        time.sleep(15)
+        for nome, look in list(pedidos.items()):
+            info = _api("GET", f"/v3/avatars/looks/{look}")
+            st = _achar(info, ["status"])
+            if st in ("processing", "pending", None):
+                continue
+            item = {"id": look, "status": st, "engines": _achar(info, ["supported_api_engines"])}
+            foto = _achar(info, ["preview_image_url", "image_url"])
+            if st == "completed" and foto:
+                _baixar(foto, f"docs/vy/looks/{nome}.jpg"); item["previa"] = f"docs/vy/looks/{nome}.jpg"
+            feitos[nome] = item
+            print("Vy: look", nome, st, _achar(info, ["message"]) or "")
+            del pedidos[nome]
+            _salvar_estado(e)
+    for nome, look in pedidos.items():
+        feitos[nome] = {"id": look, "status": "processing"}
+    _salvar_estado(e)
+    print("Looks prontos:", [n for n, v in feitos.items() if v.get("status") == "completed"])
+
+
+def avatar_do_dia(cfg, dia=None):
+    """Roupa do dia: rodízio entre a Vy de sempre e os looks prontos (no Natal, a roupa de Natal)."""
+    e, c = estado(), conf(cfg)
+    dia = dia or datetime.now(BRT).date()
+    prontos = {n: v["id"] for n, v in (e.get("looks") or {}).items() if v.get("status") == "completed" and v.get("id")}
+    if not c.get("trocar_roupa", True) or not prontos:
+        return e["avatar_id"]
+    if "natal" in prontos and dia.month == 12 and dia.day in (24, 25):
+        return prontos["natal"]
+    ordem = [e["avatar_id"]] + [prontos[n] for n, _ in ROUPAS if n in prontos and n != "natal"]
+    if "natal" in prontos and dia.month == 12:
+        ordem.append(prontos["natal"])
+    return ordem[dia.toordinal() % len(ordem)]
+
+
+def falar(texto, cfg, destino, resolucao="720p", legenda=None, avatar=None):
     """Pede o vídeo do avatar falando o texto e baixa o mp4. Devolve o caminho.
-    legenda="caminho.srt": também baixa as legendas com o tempo de cada frase (se o HeyGen mandar)."""
+    legenda="caminho.srt": também baixa as legendas com o tempo de cada frase (se o HeyGen mandar).
+    avatar: look a usar (padrão: a Vy de sempre)."""
     c, e = conf(cfg), estado()
-    corpo = {"type": "avatar", "avatar_id": e["avatar_id"], "voice_id": e["voice_id"], "script": texto,
+    corpo = {"type": "avatar", "avatar_id": avatar or e["avatar_id"], "voice_id": e["voice_id"], "script": texto,
              "title": f"Vy {datetime.now(BRT):%Y-%m-%d}", "aspect_ratio": "9:16", "resolution": resolucao,
              "voice_settings": {"speed": c["velocidade"]}}  # sem "locale": a voz já é pt-BR e o HeyGen recusa sotaque pt-BR
     if legenda:
@@ -324,7 +404,18 @@ def aplicar(post, video_base, cfg, dia=None):
     try:
         texto = roteiro(post)
         print("Vy: roteiro ->", texto)
-        av = falar(texto, cfg, os.path.join(tmp, "avatar.mp4"))
+        try:
+            look = avatar_do_dia(cfg, dia)
+        except Exception:
+            look = None
+        print("Vy: roupa do dia ->", look)
+        try:
+            av = falar(texto, cfg, os.path.join(tmp, "avatar.mp4"), avatar=look)
+        except Exception as ex:
+            if not look or look == estado().get("avatar_id"):
+                raise
+            print("Vy: o look do dia falhou, uso a roupa de sempre ->", ex)
+            av = falar(texto, cfg, os.path.join(tmp, "avatar.mp4"))
         final = os.path.join(tmp, "final.mp4")
         montar(video_base, av, final, cfg)
         shutil.move(final, video_base)
@@ -352,6 +443,8 @@ if __name__ == "__main__":
         criar(cfg)
     elif acao == "vozes":
         vozes(cfg)
+    elif acao == "looks":
+        looks(cfg)
     elif acao == "vsl":
         import vy_vsl
         vy_vsl.gerar(cfg, falso="--falso" in sys.argv, nova="--nova" in sys.argv)

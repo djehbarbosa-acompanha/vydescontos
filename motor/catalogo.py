@@ -15,6 +15,20 @@ SAIDA = "docs/catalogo.json"
 PRECOS = "data/precos.json"
 DIAS_HIST = 90
 
+# Categorias da Shopee (shopee.com.br/all_categories, número no link "-cat.N").
+# De fora: Alimentos e Bebidas (bebida alcoólica), Automóveis, Motocicletas e Shopee Doações.
+CATEGORIAS_SHOPEE = [
+    (11059978, "Acessórios de Moda"), (11117089, "Acessórios para Veículos"), (11059991, "Animais Domésticos"),
+    (11059974, "Beleza"), (11059997, "Bolsas Femininas"), (11059985, "Bolsas Masculinas"),
+    (11059982, "Brinquedos e Hobbies"), (11059983, "Casa e Construção"), (11059988, "Celulares e Dispositivos"),
+    (11059977, "Computadores e Acessórios"), (11059976, "Câmeras e Drones"), (11059984, "Eletrodomésticos"),
+    (11059992, "Esportes e Lazer"), (11059980, "Jogos e Consoles"), (11059975, "Livros e Revistas"),
+    (11059973, "Moda Infantil"), (11059989, "Mãe e Bebê"), (11059993, "Papelaria"), (11059996, "Relógios"),
+    (11059998, "Roupas Femininas"), (11059986, "Roupas Masculinas"), (11116689, "Roupas Plus Size"),
+    (11059999, "Sapatos Femininos"), (11059987, "Sapatos Masculinos"), (11059981, "Saúde"),
+    (11059995, "Viagens e Bagagens"), (11059971, "Áudio"),
+]
+
 TERMOS = [
     "fone bluetooth", "smartwatch", "caixa de som bluetooth", "carregador turbo", "power bank", "mouse sem fio",
     "teclado", "ring light", "câmera de segurança", "lâmpada inteligente", "tv box", "suporte celular",
@@ -68,6 +82,21 @@ def _shopee(cfg):
         except Exception as e:
             print("Catálogo: Shopee falhou em", t, e)
         time.sleep(0.4)
+    # mais vendidos de cada categoria da Shopee: pega o que nenhuma palavra da lista cobre (vitrola, fantasia…)
+    paginas = int(cfg.get("busca_categorias_paginas", 2))
+    for cat, nome in CATEGORIAS_SHOPEE:
+        n = 0
+        for pg in range(1, paginas + 1):
+            try:
+                novos = shopee.buscar_categoria(cat, pg)
+            except Exception as e:
+                print("Catálogo: Shopee falhou na categoria", nome, e)
+                break
+            itens += novos; n += len(novos)
+            time.sleep(0.4)
+            if len(novos) < 50:
+                break
+        print(f"Catálogo: categoria {nome}: {n}")
     nota, vend = cfg.get("busca_nota_minima", 4.5), cfg.get("busca_vendas_minimas", 50)
     itens = [o for o in itens if o["nota"] >= nota and o["vendas"] >= vend]
     return filtro.filtrar(itens, cfg.get("bloqueio_replicas"))
