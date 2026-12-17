@@ -1,0 +1,30 @@
+name: Catálogo agora
+# Manual: refaz o catálogo do buscador na hora (ex.: lote novo), sem postar nada no Instagram/Telegram.
+on:
+  workflow_dispatch: {}
+concurrency: { group: vydescontos, cancel-in-progress: false }
+permissions:
+  contents: write
+jobs:
+  catalogo:
+    runs-on: ubuntu-latest
+    env:
+      SHOPEE_APP_ID: ${{ secrets.SHOPEE_APP_ID }}
+      SHOPEE_SECRET: ${{ secrets.SHOPEE_SECRET }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - run: pip install pillow
+      - name: Teste da Shopee (inclui busca por categoria)
+        run: python motor/teste.py || true
+      - name: Catálogo
+        run: python motor/so_catalogo.py
+      - name: Salvar
+        run: |
+          git config user.name "motor-ofertas"
+          git config user.email "motor@users.noreply.github.com"
+          git add data docs
+          git diff --cached --quiet || git commit -m "Catálogo atualizado"
+          git pull --rebase -q && git push
+          python motor/indexnow.py --forcar || true
