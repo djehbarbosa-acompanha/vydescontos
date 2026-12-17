@@ -84,7 +84,19 @@ def _shopee(cfg):
         time.sleep(0.4)
     # mais vendidos de cada categoria da Shopee: pega o que nenhuma palavra da lista cobre (vitrola, fantasia…)
     paginas = int(cfg.get("busca_categorias_paginas", 2))
-    for cat, nome in CATEGORIAS_SHOPEE:
+    # A API usa números "globais" de categoria (não os do link do site): descobre pelos produtos de várias buscas
+    globais = {}
+    for t in termos[:40]:
+        try:
+            for c, n in shopee.categorias_de(t).items():
+                globais[c] = globais.get(c, 0) + n
+        except Exception as e:
+            print("Catálogo: categorias de", t, "falhou", e)
+            break
+        time.sleep(0.3)
+    cats = [(c, f"global {c}") for c, _ in sorted(globais.items(), key=lambda x: -x[1])] or CATEGORIAS_SHOPEE
+    print("Catálogo: categorias da API:", len(cats), [c for c, _ in cats[:30]])
+    for cat, nome in cats[:30]:
         n = 0
         for pg in range(1, paginas + 1):
             try:

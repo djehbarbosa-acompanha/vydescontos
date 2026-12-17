@@ -38,6 +38,17 @@ def buscar_categoria(cat_id, pagina=1, limite=50, tentativas=3):
             time.sleep(1.0 * t)
 
 
+def categorias_de(palavra, limite=50):
+    """Números de categoria (globais) que a API usa, tirados dos produtos de uma busca: {nivel1: quantos}."""
+    q = "{productOfferV2(keyword:%s,sortType:2,page:1,limit:%d){nodes{itemId productCatIds}}}" % (json.dumps(palavra, ensure_ascii=False), limite)
+    cont = {}
+    for n in _chamar(q)["productOfferV2"]["nodes"]:
+        ids = n.get("productCatIds") or []
+        if ids:
+            cont[ids[0]] = cont.get(ids[0], 0) + 1
+    return cont
+
+
 def _ofertas(d):
     ofertas = []
     for n in d["productOfferV2"]["nodes"]:
