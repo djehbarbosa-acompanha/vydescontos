@@ -101,10 +101,10 @@ def _shopee(cfg):
             for c, n in shopee.categorias_de(t).items():
                 globais[c] = globais.get(c, 0) + n
         except Exception as e:
-            print("Catálogo: categorias de", t, "falhou", e)
-            break
-        time.sleep(0.3)
-    cats = [(c, f"global {c}") for c, _ in sorted(globais.items(), key=lambda x: -x[1])] or CATEGORIAS_SHOPEE
+            print("Catálogo: categorias de", t, "falhou", str(e)[:80])
+        time.sleep(0.4)
+    # os números do link do site (CATEGORIAS_SHOPEE) a API não aceita: sem os globais, pula esta parte
+    cats = [(c, f"global {c}") for c, _ in sorted(globais.items(), key=lambda x: -x[1])]
     print("Catálogo: categorias da API:", len(cats), [c for c, _ in cats[:30]])
     for cat, nome in cats[:30]:
         n = 0
