@@ -92,8 +92,8 @@ def _png_texto(txt, caminho, tam=30, cor=(232, 238, 244, 255)):
 
 
 # ---------- telas do buscador ----------
-def _exemplo():
-    termo, teto = EXEMPLO
+def _exemplo(exemplo=None):
+    termo, teto = exemplo or EXEMPLO
     itens = insta.carregar_catalogo()
     todos = [it for it in insta.buscar(itens, termo, teto) if it.get("p")]
     bons = [it for it in todos if insta.principal(it, termo, True) and it["l"] != "Amazon" and (it.get("n") or 0) >= 4.6]
@@ -210,17 +210,18 @@ def legenda_post(cfg):
 
 
 def gerar(cfg, falso=False, nova=False, roteiro=None, saida=SAIDA, fala=FALA, fala_srt=FALA_SRT, post_arq=POST,
-          legenda=None, rodape=AVISO, manchete=None, tipo="apresentacao"):
+          legenda=None, rodape=AVISO, manchete=None, tipo="apresentacao", exemplo=None, look=None):
     """Também gera a VSL (motor/vy_vsl.py), com outro roteiro, outros arquivos e outro rodapé."""
     roteiro = roteiro or ROTEIRO
     os.makedirs("docs/vy", exist_ok=True)
-    post = _exemplo()
+    post = _exemplo(exemplo)
+    avatar = ((vy.estado().get("looks") or {}).get(look) or {}).get("id") if look else None  # roupa (data/vy.json → looks)
     print("Apresentação: exemplo de busca ->", post["busca"], f"({post['achados']} resultados)")
     tmp = tempfile.mkdtemp(prefix="apav")
     av, srt = fala, fala_srt  # a gravação da Vy fica guardada: ajuste visual depois não gasta crédito
     texto = vy.falado(" ".join(roteiro))
     print("Apresentação: roteiro falado ->", texto)
-    assinatura = hashlib.sha1((texto + json.dumps(vy.estado().get("avatar_id")) + json.dumps(vy.estado().get("voice_id"))).encode()).hexdigest()[:12]
+    assinatura = hashlib.sha1((texto + json.dumps(avatar or vy.estado().get("avatar_id")) + json.dumps(vy.estado().get("voice_id"))).encode()).hexdigest()[:12]
     try:
         antes = json.load(open(post_arq, encoding="utf-8")).get("fala")
     except Exception:
@@ -235,7 +236,7 @@ def gerar(cfg, falso=False, nova=False, roteiro=None, saida=SAIDA, fala=FALA, fa
     else:
         if os.path.exists(srt):
             os.remove(srt)
-        vy.falar(texto, cfg, av, resolucao="1080p", legenda=srt)
+        vy.falar(texto, cfg, av, resolucao="1080p", legenda=srt, avatar=avatar)
     dur = vy._ffprobe_dur(reels._ffmpeg(), av)
     cues = []
     if os.path.exists(srt):
