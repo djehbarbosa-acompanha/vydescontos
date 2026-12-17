@@ -20,11 +20,27 @@
  "looks": {
   "natal": {
    "id": "1bd07f7196f8563d4aa593947669919a",
-   "status": "processing"
+   "status": "completed",
+   "engines": [
+    "avatar_v",
+    "avatar_iv",
+    "avatar_iii",
+    "heygen-avatar-6",
+    "heygen-avatar-6-turbo"
+   ],
+   "previa": "docs/vy/looks/natal.jpg"
   },
   "jeans": {
    "id": "b3bda0be2a01bfc94672982e18c0247d",
-   "status": "processing"
+   "status": "completed",
+   "engines": [
+    "avatar_v",
+    "avatar_iv",
+    "avatar_iii",
+    "heygen-avatar-6",
+    "heygen-avatar-6-turbo"
+   ],
+   "previa": "docs/vy/looks/jeans.jpg"
   }
  }
 }
