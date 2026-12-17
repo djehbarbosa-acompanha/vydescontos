@@ -156,20 +156,7 @@
    "shopee-58208398435"
   ]
  },
- "pendentes": [
-  {
-   "arq": "docs/stories/2026-12-17/13h-3-pedido.jpg",
-   "slot": "13",
-   "slug": "st20261217133",
-   "legenda": "Story de pedido: sem figurinha (as pessoas mandam COMPARA + produto no direct)."
-  },
-  {
-   "arq": "docs/stories/2026-12-17/13h-4-oferta.jpg",
-   "slot": "13",
-   "slug": "st20261217134",
-   "legenda": "Figurinha de LINK:\nhttps://vydescontos.com.br/busca.html?q=brinquedo%20at%C3%A9%2030&utm_source=instagram&utm_medium=story&utm_campaign=st20261217134"
-  }
- ],
+ "pendentes": [],
  "publicados": {
   "st20261206091": "17983356290917800",
   "st20261206092": "18232844761334489",
@@ -208,6 +195,8 @@
   "st20261216091": "18148227556610403",
   "st20261216092": "18660492217039786",
   "st20261216133": "18142274401637557",
-  "st20261216134": "18481302541138134"
+  "st20261216134": "18481302541138134",
+  "st20261217133": "18138848773761764",
+  "st20261217134": "18114290360227853"
  }
 }
