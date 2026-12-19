@@ -165,20 +165,7 @@
    "shopee-40661495346"
   ]
  },
- "pendentes": [
-  {
-   "arq": "docs/stories/2026-12-19/13h-3-pedido.jpg",
-   "slot": "13",
-   "slug": "st20261219133",
-   "legenda": "Story de pedido: sem figurinha (as pessoas mandam COMPARA + produto no direct)."
-  },
-  {
-   "arq": "docs/stories/2026-12-19/13h-4-oferta.jpg",
-   "slot": "13",
-   "slug": "st20261219134",
-   "legenda": "Figurinha de LINK:\nhttps://vydescontos.com.br/busca.html?q=decora%C3%A7%C3%A3o%20natal%20at%C3%A9%2030&utm_source=instagram&utm_medium=story&utm_campaign=st20261219134"
-  }
- ],
+ "pendentes": [],
  "publicados": {
   "st20261206091": "17983356290917800",
   "st20261206092": "18232844761334489",
@@ -225,6 +212,8 @@
   "st20261218133": "18168023194501077",
   "st20261218134": "18293067052290809",
   "st20261219091": "17917540050664867",
-  "st20261219092": "18668891005008692"
+  "st20261219092": "18668891005008692",
+  "st20261219133": "18113900969200069",
+  "st20261219134": "18146073988625375"
  }
 }
