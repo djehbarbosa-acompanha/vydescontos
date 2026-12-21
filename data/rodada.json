@@ -1,94 +1,93 @@
 {
  "ofertas": [
   {
-   "loja": "Shopee",
-   "id": "shopee-26313492876",
-   "titulo": "Bloco De Construção De Natal Série Papai Noel Rena Quebra-Cabeça Montagem Tijolos Decoração De Mesa Brinquedos Infantis Para O Miúdo Presente",
-   "preco": 6.55,
-   "desconto": 93,
-   "comissao": 0.03,
-   "imagem": "https://cf.shopee.com.br/file/sg-11134201-7rdyo-m13xoc765m5ae8",
-   "link": "https://s.shopee.com.br/6fjmQSgvAZ",
-   "vendas": 7989,
+   "loja": "Mercado Livre",
+   "id": "ml-817144920f46",
+   "titulo": "Samsung Galaxy Watch8 Smartwatch 40mm BT Galaxy AI - Grafite",
+   "preco": 1035.0,
+   "desconto": 62,
+   "comissao": 0.0,
+   "imagem": "https://http2.mlstatic.com/D_Q_NP_2X_783024-MLA110125232386_042026-AB.webp",
+   "link": "https://meli.la/1mVfc2B",
+   "vendas": 5000,
    "nota": 4.9,
-   "shop": "MagicMart.br",
    "links": {
-    "telegram": "https://s.shopee.com.br/115Qz6nKB7",
-    "whatsapp": "https://s.shopee.com.br/9pgpVLFlWD",
-    "instagram": "https://s.shopee.com.br/9KkYuQHbGw",
-    "pinterest": "https://s.shopee.com.br/4B2SkvfFwo",
-    "site": "https://s.shopee.com.br/60U6wIYgnn"
+    "telegram": "https://meli.la/1mVfc2B",
+    "whatsapp": "https://meli.la/1mVfc2B",
+    "instagram": "https://meli.la/1mVfc2B",
+    "pinterest": "https://meli.la/1mVfc2B",
+    "site": "https://meli.la/1mVfc2B"
    },
    "data": "2026-12-21",
-   "card": "docs/cards/shopee-26313492876.jpg",
-   "link_vitrine": "https://s.shopee.com.br/60U6wIYgnn"
+   "card": "docs/cards/ml-817144920f46.jpg",
+   "link_vitrine": "https://meli.la/1mVfc2B"
+  },
+  {
+   "loja": "Shopee",
+   "id": "shopee-20699892486",
+   "titulo": "Sapateira 4/5 Andares Organizador de Sapatos Tênis 8/10 Pares Desmontável Multiuso para Sapatos, Livros e Brinquedos",
+   "preco": 19.59,
+   "desconto": 55,
+   "comissao": 0.03,
+   "imagem": "https://cf.shopee.com.br/file/br-11134207-81z1k-mhm77p5j0ruu03",
+   "link": "https://s.shopee.com.br/80FBK89pyT",
+   "vendas": 3696,
+   "nota": 4.6,
+   "shop": "MANGO-SHOP",
+   "links": {
+    "telegram": "https://s.shopee.com.br/4fyjbPoGHO",
+    "whatsapp": "https://s.shopee.com.br/4VfJP6oYJJ",
+    "instagram": "https://s.shopee.com.br/115REg2DjZ",
+    "pinterest": "https://s.shopee.com.br/3B9voeu6rY",
+    "site": "https://s.shopee.com.br/BWKF9536t"
+   },
+   "data": "2026-12-21",
+   "card": "docs/cards/shopee-20699892486.jpg",
+   "link_vitrine": "https://s.shopee.com.br/BWKF9536t"
   },
   {
    "loja": "Magalu",
-   "id": "mg-19f6a592e5bc",
-   "titulo": "Escova Secadora Mondial ES-02-BI 1200W",
-   "preco": 115.68,
-   "desconto": 47,
+   "id": "mg-5e1b86087c11",
+   "titulo": "Smart TV 65 pol TCL 4K UHD QLED 65T6C Google TV 2026",
+   "preco": 3499.0,
+   "desconto": 58,
    "comissao": 0.0,
-   "imagem": "https://a-static.mlcdn.com.br/400x400/escova-secadora-mondial-es-02-bi-1200w-3-niveis-de-temperatura-tourmaline-ion/magazineluiza/237252900/7903f76ed357412870a429dbdd75780c.jpg",
-   "link": "https://www.magazinevoce.com.br/magazinein_2469289/escova-secadora-mondial-es-02-bi-1200w-3-niveis-de-temperatura-tourmaline-ion/p/237252900/pf/esse/",
+   "imagem": "https://a-static.mlcdn.com.br/400x400/smart-tv-65-tcl-4k-uhd-qled-65t6c-google-tv-2026/magazineluiza/241872900/a1cc0bfbffbfde3b77107eeb8d13beb7.jpg",
+   "link": "https://www.magazinevoce.com.br/magazinein_2469289/smart-tv-65-tcl-4k-uhd-qled-65t6c-google-tv-2026/p/241872900/et/elit/",
    "vendas": 0,
    "nota": 4.8,
    "links": {
-    "telegram": "https://www.magazinevoce.com.br/magazinein_2469289/escova-secadora-mondial-es-02-bi-1200w-3-niveis-de-temperatura-tourmaline-ion/p/237252900/pf/esse/",
-    "whatsapp": "https://www.magazinevoce.com.br/magazinein_2469289/escova-secadora-mondial-es-02-bi-1200w-3-niveis-de-temperatura-tourmaline-ion/p/237252900/pf/esse/",
-    "instagram": "https://www.magazinevoce.com.br/magazinein_2469289/escova-secadora-mondial-es-02-bi-1200w-3-niveis-de-temperatura-tourmaline-ion/p/237252900/pf/esse/",
-    "pinterest": "https://www.magazinevoce.com.br/magazinein_2469289/escova-secadora-mondial-es-02-bi-1200w-3-niveis-de-temperatura-tourmaline-ion/p/237252900/pf/esse/",
-    "site": "https://www.magazinevoce.com.br/magazinein_2469289/escova-secadora-mondial-es-02-bi-1200w-3-niveis-de-temperatura-tourmaline-ion/p/237252900/pf/esse/"
+    "telegram": "https://www.magazinevoce.com.br/magazinein_2469289/smart-tv-65-tcl-4k-uhd-qled-65t6c-google-tv-2026/p/241872900/et/elit/",
+    "whatsapp": "https://www.magazinevoce.com.br/magazinein_2469289/smart-tv-65-tcl-4k-uhd-qled-65t6c-google-tv-2026/p/241872900/et/elit/",
+    "instagram": "https://www.magazinevoce.com.br/magazinein_2469289/smart-tv-65-tcl-4k-uhd-qled-65t6c-google-tv-2026/p/241872900/et/elit/",
+    "pinterest": "https://www.magazinevoce.com.br/magazinein_2469289/smart-tv-65-tcl-4k-uhd-qled-65t6c-google-tv-2026/p/241872900/et/elit/",
+    "site": "https://www.magazinevoce.com.br/magazinein_2469289/smart-tv-65-tcl-4k-uhd-qled-65t6c-google-tv-2026/p/241872900/et/elit/"
    },
    "data": "2026-12-21",
-   "card": "docs/cards/mg-19f6a592e5bc.jpg",
-   "link_vitrine": "https://www.magazinevoce.com.br/magazinein_2469289/escova-secadora-mondial-es-02-bi-1200w-3-niveis-de-temperatura-tourmaline-ion/p/237252900/pf/esse/"
+   "card": "docs/cards/mg-5e1b86087c11.jpg",
+   "link_vitrine": "https://www.magazinevoce.com.br/magazinein_2469289/smart-tv-65-tcl-4k-uhd-qled-65t6c-google-tv-2026/p/241872900/et/elit/"
   },
   {
    "loja": "Mercado Livre",
-   "id": "ml-08221a5ff0c0",
-   "titulo": "Liquidificador Pratic Turbo, Mondial, 550W - L-98-B",
-   "preco": 98.51,
-   "desconto": 36,
+   "id": "ml-303751a138a0",
+   "titulo": "Vitafor Creatina Monohidratada 300g em Pó - Pote",
+   "preco": 57.33,
+   "desconto": 53,
    "comissao": 0.0,
-   "imagem": "https://http2.mlstatic.com/D_Q_NP_2X_929681-MLA99450771766_112025-AB.webp",
-   "link": "https://meli.la/2rvsgAm",
-   "vendas": 10000,
-   "nota": 4.8,
+   "imagem": "https://http2.mlstatic.com/D_Q_NP_2X_834265-MLA122804878171_112026-AB.webp",
+   "link": "https://meli.la/28kEW4G",
+   "vendas": 250000,
+   "nota": 4.9,
    "links": {
-    "telegram": "https://meli.la/2rvsgAm",
-    "whatsapp": "https://meli.la/2rvsgAm",
-    "instagram": "https://meli.la/2rvsgAm",
-    "pinterest": "https://meli.la/2rvsgAm",
-    "site": "https://meli.la/2rvsgAm"
+    "telegram": "https://meli.la/28kEW4G",
+    "whatsapp": "https://meli.la/28kEW4G",
+    "instagram": "https://meli.la/28kEW4G",
+    "pinterest": "https://meli.la/28kEW4G",
+    "site": "https://meli.la/28kEW4G"
    },
    "data": "2026-12-21",
-   "card": "docs/cards/ml-08221a5ff0c0.jpg",
-   "link_vitrine": "https://meli.la/2rvsgAm"
-  },
-  {
-   "loja": "Shopee",
-   "id": "shopee-28913493255",
-   "titulo": "DIY Bloco De Construção De Natal Boneco De Neve Elk Papai Noel Modelo Micro Tijolo Árvore Decoração Crianças Brinquedo Presente",
-   "preco": 6.59,
-   "desconto": 93,
-   "comissao": 0.03,
-   "imagem": "https://cf.shopee.com.br/file/sg-11134201-7rdw5-m13xxmtujkr2bd",
-   "link": "https://s.shopee.com.br/50bYA8xBZr",
-   "vendas": 6937,
-   "nota": 4.8,
-   "shop": "MagicMart.br",
-   "links": {
-    "telegram": "https://s.shopee.com.br/4LLsxEj1OP",
-    "whatsapp": "https://s.shopee.com.br/5frGXgeMGD",
-    "instagram": "https://s.shopee.com.br/7pvl7fW6rg",
-    "pinterest": "https://s.shopee.com.br/9pgpVLO5Ey",
-    "site": "https://s.shopee.com.br/4VfJ9XirwA"
-   },
-   "data": "2026-12-21",
-   "card": "docs/cards/shopee-28913493255.jpg",
-   "link_vitrine": "https://s.shopee.com.br/4VfJ9XirwA"
+   "card": "docs/cards/ml-303751a138a0.jpg",
+   "link_vitrine": "https://meli.la/28kEW4G"
   }
  ]
 }
