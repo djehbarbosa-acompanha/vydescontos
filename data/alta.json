@@ -130,14 +130,6 @@
    "por_dia": 317.8
   },
   {
-   "id": "shopee-58267389495",
-   "por_dia": 311.5
-  },
-  {
-   "id": "shopee-23398902784",
-   "por_dia": 310.0
-  },
-  {
    "id": "shopee-43079698414",
    "por_dia": 309.9
   },
@@ -148,6 +140,14 @@
   {
    "id": "shopee-58255021739",
    "por_dia": 300.4
+  },
+  {
+   "id": "shopee-57519352753",
+   "por_dia": 296.0
+  },
+  {
+   "id": "shopee-20399896346",
+   "por_dia": 291.9
   },
   {
    "id": "shopee-21798200941",
@@ -174,24 +174,20 @@
    "por_dia": 270.3
   },
   {
-   "id": "shopee-41086701355",
-   "por_dia": 263.0
+   "id": "shopee-23597644324",
+   "por_dia": 264.8
   },
   {
-   "id": "shopee-22498904658",
-   "por_dia": 259.3
+   "id": "shopee-41086701355",
+   "por_dia": 263.0
   },
   {
    "id": "shopee-22993878328",
    "por_dia": 258.6
   },
   {
-   "id": "shopee-22894783227",
-   "por_dia": 253.0
-  },
-  {
-   "id": "shopee-58212231943",
-   "por_dia": 250.3
+   "id": "shopee-21697752855",
+   "por_dia": 251.0
   },
   {
    "id": "shopee-18598350302",
@@ -234,12 +230,16 @@
    "por_dia": 221.4
   },
   {
-   "id": "shopee-18997733881",
-   "por_dia": 221.0
-  },
-  {
    "id": "shopee-23294690027",
    "por_dia": 214.5
+  },
+  {
+   "id": "shopee-47915836868",
+   "por_dia": 211.4
+  },
+  {
+   "id": "shopee-58217626503",
+   "por_dia": 211.3
   },
   {
    "id": "shopee-58260237454",
@@ -278,15 +278,11 @@
    "por_dia": 0
   },
   {
-   "id": "shopee-58261912921",
-   "por_dia": 112.5
-  },
-  {
-   "id": "shopee-22693536592",
+   "id": "shopee-49168648378",
    "por_dia": 0
   },
   {
-   "id": "shopee-49168648378",
+   "id": "shopee-22693536592",
    "por_dia": 0
   },
   {
@@ -310,6 +306,10 @@
    "por_dia": 0
   },
   {
+   "id": "shopee-22892833180",
+   "por_dia": 0
+  },
+  {
    "id": "shopee-22394461600",
    "por_dia": 0
   },
@@ -318,7 +318,7 @@
    "por_dia": 161.0
   },
   {
-   "id": "shopee-58272599735",
+   "id": "shopee-23698384152",
    "por_dia": 0
   }
  ],
@@ -338,6 +338,10 @@
   {
    "termo": "fone bluetooth",
    "pontos": 11.8
+  },
+  {
+   "termo": "romantic crown",
+   "pontos": 10.8
   },
   {
    "termo": "toyadent pasta",
@@ -378,15 +382,12 @@
   {
    "termo": "máscara teia",
    "pontos": 6
-  },
-  {
-   "termo": "bolsa de praia",
-   "pontos": 6
   }
  ],
  "novos_termos": [
   "saco saquinho",
   "fita dupla",
+  "romantic crown",
   "toyadent pasta",
   "bola antiestresse",
   "ganchos adesivos",
@@ -403,11 +404,10 @@
   "lencol jogo",
   "limpa banheiro",
   "lança bolhas",
-  "cerave loção",
-  "infantil caixa"
+  "cerave loção"
  ],
  "fontes": {
   "shopee_top": 61,
-  "acelerando": 1444
+  "acelerando": 1503
  }
 }
