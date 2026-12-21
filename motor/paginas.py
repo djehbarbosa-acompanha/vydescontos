@@ -79,9 +79,23 @@ PAGINAS = [
 FOCO = {
     "fritadeira-eletrica": {"title": "Fritadeira elétrica: menor preço hoje ({dia}) em {n} lojas | Vydescontos",
                             "sub": "menor preço hoje", "nome": "fritadeira elétrica (air fryer)"},
+    # buscas vistas no Search Console: "camera de segurança preço", "quanto custa uma câmera de segurança?"...
+    "camera-de-seguranca": {"title": "Câmera de segurança: preço hoje ({dia}) em {n} lojas | Vydescontos",
+                            "sub": "preço hoje e onde comprar mais barato", "nome": "câmera de segurança",
+                            "faixa": True,
+                            "guia": [
+                                ("Wi-Fi e aplicativo", "As câmeras Wi-Fi mandam a imagem para o celular por um aplicativo (Yoosee, iCSee, Mibo, Tapo...). "
+                                 "Antes de comprar, veja qual aplicativo a câmera usa e se ela funciona na rede de 2,4 GHz da sua casa."),
+                                ("Interna, externa ou lâmpada", "Para área externa, procure proteção contra água (IP65 ou IP66). "
+                                 "As de lâmpada encaixam no bocal E27 e são as mais fáceis de instalar."),
+                                ("Visão noturna e 360°", "Infravermelho mostra a imagem no escuro em preto e branco; algumas têm visão noturna colorida. "
+                                 "Modelos com giro de 360° (PTZ) cobrem o cômodo todo com uma câmera só."),
+                                ("Onde fica a gravação", "Muitas gravam em cartão de memória (vendido à parte) ou em nuvem, que pode ser paga. "
+                                 "Confira isso na página do produto antes de comparar só o preço."),
+                            ]},
 }
 # preço mínimo para não entrar acessório (forma de papel, cesto...) na página do aparelho
-PRECO_MIN = {"fritadeira-eletrica": 100, "air-fryer-barata": 100}
+PRECO_MIN = {"fritadeira-eletrica": 100, "air-fryer-barata": 100, "camera-de-seguranca": 30}
 _FORMAS = {"papel", "forma", "formas", "tapete", "cesto", "descartavel", "descartaveis", "silicone", "grelha", "capa", "refil", "assadeira"}
 
 # palavras que tiram o produto de uma página específica (achados errados vistos no catálogo)
@@ -92,6 +106,8 @@ EXCLUIR = {
     "tenis-feminino": {"infantil", "menina"}, "semijoias": {"tag", "saquinho", "saquinhos", "embalagem"},
     "oculos-de-sol": {"guarda", "chuva"}, "chapinha": {"barba"},
     "fritadeira-eletrica": _FORMAS, "air-fryer-barata": _FORMAS,
+    "camera-de-seguranca": {"fotografica", "instantanea", "instax", "filmadora", "esportiva", "acao", "veicular", "automotiva",
+                            "re", "falsa", "fake", "cartao", "webcam", "infantil", "brinquedo", "selfie", "lomografica"},
 }
 _ELA = {"masculino", "masculina", "infantil", "crianca", "menino", "menina", "necessaire", "termica", "termicas", "lancheira",
         "lancheiras", "limpa", "limpador", "gato", "gatos", "cachorro", "pet", "bebe", "auxiliar", "guarda", "tarraxa",
@@ -286,9 +302,16 @@ def _pagina(slug, titulo, termo, maximo, grupo, itens, amazon, todas, cfg, hoje,
     nome = foco.get("nome") or re.sub(r"\s+barat[oa]$", "", titulo.lower())  # "Air fryer barata" -> "air fryer"
     dia = hoje.strftime("%d/%m/%Y")
     # o grid mostra também o mais barato de cada loja (quem procura "menor preço" quer vê-lo)
-    for x in menores:
-        if x["i"] not in {y["i"] for y in itens}:
-            itens = (itens[:-1] if len(itens) >= POR_PAGINA else itens) + [x]
+    ja = {y["i"] for y in itens}
+    novos = [x for x in menores if x["i"] not in ja]
+    if novos:  # entram no lugar dos últimos da lista (nunca no lugar de outro "menor preço")
+        fixos = {x["i"] for x in menores}
+        sobra = POR_PAGINA - len(novos)
+        manter, k = [], 0
+        for y in itens:
+            if y["i"] in fixos or k < sobra - sum(1 for z in itens if z["i"] in fixos):
+                manter.append(y); k += y["i"] not in fixos
+        itens = manter + novos
     melhor = itens[0]
     lojas = sorted({x["l"] for x in itens} | ({"Amazon"} if amazon else set()))
     barato = min(itens, key=lambda x: x["p"])
@@ -316,6 +339,10 @@ def _pagina(slug, titulo, termo, maximo, grupo, itens, amazon, todas, cfg, hoje,
     ] + ([(f"Onde comprar {nome} com menor preço?",
             "Hoje, o mais barato de cada loja (entre os bem avaliados): "
             + "; ".join(f"{x['l']} {_brl(x['p'])}" for x in menores) + ".")] if len(menores) >= 2 else []) + [
+    ] + ([(f"Quanto custa uma {nome}?",
+            f"Hoje, entre {len(itens)} opções bem avaliadas, os preços vão de {_brl(min(x['p'] for x in itens))} a {_brl(max(x['p'] for x in itens))}; "
+            f"a metade custa até {_brl(sorted(x['p'] for x in itens)[len(itens) // 2])}. Modelos de marca, externos ou com duas lentes costumam ficar na parte de cima.")]
+          if foco.get("faixa") else []) + [
         ("Os preços são confiáveis?",
          "Mostramos o preço que cada loja informa no dia da atualização. Preço, frete e cupom podem mudar: vale sempre o que aparecer na loja na hora da compra."),
     ]
@@ -351,6 +378,8 @@ def _pagina(slug, titulo, termo, maximo, grupo, itens, amazon, todas, cfg, hoje,
     if amazon:
         corpo.append("<h2>Também na Amazon</h2><div class=\"grid\">" + "".join(_card_amazon(x) for x in amazon) + "</div>")
     corpo.append("<h2>Perguntas frequentes</h2>" + "".join(f"<h3 style=\"font-size:16px;margin:18px 0 4px\">{_e(p)}</h3><p>{_e(r)}</p>" for p, r in perguntas))
+    if foco.get("guia"):
+        corpo.append(f"<h2>Como escolher {_e(nome)}</h2>" + "".join(f"<h3 style=\"font-size:16px;margin:18px 0 4px\">{_e(a)}</h3><p>{_e(b)}</p>" for a, b in foco["guia"]))
     corpo.append('<div class="box"><p><b>Como escolhemos:</b> o Vydescontos consulta as lojas todo dia, tira produto com nota baixa, '
                  'poucas vendas, réplica ou marca falsificada, e ordena pelos mais confiáveis. Os links podem ser de afiliado: '
                  'se você comprar, a loja paga uma comissão sem custo a mais para você. <a href="/sobre.html">Saiba mais</a>.</p></div>')
