@@ -175,20 +175,7 @@
    "shopee-22798465103"
   ]
  },
- "pendentes": [
-  {
-   "arq": "docs/stories/2026-12-21/13h-3-pedido.jpg",
-   "slot": "13",
-   "slug": "st20261221133",
-   "legenda": "Story de pedido: sem figurinha (as pessoas mandam COMPARA + produto no direct)."
-  },
-  {
-   "arq": "docs/stories/2026-12-21/13h-4-oferta.jpg",
-   "slot": "13",
-   "slug": "st20261221134",
-   "legenda": "Figurinha de LINK:\nhttps://vydescontos.com.br/busca.html?q=perfume%20at%C3%A9%2050&utm_source=instagram&utm_medium=story&utm_campaign=st20261221134"
-  }
- ],
+ "pendentes": [],
  "publicados": {
   "st20261206091": "17983356290917800",
   "st20261206092": "18232844761334489",
@@ -243,6 +230,8 @@
   "st20261220133": "18097398059206711",
   "st20261220134": "18041025482896331",
   "st20261221091": "18104349080209959",
-  "st20261221092": "18129284563939749"
+  "st20261221092": "18129284563939749",
+  "st20261221133": "18063966155569739",
+  "st20261221134": "18124168306769166"
  }
 }
