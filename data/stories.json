@@ -180,20 +180,7 @@
    "shopee-22793967394"
   ]
  },
- "pendentes": [
-  {
-   "arq": "docs/stories/2026-12-22/09h-1-oferta.jpg",
-   "slot": "09",
-   "slug": "st20261222091",
-   "legenda": "Figurinha de LINK:\nhttps://vydescontos.com.br/busca.html?q=saco%20saquinho%20at%C3%A9%2030&utm_source=instagram&utm_medium=story&utm_campaign=st20261222091"
-  },
-  {
-   "arq": "docs/stories/2026-12-22/09h-2-oferta.jpg",
-   "slot": "09",
-   "slug": "st20261222092",
-   "legenda": "Figurinha de LINK:\nhttps://vydescontos.com.br/busca.html?q=brinquedo%20at%C3%A9%2030&utm_source=instagram&utm_medium=story&utm_campaign=st20261222092"
-  }
- ],
+ "pendentes": [],
  "publicados": {
   "st20261206091": "17983356290917800",
   "st20261206092": "18232844761334489",
@@ -250,6 +237,8 @@
   "st20261221091": "18104349080209959",
   "st20261221092": "18129284563939749",
   "st20261221133": "18063966155569739",
-  "st20261221134": "18124168306769166"
+  "st20261221134": "18124168306769166",
+  "st20261222091": "17922202476499227",
+  "st20261222092": "18133327418512947"
  }
 }
