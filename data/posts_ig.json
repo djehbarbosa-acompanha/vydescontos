@@ -1,4 +1,30 @@
 {
+ "18095042312256244": {
+  "tipo": "comparacao",
+  "slug": "cmp20261223",
+  "tema": "comparacao",
+  "termo": "air fryer",
+  "ofertas": [
+   {
+    "id": "shopee-20199206047",
+    "titulo": "Air Fryer Britânia 4,2L Dura Mais 1500W BFR38",
+    "preco": 209.9,
+    "loja": "Shopee",
+    "link": "https://s.shopee.com.br/8poMGIzWoa"
+   },
+   {
+    "id": "ml-ef8b9f5f4bed",
+    "titulo": "Air Fryer Dako 5 Litros Inox Digital 1700W Painel Touch 8 Funções e Ce",
+    "preco": 217.15,
+    "loja": "Mercado Livre",
+    "link": "https://meli.la/2hySETg"
+   }
+  ],
+  "link_busca": "https://vydescontos.com.br/busca.html?q=air%20fryer&utm_source=instagram&utm_medium=direct&utm_campaign=cmp20261223",
+  "data_post": "2026-12-23",
+  "nome": null,
+  "data": "2026-12-23T22:14:41.900477+00:00"
+ },
  "17936493219165905": {
   "tipo": "reels",
   "slug": "reels20261223",
