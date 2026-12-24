@@ -1,88 +1,93 @@
 {
- "data": "2026-12-23",
+ "data": "2026-12-24",
  "plano": [
   {
    "hora": "09",
    "tipo": "oferta",
-   "slug": "st20261223091",
+   "slug": "st20261224091",
    "item": {
-    "i": "shopee-23538103474",
+    "i": "shopee-58216546452",
     "l": "Shopee",
-    "t": "Saco Organza - Saquinho Para Lembrancinha 7x9 Diversas Cores - 20/50/100 Unidades - Nybc",
-    "p": 11.8,
-    "d": 39,
+    "t": "Saquinhos Saco Organza 7x9/ 9x12/ 10x15/ 13x18/15x20/17x23/20x30 Branco Lembrancinha Natal Jóia Festa Casamento",
+    "p": 18.99,
+    "d": 62,
     "n": 4.9,
-    "v": 4309,
-    "img": "https://cf.shopee.com.br/file/br-11134207-7r98o-lw8ynwnwhfv66c",
-    "u": "https://s.shopee.com.br/5qAf9hfrum",
-    "c": "outros",
-    "a": 19.34,
-    "m": 10.08,
-    "x": 11.8,
-    "h": 9
+    "v": 595,
+    "img": "https://cf.shopee.com.br/file/br-11134207-820li-mv7eatrav1mr52",
+    "u": "https://s.shopee.com.br/AKdAstJuDH",
+    "c": "presentes",
+    "a": 49.97,
+    "m": 18.99,
+    "x": 18.99,
+    "h": 10
    },
    "termo": "saco saquinho",
    "busca": "saco saquinho até 30",
-   "link": "https://vydescontos.com.br/busca.html?q=saco%20saquinho%20at%C3%A9%2030&utm_source=instagram&utm_medium=story&utm_campaign=st20261223091"
+   "link": "https://vydescontos.com.br/busca.html?q=saco%20saquinho%20at%C3%A9%2030&utm_source=instagram&utm_medium=story&utm_campaign=st20261224091"
   },
   {
    "hora": "09",
    "tipo": "oferta",
-   "slug": "st20261223092",
+   "slug": "st20261224092",
    "item": {
-    "i": "shopee-58260574058",
+    "i": "shopee-41086701355",
     "l": "Shopee",
-    "t": "Abacate De Brinquedo Para Gatos Com Catnip Erva Gato Natural Envio imediato",
-    "p": 8.99,
-    "d": 62,
-    "n": 4.9,
-    "v": 3627,
-    "img": "https://cf.shopee.com.br/file/br-11134207-820l6-mo69xuj0581tc0",
-    "u": "https://s.shopee.com.br/AKd9ISLM5b",
+    "t": "Brinquedo Puzzle Interativo Bola Fidget Spinner Quebra-Cabeça Giratório Anti Estresse Infantil 4 Cores",
+    "p": 13.99,
+    "d": 60,
+    "n": 4.8,
+    "v": 3694,
+    "img": "https://cf.shopee.com.br/file/br-11134207-820l5-mvdmb3lyedxde9",
+    "u": "https://s.shopee.com.br/4LLxkRx0Gt",
     "c": "infantil",
-    "a": 23.66
+    "a": 34.98,
+    "m": 13.99,
+    "x": 13.99,
+    "h": 7,
+    "q": 1
    },
    "termo": "brinquedo",
    "busca": "brinquedo até 30",
-   "link": "https://vydescontos.com.br/busca.html?q=brinquedo%20at%C3%A9%2030&utm_source=instagram&utm_medium=story&utm_campaign=st20261223092"
+   "link": "https://vydescontos.com.br/busca.html?q=brinquedo%20at%C3%A9%2030&utm_source=instagram&utm_medium=story&utm_campaign=st20261224092"
   },
   {
    "hora": "13",
    "tipo": "pedido",
-   "slug": "st20261223133",
+   "slug": "st20261224133",
    "busca": null,
-   "link": "https://vydescontos.com.br/busca.html?utm_source=instagram&utm_medium=story&utm_campaign=st20261223133"
+   "link": "https://vydescontos.com.br/busca.html?utm_source=instagram&utm_medium=story&utm_campaign=st20261224133"
   },
   {
    "hora": "13",
    "tipo": "oferta",
-   "slug": "st20261223134",
+   "slug": "st20261224134",
    "item": {
-    "i": "shopee-53856601132",
+    "i": "shopee-58222340354",
     "l": "Shopee",
-    "t": "Kit 5/10/50/100 Laços facil Para Presente Pronto em Cetim Com Filete Dourado Tamanhos P / M e G",
-    "p": 9.99,
-    "d": 68,
+    "t": "Decoração de Natal Feliz Natal com Cortinas Metalizadas e Balões Papai Noel, Árvore, Bengala e Meia para Festa e Ceia",
+    "p": 13.99,
+    "d": 69,
     "n": 4.9,
-    "v": 6380,
-    "img": "https://cf.shopee.com.br/file/br-11134207-820m0-ml9wixy8lyx0dc",
-    "u": "https://s.shopee.com.br/gScUlIFKk",
-    "c": "presentes",
-    "a": 31.22,
-    "m": 9.99,
-    "x": 9.99,
-    "h": 18
+    "v": 5915,
+    "img": "https://cf.shopee.com.br/file/sg-11134201-8258p-mw7ylxui093565",
+    "u": "https://s.shopee.com.br/7fcPhzlemL",
+    "c": "casa",
+    "a": 45.13,
+    "m": 13.99,
+    "x": 17.99,
+    "h": 5,
+    "q": 1
    },
-   "termo": "kit presente",
-   "busca": "kit presente até 30",
-   "link": "https://vydescontos.com.br/busca.html?q=kit%20presente%20at%C3%A9%2030&utm_source=instagram&utm_medium=story&utm_campaign=st20261223134"
+   "termo": "decoração natal",
+   "busca": "decoração natal até 30",
+   "link": "https://vydescontos.com.br/busca.html?q=decora%C3%A7%C3%A3o%20natal%20at%C3%A9%2030&utm_source=instagram&utm_medium=story&utm_campaign=st20261224134"
   },
   {
    "hora": "21",
    "tipo": "buscador",
-   "slug": "st20261223215",
+   "slug": "st20261224215",
    "busca": null,
-   "link": "https://vydescontos.com.br/busca.html?utm_source=instagram&utm_medium=story&utm_campaign=st20261223215"
+   "link": "https://vydescontos.com.br/busca.html?utm_source=instagram&utm_medium=story&utm_campaign=st20261224215"
   }
  ],
  "enviados": [
@@ -179,9 +184,27 @@
    "shopee-23538103474",
    "shopee-58260574058",
    "shopee-53856601132"
+  ],
+  "2026-12-24": [
+   "shopee-58216546452",
+   "shopee-41086701355",
+   "shopee-58222340354"
   ]
  },
- "pendentes": [],
+ "pendentes": [
+  {
+   "arq": "docs/stories/2026-12-24/09h-1-oferta.jpg",
+   "slot": "09",
+   "slug": "st20261224091",
+   "legenda": "Figurinha de LINK:\nhttps://vydescontos.com.br/busca.html?q=saco%20saquinho%20at%C3%A9%2030&utm_source=instagram&utm_medium=story&utm_campaign=st20261224091"
+  },
+  {
+   "arq": "docs/stories/2026-12-24/09h-2-oferta.jpg",
+   "slot": "09",
+   "slug": "st20261224092",
+   "legenda": "Figurinha de LINK:\nhttps://vydescontos.com.br/busca.html?q=brinquedo%20at%C3%A9%2030&utm_source=instagram&utm_medium=story&utm_campaign=st20261224092"
+  }
+ ],
  "publicados": {
   "st20261206133": "18478785367138214",
   "st20261206134": "18109014608529335",
