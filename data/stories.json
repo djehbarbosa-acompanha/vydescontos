@@ -190,23 +190,8 @@
    "shopee-58203115581"
   ]
  },
- "pendentes": [
-  {
-   "arq": "docs/stories/2026-12-25/09h-1-oferta.jpg",
-   "slot": "09",
-   "slug": "st20261225091",
-   "legenda": "Figurinha de LINK:\nhttps://vydescontos.com.br/busca.html?q=protetor%20solar%20at%C3%A9%2030&utm_source=instagram&utm_medium=story&utm_campaign=st20261225091"
-  },
-  {
-   "arq": "docs/stories/2026-12-25/09h-2-oferta.jpg",
-   "slot": "09",
-   "slug": "st20261225092",
-   "legenda": "Figurinha de LINK:\nhttps://vydescontos.com.br/busca.html?q=ventilador%20de%20teto%20at%C3%A9%2050&utm_source=instagram&utm_medium=story&utm_campaign=st20261225092"
-  }
- ],
+ "pendentes": [],
  "publicados": {
-  "st20261207133": "18120688844155746",
-  "st20261207134": "17896889811653716",
   "st20261208091": "18129347707904714",
   "st20261208092": "18156506656544464",
   "st20261208133": "18118500145843496",
@@ -264,6 +249,8 @@
   "st20261224091": "17961171258302710",
   "st20261224092": "18122319185595294",
   "st20261224133": "18027024947955764",
-  "st20261224134": "18045335693847079"
+  "st20261224134": "18045335693847079",
+  "st20261225091": "17877320265647092",
+  "st20261225092": "18000918285061134"
  }
 }
