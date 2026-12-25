@@ -191,23 +191,8 @@
    "shopee-58203115581"
   ]
  },
- "pendentes": [
-  {
-   "arq": "docs/stories/2026-12-25/13h-3-pedido.jpg",
-   "slot": "13",
-   "slug": "st20261225133",
-   "legenda": "Story de pedido: sem figurinha (as pessoas mandam COMPARA + produto no direct)."
-  },
-  {
-   "arq": "docs/stories/2026-12-25/13h-4-oferta.jpg",
-   "slot": "13",
-   "slug": "st20261225134",
-   "legenda": "Figurinha de LINK:\nhttps://vydescontos.com.br/busca.html?q=toyadent%20pasta%20at%C3%A9%2030&utm_source=instagram&utm_medium=story&utm_campaign=st20261225134"
-  }
- ],
+ "pendentes": [],
  "publicados": {
-  "st20261208091": "18129347707904714",
-  "st20261208092": "18156506656544464",
   "st20261208133": "18118500145843496",
   "st20261208134": "18083029931744097",
   "st20261209091": "18151702732605852",
@@ -265,6 +250,8 @@
   "st20261224133": "18027024947955764",
   "st20261224134": "18045335693847079",
   "st20261225091": "17877320265647092",
-  "st20261225092": "18000918285061134"
+  "st20261225092": "18000918285061134",
+  "st20261225133": "17936770317167107",
+  "st20261225134": "18124107116092144"
  }
 }
