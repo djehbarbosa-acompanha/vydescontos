@@ -1,4 +1,51 @@
 {
+ "18213618682372489": {
+  "tipo": "preco_caiu",
+  "slug": "pc20261225",
+  "tema": "preco_caiu",
+  "termo": null,
+  "ofertas": [
+   {
+    "id": "shopee-53462836946",
+    "titulo": "Camisa de Compressão Poliamida LISA Masculina Camiseta BASICA Rash Gua",
+    "preco": 27.99,
+    "loja": "Shopee",
+    "link": "https://s.shopee.com.br/20y5JUrhAp"
+   },
+   {
+    "id": "shopee-58210642495",
+    "titulo": "Chaleira Inox com Apito Ferve Rápido Fogão Gás Indução Elétrico",
+    "preco": 26.99,
+    "loja": "Shopee",
+    "link": "https://s.shopee.com.br/6L74TSb87y"
+   },
+   {
+    "id": "shopee-42183748200",
+    "titulo": "Kit 6 12 18 Enfeites de Natal para Árvore Pendentes Papai Noel Rena Bo",
+    "preco": 14.9,
+    "loja": "Shopee",
+    "link": "https://s.shopee.com.br/4qIGghgyhx"
+   },
+   {
+    "id": "shopee-20599232271",
+    "titulo": "Kit com 2/5/10/20/30 Fios de Fada 2 Metros Led Para Decoração Festa Ar",
+    "preco": 10.0,
+    "loja": "Shopee",
+    "link": "https://s.shopee.com.br/5VXxTvihZH"
+   },
+   {
+    "id": "shopee-22395203329",
+    "titulo": "Sérum Mix-01：Reduz poros e oleosidade, clareia manchas",
+    "preco": 26.99,
+    "loja": "Shopee",
+    "link": "https://s.shopee.com.br/5LEXHcjPAY"
+   }
+  ],
+  "link_busca": "https://vydescontos.com.br/busca.html?utm_source=instagram&utm_medium=direct&utm_campaign=pc20261225",
+  "data_post": "2026-12-25",
+  "nome": null,
+  "data": "2026-12-25T22:14:36.176444+00:00"
+ },
  "18122218478021497": {
   "tipo": "reels",
   "slug": "reels20261225",
