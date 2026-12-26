@@ -191,23 +191,8 @@
    "shopee-22993348854"
   ]
  },
- "pendentes": [
-  {
-   "arq": "docs/stories/2026-12-26/13h-3-pedido.jpg",
-   "slot": "13",
-   "slug": "st20261226133",
-   "legenda": "Story de pedido: sem figurinha (as pessoas mandam COMPARA + produto no direct)."
-  },
-  {
-   "arq": "docs/stories/2026-12-26/13h-4-oferta.jpg",
-   "slot": "13",
-   "slug": "st20261226134",
-   "legenda": "Figurinha de LINK:\nhttps://vydescontos.com.br/busca.html?q=chapinha%20at%C3%A9%2030&utm_source=instagram&utm_medium=story&utm_campaign=st20261226134"
-  }
- ],
+ "pendentes": [],
  "publicados": {
-  "st20261209091": "18151702732605852",
-  "st20261209132": "18027044132770455",
   "st20261210091": "18131661200513480",
   "st20261210092": "17884693908543718",
   "st20261210133": "18357252433271868",
@@ -265,6 +250,8 @@
   "st20261225133": "17936770317167107",
   "st20261225134": "18124107116092144",
   "st20261226091": "17916286458309802",
-  "st20261226092": "18057273698817746"
+  "st20261226092": "18057273698817746",
+  "st20261226133": "18106170374656926",
+  "st20261226134": "18124971223991513"
  }
 }
