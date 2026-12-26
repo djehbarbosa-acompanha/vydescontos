@@ -1,104 +1,98 @@
 {
- "data": "2026-12-25",
+ "data": "2026-12-26",
  "plano": [
   {
    "hora": "09",
    "tipo": "oferta",
-   "slug": "st20261225091",
+   "slug": "st20261226091",
    "item": {
-    "i": "shopee-58257784255",
+    "i": "shopee-58268233715",
     "l": "Shopee",
-    "t": "Protetor Solar Para-brisa Carro Quebra Sol Portatil Uv Painel Universal",
-    "p": 19.65,
-    "d": 50,
-    "n": 4.8,
-    "v": 9560,
-    "img": "https://cf.shopee.com.br/file/br-11134207-820m9-mmbt77rtd1xifa",
-    "u": "https://s.shopee.com.br/qm5ZnGOc5",
+    "t": "Protetor Solar Facial Anasol Clareador FPS 90 Anti-Manchas Oil Free 60g",
+    "p": 49.9,
+    "d": 57,
+    "n": 4.9,
+    "v": 3546,
+    "img": "https://cf.shopee.com.br/file/br-11134207-820lz-mt6s5eywqn7p9b",
+    "u": "https://s.shopee.com.br/8AYganTI7a",
     "c": "beleza",
-    "a": 39.3,
-    "m": 18.88,
-    "x": 19.68,
-    "h": 25
+    "a": 116.05,
+    "m": 43.9,
+    "x": 49.9,
+    "h": 26
    },
    "termo": "protetor solar",
-   "busca": "protetor solar até 30",
-   "link": "https://vydescontos.com.br/busca.html?q=protetor%20solar%20at%C3%A9%2030&utm_source=instagram&utm_medium=story&utm_campaign=st20261225091"
+   "busca": "protetor solar até 50",
+   "link": "https://vydescontos.com.br/busca.html?q=protetor%20solar%20at%C3%A9%2050&utm_source=instagram&utm_medium=story&utm_campaign=st20261226091"
   },
   {
    "hora": "09",
    "tipo": "oferta",
-   "slug": "st20261225092",
+   "slug": "st20261226092",
    "item": {
-    "i": "shopee-23498780349",
+    "i": "shopee-58212716558",
     "l": "Shopee",
-    "t": "Ventilador 100w de Teto Silencioso Potente LED 3 Cores Bulbo 12w Controle Bivolt 6 Pás BF BQ NW 3 Velocidades Dimerizado",
-    "p": 42.83,
-    "d": 66,
-    "n": 4.8,
-    "v": 9555,
-    "img": "https://cf.shopee.com.br/file/br-11134207-820li-mw8orq16a5fn5c",
-    "u": "https://s.shopee.com.br/6fjsWzYrLp",
-    "c": "tech",
-    "a": 125.97,
-    "m": 42.83,
-    "x": 42.83,
-    "h": 9
+    "t": "Óleo Finalizador Óleo Extraordinário, Anti Frizz, Protetor Térmico, L'Oréal Paris Elseve 100ml",
+    "p": 36.9,
+    "d": 39,
+    "n": 5.0,
+    "v": 41066,
+    "img": "https://cf.shopee.com.br/file/br-11134207-820m1-mvnjz2y8ei9s55",
+    "u": "https://s.shopee.com.br/8poN6zMHqK",
+    "c": "outros",
+    "a": 60.49,
+    "m": 36.9,
+    "x": 36.9,
+    "h": 5,
+    "q": 1
    },
-   "termo": "ventilador de teto",
-   "busca": "ventilador de teto até 50",
-   "link": "https://vydescontos.com.br/busca.html?q=ventilador%20de%20teto%20at%C3%A9%2050&utm_source=instagram&utm_medium=story&utm_campaign=st20261225092"
+   "termo": "óleo finalizador",
+   "busca": "óleo finalizador até 50",
+   "link": "https://vydescontos.com.br/busca.html?q=%C3%B3leo%20finalizador%20at%C3%A9%2050&utm_source=instagram&utm_medium=story&utm_campaign=st20261226092"
   },
   {
    "hora": "13",
    "tipo": "pedido",
-   "slug": "st20261225133",
+   "slug": "st20261226133",
    "busca": null,
-   "link": "https://vydescontos.com.br/busca.html?utm_source=instagram&utm_medium=story&utm_campaign=st20261225133"
+   "link": "https://vydescontos.com.br/busca.html?utm_source=instagram&utm_medium=story&utm_campaign=st20261226133"
   },
   {
    "hora": "13",
    "tipo": "oferta",
-   "slug": "st20261225134",
+   "slug": "st20261226134",
    "item": {
-    "i": "shopee-58203115581",
+    "i": "shopee-22993348854",
     "l": "Shopee",
-    "t": "TOYADENT Pasta Espuma Muda de Cor, Refresca o Hálito, 90g",
-    "p": 19.9,
-    "d": 50,
-    "n": 4.8,
-    "v": 49989,
-    "img": "https://cf.shopee.com.br/file/br-11134207-820m6-mqr76qfkkmpv2d",
-    "u": "https://s.shopee.com.br/W9FBQ2jlC",
-    "c": "outros",
-    "a": 39.8,
-    "m": 19.9,
-    "x": 19.9,
-    "h": 8,
-    "q": 1
+    "t": "Chapinha prancha Modelador E Alisador De Cabelo E Barba Masculino",
+    "p": 19.99,
+    "d": 70,
+    "n": 4.6,
+    "v": 9822,
+    "img": "https://cf.shopee.com.br/file/br-11134207-7r98o-m0lx5a03o8sh41",
+    "u": "https://s.shopee.com.br/1gLE9svH32",
+    "c": "beleza",
+    "a": 66.63,
+    "m": 18.96,
+    "x": 19.99,
+    "h": 18
    },
-   "termo": "toyadent pasta",
-   "busca": "toyadent pasta até 30",
-   "link": "https://vydescontos.com.br/busca.html?q=toyadent%20pasta%20at%C3%A9%2030&utm_source=instagram&utm_medium=story&utm_campaign=st20261225134"
+   "termo": "chapinha",
+   "busca": "chapinha até 30",
+   "link": "https://vydescontos.com.br/busca.html?q=chapinha%20at%C3%A9%2030&utm_source=instagram&utm_medium=story&utm_campaign=st20261226134"
   },
   {
    "hora": "21",
    "tipo": "buscador",
-   "slug": "st20261225215",
+   "slug": "st20261226215",
    "busca": null,
-   "link": "https://vydescontos.com.br/busca.html?utm_source=instagram&utm_medium=story&utm_campaign=st20261225215"
+   "link": "https://vydescontos.com.br/busca.html?utm_source=instagram&utm_medium=story&utm_campaign=st20261226215"
   }
  ],
  "enviados": [
-  "09",
-  "13"
+  "09"
  ],
  "historico": {
-  "2026-12-06": [
-   "shopee-22893738408",
-   "shopee-23097665129",
-   "shopee-10123516773"
-  ],
   "2026-12-07": [
    "shopee-23099658391",
    "shopee-22493404856",
@@ -189,9 +183,27 @@
    "shopee-58257784255",
    "shopee-23498780349",
    "shopee-58203115581"
+  ],
+  "2026-12-26": [
+   "shopee-58268233715",
+   "shopee-58212716558",
+   "shopee-22993348854"
   ]
  },
- "pendentes": [],
+ "pendentes": [
+  {
+   "arq": "docs/stories/2026-12-26/09h-1-oferta.jpg",
+   "slot": "09",
+   "slug": "st20261226091",
+   "legenda": "Figurinha de LINK:\nhttps://vydescontos.com.br/busca.html?q=protetor%20solar%20at%C3%A9%2050&utm_source=instagram&utm_medium=story&utm_campaign=st20261226091"
+  },
+  {
+   "arq": "docs/stories/2026-12-26/09h-2-oferta.jpg",
+   "slot": "09",
+   "slug": "st20261226092",
+   "legenda": "Figurinha de LINK:\nhttps://vydescontos.com.br/busca.html?q=%C3%B3leo%20finalizador%20at%C3%A9%2050&utm_source=instagram&utm_medium=story&utm_campaign=st20261226092"
+  }
+ ],
  "publicados": {
   "st20261208133": "18118500145843496",
   "st20261208134": "18083029931744097",
