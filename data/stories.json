@@ -1,104 +1,98 @@
 {
- "data": "2026-12-26",
+ "data": "2026-12-27",
  "plano": [
   {
    "hora": "09",
    "tipo": "oferta",
-   "slug": "st20261226091",
+   "slug": "st20261227091",
    "item": {
-    "i": "shopee-58268233715",
+    "i": "shopee-23598771618",
     "l": "Shopee",
-    "t": "Protetor Solar Facial Anasol Clareador FPS 90 Anti-Manchas Oil Free 60g",
-    "p": 49.9,
-    "d": 57,
+    "t": "Conjunto Infantil Menina Regata Ribana e Short Saia Ana ruga Confortável e Estiloso",
+    "p": 31.9,
+    "d": 47,
     "n": 4.9,
-    "v": 3546,
-    "img": "https://cf.shopee.com.br/file/br-11134207-820lz-mt6s5eywqn7p9b",
-    "u": "https://s.shopee.com.br/8AYganTI7a",
-    "c": "beleza",
-    "a": 116.05,
-    "m": 43.9,
-    "x": 49.9,
-    "h": 26
+    "v": 3949,
+    "img": "https://cf.shopee.com.br/file/br-11134207-81ztc-mjyfjt8e95vnb0",
+    "u": "https://s.shopee.com.br/70Mivek3eY",
+    "c": "moda",
+    "a": 60.19,
+    "m": 31.9,
+    "x": 31.9,
+    "h": 24
    },
-   "termo": "protetor solar",
-   "busca": "protetor solar até 50",
-   "link": "https://vydescontos.com.br/busca.html?q=protetor%20solar%20at%C3%A9%2050&utm_source=instagram&utm_medium=story&utm_campaign=st20261226091"
+   "termo": "conjunto infantil",
+   "busca": "conjunto infantil até 50",
+   "link": "https://vydescontos.com.br/busca.html?q=conjunto%20infantil%20at%C3%A9%2050&utm_source=instagram&utm_medium=story&utm_campaign=st20261227091"
   },
   {
    "hora": "09",
    "tipo": "oferta",
-   "slug": "st20261226092",
+   "slug": "st20261227092",
    "item": {
-    "i": "shopee-58212716558",
+    "i": "shopee-25293647491",
     "l": "Shopee",
-    "t": "Óleo Finalizador Óleo Extraordinário, Anti Frizz, Protetor Térmico, L'Oréal Paris Elseve 100ml",
-    "p": 36.9,
-    "d": 39,
+    "t": "Celimax The Vita A Retinal Shot Tightening Booster 15ml",
+    "p": 136.5,
+    "d": 38,
     "n": 5.0,
-    "v": 41066,
-    "img": "https://cf.shopee.com.br/file/br-11134207-820m1-mvnjz2y8ei9s55",
-    "u": "https://s.shopee.com.br/8poN6zMHqK",
+    "v": 15246,
+    "img": "https://cf.shopee.com.br/file/sg-11134207-825ai-mr9pynhmd43k22",
+    "u": "https://s.shopee.com.br/6VQX6t90I0",
     "c": "outros",
-    "a": 60.49,
-    "m": 36.9,
-    "x": 36.9,
-    "h": 5,
+    "a": 220.16,
+    "m": 111.0,
+    "x": 136.5,
+    "h": 21,
     "q": 1
    },
-   "termo": "óleo finalizador",
-   "busca": "óleo finalizador até 50",
-   "link": "https://vydescontos.com.br/busca.html?q=%C3%B3leo%20finalizador%20at%C3%A9%2050&utm_source=instagram&utm_medium=story&utm_campaign=st20261226092"
+   "termo": "celimax the",
+   "busca": "celimax the até 150",
+   "link": "https://vydescontos.com.br/busca.html?q=celimax%20the%20at%C3%A9%20150&utm_source=instagram&utm_medium=story&utm_campaign=st20261227092"
   },
   {
    "hora": "13",
    "tipo": "pedido",
-   "slug": "st20261226133",
+   "slug": "st20261227133",
    "busca": null,
-   "link": "https://vydescontos.com.br/busca.html?utm_source=instagram&utm_medium=story&utm_campaign=st20261226133"
+   "link": "https://vydescontos.com.br/busca.html?utm_source=instagram&utm_medium=story&utm_campaign=st20261227133"
   },
   {
    "hora": "13",
    "tipo": "oferta",
-   "slug": "st20261226134",
+   "slug": "st20261227134",
    "item": {
-    "i": "shopee-22993348854",
+    "i": "shopee-58255294029",
     "l": "Shopee",
-    "t": "Chapinha prancha Modelador E Alisador De Cabelo E Barba Masculino",
-    "p": 19.99,
-    "d": 70,
-    "n": 4.6,
-    "v": 9822,
-    "img": "https://cf.shopee.com.br/file/br-11134207-7r98o-m0lx5a03o8sh41",
-    "u": "https://s.shopee.com.br/1gLE9svH32",
-    "c": "beleza",
-    "a": 66.63,
-    "m": 18.96,
-    "x": 19.99,
-    "h": 18
+    "t": "Tampa de Micro-ondas Protetora de Alimentos Livre de BPA De Plástico 1/2/3/6 unidades",
+    "p": 11.84,
+    "d": 50,
+    "n": 4.9,
+    "v": 1532,
+    "img": "https://cf.shopee.com.br/file/br-11134201-820lv-mqyrn2z2eo7a36",
+    "u": "https://s.shopee.com.br/3LTTkNXN6X",
+    "c": "outros",
+    "a": 23.68,
+    "m": 11.84,
+    "x": 11.84,
+    "h": 2
    },
-   "termo": "chapinha",
-   "busca": "chapinha até 30",
-   "link": "https://vydescontos.com.br/busca.html?q=chapinha%20at%C3%A9%2030&utm_source=instagram&utm_medium=story&utm_campaign=st20261226134"
+   "termo": "tampas protetoras",
+   "busca": "tampas protetoras até 30",
+   "link": "https://vydescontos.com.br/busca.html?q=tampas%20protetoras%20at%C3%A9%2030&utm_source=instagram&utm_medium=story&utm_campaign=st20261227134"
   },
   {
    "hora": "21",
    "tipo": "buscador",
-   "slug": "st20261226215",
+   "slug": "st20261227215",
    "busca": null,
-   "link": "https://vydescontos.com.br/busca.html?utm_source=instagram&utm_medium=story&utm_campaign=st20261226215"
+   "link": "https://vydescontos.com.br/busca.html?utm_source=instagram&utm_medium=story&utm_campaign=st20261227215"
   }
  ],
  "enviados": [
-  "09",
-  "13"
+  "09"
  ],
  "historico": {
-  "2026-12-07": [
-   "shopee-23099658391",
-   "shopee-22493404856",
-   "shopee-23794938691"
-  ],
   "2026-12-08": [
    "shopee-22998720168",
    "shopee-22892686035",
@@ -189,9 +183,27 @@
    "shopee-58268233715",
    "shopee-58212716558",
    "shopee-22993348854"
+  ],
+  "2026-12-27": [
+   "shopee-23598771618",
+   "shopee-25293647491",
+   "shopee-58255294029"
   ]
  },
- "pendentes": [],
+ "pendentes": [
+  {
+   "arq": "docs/stories/2026-12-27/09h-1-oferta.jpg",
+   "slot": "09",
+   "slug": "st20261227091",
+   "legenda": "Figurinha de LINK:\nhttps://vydescontos.com.br/busca.html?q=conjunto%20infantil%20at%C3%A9%2050&utm_source=instagram&utm_medium=story&utm_campaign=st20261227091"
+  },
+  {
+   "arq": "docs/stories/2026-12-27/09h-2-oferta.jpg",
+   "slot": "09",
+   "slug": "st20261227092",
+   "legenda": "Figurinha de LINK:\nhttps://vydescontos.com.br/busca.html?q=celimax%20the%20at%C3%A9%20150&utm_source=instagram&utm_medium=story&utm_campaign=st20261227092"
+  }
+ ],
  "publicados": {
   "st20261210091": "18131661200513480",
   "st20261210092": "17884693908543718",
