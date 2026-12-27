@@ -2,94 +2,26 @@
  "ofertas": [
   {
    "loja": "Shopee",
-   "id": "shopee-23694958937",
-   "titulo": "Fone De Ouvido Bluetooth Orelha Gatinho Infantil Led Sem Fio",
-   "preco": 21.53,
-   "desconto": 78,
-   "comissao": 0.03,
-   "imagem": "https://cf.shopee.com.br/file/sg-11134201-820nh-mnq01ce18zr689",
-   "link": "https://s.shopee.com.br/4B2cL4aUQN",
-   "vendas": 12509,
+   "id": "shopee-22793612860",
+   "titulo": "Fritadeira Elétrica sem Óleo Air Fryer 12 em 1 WAP 1800W Barbecue 10L digital Preta com Acessórios",
+   "preco": 1189.9,
+   "desconto": 26,
+   "comissao": 0.06,
+   "imagem": "https://cf.shopee.com.br/file/sg-11134201-7rfht-m4anljsqr37jb9",
+   "link": "https://s.shopee.com.br/9fNZdJmb5x",
+   "vendas": 131,
    "nota": 4.9,
-   "shop": "TOP SHOP ELETRONICO",
+   "shop": "qshop_",
    "links": {
-    "telegram": "https://s.shopee.com.br/8fV1yLXZLG",
-    "whatsapp": "https://s.shopee.com.br/1D3eQ4yV4",
-    "instagram": "https://s.shopee.com.br/70MnzHdujd",
-    "pinterest": "https://s.shopee.com.br/AKdFxPRZJ9",
-    "site": "https://s.shopee.com.br/2LayQi04yR"
+    "telegram": "https://s.shopee.com.br/8VBcFBCcoq",
+    "whatsapp": "https://s.shopee.com.br/8fV2RUBzTz",
+    "instagram": "https://s.shopee.com.br/2gDpISddzS",
+    "pinterest": "https://s.shopee.com.br/5VY0ffSRfb",
+    "site": "https://s.shopee.com.br/6q3OG7NqpO"
    },
    "data": "2026-12-27",
-   "card": "docs/cards/shopee-23694958937.jpg",
-   "link_vitrine": "https://s.shopee.com.br/2LayQi04yR"
-  },
-  {
-   "loja": "Magalu",
-   "id": "mg-012d92497a4b",
-   "titulo": "Blocos de Montar Mega Bloks Bolsa de Construção",
-   "preco": 84.99,
-   "desconto": 38,
-   "comissao": 0.0,
-   "imagem": "https://a-static.mlcdn.com.br/400x400/blocos-de-montar-mega-bloks-bolsa-de-construcao-mattel-60-pecas/magazineluiza/238371900/ddf1b655e024bf9873680fbc4955bef3.jpg",
-   "link": "https://www.magazinevoce.com.br/magazinein_2469289/blocos-de-montar-mega-bloks-bolsa-de-construcao-mattel-60-pecas/p/238371900/br/blmo/",
-   "vendas": 0,
-   "nota": 4.9,
-   "links": {
-    "telegram": "https://www.magazinevoce.com.br/magazinein_2469289/blocos-de-montar-mega-bloks-bolsa-de-construcao-mattel-60-pecas/p/238371900/br/blmo/",
-    "whatsapp": "https://www.magazinevoce.com.br/magazinein_2469289/blocos-de-montar-mega-bloks-bolsa-de-construcao-mattel-60-pecas/p/238371900/br/blmo/",
-    "instagram": "https://www.magazinevoce.com.br/magazinein_2469289/blocos-de-montar-mega-bloks-bolsa-de-construcao-mattel-60-pecas/p/238371900/br/blmo/",
-    "pinterest": "https://www.magazinevoce.com.br/magazinein_2469289/blocos-de-montar-mega-bloks-bolsa-de-construcao-mattel-60-pecas/p/238371900/br/blmo/",
-    "site": "https://www.magazinevoce.com.br/magazinein_2469289/blocos-de-montar-mega-bloks-bolsa-de-construcao-mattel-60-pecas/p/238371900/br/blmo/"
-   },
-   "data": "2026-12-27",
-   "card": "docs/cards/mg-012d92497a4b.jpg",
-   "link_vitrine": "https://www.magazinevoce.com.br/magazinein_2469289/blocos-de-montar-mega-bloks-bolsa-de-construcao-mattel-60-pecas/p/238371900/br/blmo/"
-  },
-  {
-   "loja": "Shopee",
-   "id": "shopee-22693960720",
-   "titulo": "Bluetooth Sem fio Fone de ouvido Ergonômico TWS Suporte Orelha Pendurada Anti-queda",
-   "preco": 23.49,
-   "desconto": 71,
-   "comissao": 0.1,
-   "imagem": "https://cf.shopee.com.br/file/sg-11134201-7rdx3-mch5g12mgnkkac",
-   "link": "https://s.shopee.com.br/7AgDuaP4LB",
-   "vendas": 6892,
-   "nota": 4.7,
-   "shop": "MultiBrio",
-   "links": {
-    "telegram": "https://s.shopee.com.br/2BHYEP13cz",
-    "whatsapp": "https://s.shopee.com.br/1qehpn2SrZ",
-    "instagram": "https://s.shopee.com.br/2gDopJzDsa",
-    "pinterest": "https://s.shopee.com.br/9pgzMUbvWc",
-    "site": "https://s.shopee.com.br/4fytCzw4qn"
-   },
-   "data": "2026-12-27",
-   "card": "docs/cards/shopee-22693960720.jpg",
-   "link_vitrine": "https://s.shopee.com.br/4fytCzw4qn"
-  },
-  {
-   "loja": "Shopee",
-   "id": "shopee-58214853079",
-   "titulo": "Fone De Ouvido Sem Fio M10 TWS Bluetooth 5.3 display Led Touch",
-   "preco": 19.99,
-   "desconto": 71,
-   "comissao": 0.03,
-   "imagem": "https://cf.shopee.com.br/file/sg-11134201-8258z-mr0fi8bhfthid6",
-   "link": "https://s.shopee.com.br/1gLHMTk0Ua",
-   "vendas": 4212,
-   "nota": 4.7,
-   "shop": "DKVariedadesBrasil",
-   "links": {
-    "telegram": "https://s.shopee.com.br/Lpu32C5pi",
-    "whatsapp": "https://s.shopee.com.br/9V48xsdCEc",
-    "instagram": "https://s.shopee.com.br/4fytCzvb3H",
-    "pinterest": "https://s.shopee.com.br/6Angzkpt1T",
-    "site": "https://s.shopee.com.br/1LiREsD685"
-   },
-   "data": "2026-12-27",
-   "card": "docs/cards/shopee-58214853079.jpg",
-   "link_vitrine": "https://s.shopee.com.br/1LiREsD685"
+   "card": "docs/cards/shopee-22793612860.jpg",
+   "link_vitrine": "https://s.shopee.com.br/6q3OG7NqpO"
   }
  ]
 }

@@ -12,8 +12,6 @@
   "shopee-22895058213": "2026-12-22T15:31:28.819702+00:00",
   "shopee-58214828023": "2026-12-10T22:27:55.485366+00:00",
   "shopee-21997150349": "2026-12-22T22:12:31.621525+00:00",
-  "shopee-18498281829": "2026-11-27T15:56:54.252330+00:00",
-  "shopee-22794275506": "2026-11-27T15:56:54.252330+00:00",
   "shopee-23793414141": "2026-12-22T10:48:38.538567+00:00",
   "shopee-23794212818": "2026-12-19T15:08:25.795543+00:00",
   "shopee-43377177625": "2026-12-19T15:08:25.795543+00:00",
@@ -960,9 +958,33 @@
   "shopee-10738120886": "2026-12-26T22:12:29.237627+00:00",
   "shopee-15513358240": "2026-12-26T22:12:29.237627+00:00",
   "shopee-52868790569": "2026-12-27T15:08:25.878852+00:00",
-  "shopee-20599359513": "2026-12-27T15:08:25.878852+00:00"
+  "shopee-20599359513": "2026-12-27T15:08:25.878852+00:00",
+  "shopee-22793612860": "2026-12-27T22:12:42.967909+00:00"
  },
  "vitrine": [
+  {
+   "loja": "Shopee",
+   "id": "shopee-22793612860",
+   "titulo": "Fritadeira Elétrica sem Óleo Air Fryer 12 em 1 WAP 1800W Barbecue 10L digital Preta com Acessórios",
+   "preco": 1189.9,
+   "desconto": 26,
+   "comissao": 0.06,
+   "imagem": "https://cf.shopee.com.br/file/sg-11134201-7rfht-m4anljsqr37jb9",
+   "link": "https://s.shopee.com.br/9fNZdJmb5x",
+   "vendas": 131,
+   "nota": 4.9,
+   "shop": "qshop_",
+   "links": {
+    "telegram": "https://s.shopee.com.br/8VBcFBCcoq",
+    "whatsapp": "https://s.shopee.com.br/8fV2RUBzTz",
+    "instagram": "https://s.shopee.com.br/2gDpISddzS",
+    "pinterest": "https://s.shopee.com.br/5VY0ffSRfb",
+    "site": "https://s.shopee.com.br/6q3OG7NqpO"
+   },
+   "data": "2026-12-27",
+   "card": "docs/cards/shopee-22793612860.jpg",
+   "link_vitrine": "https://s.shopee.com.br/6q3OG7NqpO"
+  },
   {
    "loja": "Magalu",
    "id": "mg-012d92497a4b",
@@ -4372,29 +4394,6 @@
    "data": "2026-12-25",
    "card": "docs/cards/shopee-22436702255.jpg",
    "link_vitrine": "https://s.shopee.com.br/9ARF5eTGMv"
-  },
-  {
-   "loja": "Shopee",
-   "id": "shopee-23598683017",
-   "titulo": "Escova Secadora Alisador Elétrica Quente Cabelo Com 3 Em1 Hair Styler APENAS 110V Jimmystore",
-   "preco": 52.99,
-   "desconto": 82,
-   "comissao": 0.03,
-   "imagem": "https://cf.shopee.com.br/file/sg-11134201-7ra3j-mblwmvx5pq1o34",
-   "link": "https://s.shopee.com.br/W9FBD83c2",
-   "vendas": 832,
-   "nota": 4.8,
-   "shop": "JIMMY.STORE",
-   "links": {
-    "telegram": "https://s.shopee.com.br/9pgvssQaVU",
-    "whatsapp": "https://s.shopee.com.br/8poOh2USna",
-    "instagram": "https://s.shopee.com.br/4VfPX4ktKy",
-    "pinterest": "https://s.shopee.com.br/3LTS8vpTDK",
-    "site": "https://s.shopee.com.br/7VJ16ae0X5"
-   },
-   "data": "2026-12-25",
-   "card": "docs/cards/shopee-23598683017.jpg",
-   "link_vitrine": "https://s.shopee.com.br/7VJ16ae0X5"
   }
  ],
  "ultimo_reels": "2026-12-27",
