@@ -190,23 +190,8 @@
    "shopee-22099191110"
   ]
  },
- "pendentes": [
-  {
-   "arq": "docs/stories/2026-12-28/13h-3-pedido.jpg",
-   "slot": "13",
-   "slug": "st20261228133",
-   "legenda": "Story de pedido: sem figurinha (as pessoas mandam COMPARA + produto no direct)."
-  },
-  {
-   "arq": "docs/stories/2026-12-28/13h-4-oferta.jpg",
-   "slot": "13",
-   "slug": "st20261228134",
-   "legenda": "Figurinha de LINK:\nhttps://vydescontos.com.br/busca.html?q=garrafa%20t%C3%A9rmica%20at%C3%A9%2030&utm_source=instagram&utm_medium=story&utm_campaign=st20261228134"
-  }
- ],
+ "pendentes": [],
  "publicados": {
-  "st20261211134": "17998360455117784",
-  "st20261212091": "17974119345194950",
   "st20261212092": "18089260625329570",
   "st20261212133": "18389020285241759",
   "st20261213091": "18123915839076575",
@@ -264,6 +249,8 @@
   "st20261227133": "18123907156955975",
   "st20261227134": "17983083345151238",
   "st20261228091": "17963839089289243",
-  "st20261228092": "18004048860105778"
+  "st20261228092": "18004048860105778",
+  "st20261228133": "18030215270928969",
+  "st20261228134": "18105633509083027"
  }
 }
