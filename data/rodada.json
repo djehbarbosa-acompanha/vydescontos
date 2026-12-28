@@ -2,26 +2,95 @@
  "ofertas": [
   {
    "loja": "Shopee",
-   "id": "shopee-22793612860",
-   "titulo": "Fritadeira Elétrica sem Óleo Air Fryer 12 em 1 WAP 1800W Barbecue 10L digital Preta com Acessórios",
-   "preco": 1189.9,
-   "desconto": 26,
-   "comissao": 0.06,
-   "imagem": "https://cf.shopee.com.br/file/sg-11134201-7rfht-m4anljsqr37jb9",
-   "link": "https://s.shopee.com.br/9fNZdJmb5x",
-   "vendas": 131,
-   "nota": 4.9,
-   "shop": "qshop_",
+   "id": "shopee-58204543063",
+   "titulo": "Combo 1,2 e 3 Pares Chinelo Feminino Casual Leve Antiderrapante Confortável",
+   "preco": 15.89,
+   "desconto": 82,
+   "comissao": 0.13,
+   "imagem": "https://cf.shopee.com.br/file/br-11134207-81ztf-ml1zdh9onnr6dc",
+   "link": "https://s.shopee.com.br/AAJmHTlNSu",
+   "vendas": 4844,
+   "nota": 4.8,
+   "shop": "Ohanastoree",
    "links": {
-    "telegram": "https://s.shopee.com.br/8VBcFBCcoq",
-    "whatsapp": "https://s.shopee.com.br/8fV2RUBzTz",
-    "instagram": "https://s.shopee.com.br/2gDpISddzS",
-    "pinterest": "https://s.shopee.com.br/5VY0ffSRfb",
-    "site": "https://s.shopee.com.br/6q3OG7NqpO"
+    "telegram": "https://s.shopee.com.br/4B2dv7156z",
+    "whatsapp": "https://s.shopee.com.br/3Vmx7t3gg2",
+    "instagram": "https://s.shopee.com.br/9ARJsIi2yJ",
+    "pinterest": "https://s.shopee.com.br/70MpIJuh5k",
+    "site": "https://s.shopee.com.br/7pvwHqrafJ"
    },
-   "data": "2026-12-27",
-   "card": "docs/cards/shopee-22793612860.jpg",
-   "link_vitrine": "https://s.shopee.com.br/6q3OG7NqpO"
+   "data": "2026-12-28",
+   "card": "docs/cards/shopee-58204543063.jpg",
+   "link_vitrine": "https://s.shopee.com.br/7pvwHqrafJ"
+  },
+  {
+   "loja": "Shopee",
+   "id": "shopee-58210104632",
+   "titulo": "1/2/3/4 Suportes Organizadores De Metal Para Banheiro E Cozinha Rack De Parede Prateleira Porta Shampoo",
+   "preco": 10.58,
+   "desconto": 89,
+   "comissao": 0.03,
+   "imagem": "https://cf.shopee.com.br/file/br-11134207-820mb-mpf8btxmai2u62",
+   "link": "https://s.shopee.com.br/6VQX7F8qbk",
+   "vendas": 2590,
+   "nota": 4.8,
+   "shop": "CASA  HOME",
+   "links": {
+    "telegram": "https://s.shopee.com.br/20y9L8DjFO",
+    "whatsapp": "https://s.shopee.com.br/6L78V5xMzF",
+    "instagram": "https://s.shopee.com.br/115c9IHBxg",
+    "pinterest": "https://s.shopee.com.br/4LM47Q4qW0",
+    "site": "https://s.shopee.com.br/3BA6jHDpBt"
+   },
+   "data": "2026-12-28",
+   "card": "docs/cards/shopee-58210104632.jpg",
+   "link_vitrine": "https://s.shopee.com.br/3BA6jHDpBt"
+  },
+  {
+   "loja": "Shopee",
+   "id": "shopee-22294726823",
+   "titulo": "Gancho Adesivo para Parede Transparente Cozinha Sem Costura Gancho Adesivos Banheiro Organizado Pegajoso Ganchos",
+   "preco": 1.89,
+   "desconto": 84,
+   "comissao": 0.03,
+   "imagem": "https://cf.shopee.com.br/file/br-11134207-81z1k-mi3umum6ax35df",
+   "link": "https://s.shopee.com.br/3qPlvlTDB2",
+   "vendas": 2873,
+   "nota": 4.8,
+   "shop": "NEXLYSHOPPING",
+   "links": {
+    "telegram": "https://s.shopee.com.br/6AniIn2KpT",
+    "whatsapp": "https://s.shopee.com.br/60UI6U2Ybm",
+    "instagram": "https://s.shopee.com.br/2BHZXRHUiv",
+    "pinterest": "https://s.shopee.com.br/50bkue6Mdh",
+    "site": "https://s.shopee.com.br/8AYmgSun4P"
+   },
+   "data": "2026-12-28",
+   "card": "docs/cards/shopee-22294726823.jpg",
+   "link_vitrine": "https://s.shopee.com.br/8AYmgSun4P"
+  },
+  {
+   "loja": "Shopee",
+   "id": "shopee-56956388310",
+   "titulo": "Porta Ovos Organizador de Geladeira Dispenser Rolante 4 Andares Para 20 a 30 Ovos Branco Plástico",
+   "preco": 16.98,
+   "desconto": 77,
+   "comissao": 0.1,
+   "imagem": "https://cf.shopee.com.br/file/br-11134207-820li-mojqsmvf1w5f0e",
+   "link": "https://s.shopee.com.br/3LTVKqV7Bz",
+   "vendas": 2899,
+   "nota": 4.7,
+   "shop": "A T E N A S",
+   "links": {
+    "telegram": "https://s.shopee.com.br/3g6NKCFq6q",
+    "whatsapp": "https://s.shopee.com.br/7VJ5tF1jAV",
+    "instagram": "https://s.shopee.com.br/LpvM4SWtZ",
+    "pinterest": "https://s.shopee.com.br/AAJr48rZlH",
+    "site": "https://s.shopee.com.br/8KsCslyUDk"
+   },
+   "data": "2026-12-28",
+   "card": "docs/cards/shopee-56956388310.jpg",
+   "link_vitrine": "https://s.shopee.com.br/8KsCslyUDk"
   }
  ]
 }
