@@ -1,101 +1,97 @@
 {
- "data": "2026-12-28",
+ "data": "2026-12-29",
  "plano": [
   {
    "hora": "09",
    "tipo": "oferta",
-   "slug": "st20261228091",
+   "slug": "st20261229091",
    "item": {
-    "i": "shopee-23399238460",
+    "i": "shopee-40336326149",
     "l": "Shopee",
-    "t": "5 Escovas Limpa Frestas e Trilhos - Multifuncional Universal para Banheiro e Janelas",
-    "p": 8.9,
-    "d": 40,
-    "n": 4.9,
-    "v": 2841,
-    "img": "https://cf.shopee.com.br/file/br-11134207-81z1k-mi730m1shekie2",
-    "u": "https://s.shopee.com.br/9ph0gIDSNC",
-    "c": "casa",
-    "a": 14.83,
-    "m": 8.9,
-    "x": 8.9,
-    "h": 7
+    "t": "Body Splash Feminino Shakan 60 ml por Frasco - Fragrância Corporal com Válvula Spray para Uso Diário e Cuidados Pessoais",
+    "p": 17.9,
+    "d": 79,
+    "n": 4.6,
+    "v": 1446,
+    "img": "https://cf.shopee.com.br/file/br-11134207-820ll-muxlqm6vdqte47",
+    "u": "https://s.shopee.com.br/W9N9zfMoh",
+    "c": "beleza",
+    "a": 85.24,
+    "m": 17.9,
+    "x": 89.9,
+    "h": 25
    },
-   "termo": "limpa banheiro",
-   "busca": "limpa banheiro até 30",
-   "link": "https://vydescontos.com.br/busca.html?q=limpa%20banheiro%20at%C3%A9%2030&utm_source=instagram&utm_medium=story&utm_campaign=st20261228091"
+   "termo": "body splash",
+   "busca": "body splash até 30",
+   "link": "https://vydescontos.com.br/busca.html?q=body%20splash%20at%C3%A9%2030&utm_source=instagram&utm_medium=story&utm_campaign=st20261229091"
   },
   {
    "hora": "09",
    "tipo": "oferta",
-   "slug": "st20261228092",
+   "slug": "st20261229092",
    "item": {
-    "i": "shopee-20398185214",
+    "i": "shopee-27035836352",
     "l": "Shopee",
-    "t": "Sapateira Organizadora com 9 Prateleiras para Organizar Sapatos Calçados Chinelos Roupas Objetos 24 Pares - Black",
-    "p": 57.99,
-    "d": 71,
-    "n": 4.8,
-    "v": 6645,
-    "img": "https://cf.shopee.com.br/file/sg-11134201-7ratk-ma318jb4a6ng62",
-    "u": "https://s.shopee.com.br/7VJ5tFWSQX",
+    "t": "CELIMAX The Vita Retinal Shot Tightening Booster 15ml",
+    "p": 109.5,
+    "d": 65,
+    "n": 5.0,
+    "v": 691,
+    "img": "https://cf.shopee.com.br/file/sg-11134207-825ah-muij28saxfr4b6",
+    "u": "https://s.shopee.com.br/907tgZYXSp",
     "c": "outros",
-    "a": 199.97,
-    "m": 50.99,
-    "x": 57.99,
-    "h": 24
+    "a": 312.86,
+    "m": 109.5,
+    "x": 109.5,
+    "h": 2
    },
-   "termo": "organizador",
-   "busca": "organizador até 80",
-   "link": "https://vydescontos.com.br/busca.html?q=organizador%20at%C3%A9%2080&utm_source=instagram&utm_medium=story&utm_campaign=st20261228092"
+   "termo": "celimax the",
+   "busca": "celimax the até 150",
+   "link": "https://vydescontos.com.br/busca.html?q=celimax%20the%20at%C3%A9%20150&utm_source=instagram&utm_medium=story&utm_campaign=st20261229092"
   },
   {
    "hora": "13",
    "tipo": "pedido",
-   "slug": "st20261228133",
+   "slug": "st20261229133",
    "busca": null,
-   "link": "https://vydescontos.com.br/busca.html?utm_source=instagram&utm_medium=story&utm_campaign=st20261228133"
+   "link": "https://vydescontos.com.br/busca.html?utm_source=instagram&utm_medium=story&utm_campaign=st20261229133"
   },
   {
    "hora": "13",
    "tipo": "oferta",
-   "slug": "st20261228134",
+   "slug": "st20261229134",
    "item": {
-    "i": "shopee-22099191110",
+    "i": "shopee-58214668571",
     "l": "Shopee",
-    "t": "Garrafa Térmica WATERSY 500ml - 48h Frio! Perfeita para Academia, Futebol e Dia a Dia⚽🏋️",
-    "p": 27.99,
-    "d": 76,
-    "n": 5.0,
-    "v": 5088,
-    "img": "https://cf.shopee.com.br/file/br-11134207-820lb-msl12l6zbq4k5a",
-    "u": "https://s.shopee.com.br/4B2cKO5XUy",
-    "c": "casa",
-    "a": 116.62,
-    "m": 27.98,
-    "x": 27.99,
-    "h": 25
+    "t": "Hidrabene Protetor Solar Clareador Facial 70 FPS",
+    "p": 39.9,
+    "d": 33,
+    "n": 4.9,
+    "v": 13591,
+    "img": "https://cf.shopee.com.br/file/br-11134207-820m1-mvp0dwbg6jgg0a",
+    "u": "https://s.shopee.com.br/2qXGLYEjmc",
+    "c": "beleza",
+    "a": 59.55,
+    "m": 27.97,
+    "x": 39.9,
+    "h": 29
    },
-   "termo": "garrafa térmica",
-   "busca": "garrafa térmica até 30",
-   "link": "https://vydescontos.com.br/busca.html?q=garrafa%20t%C3%A9rmica%20at%C3%A9%2030&utm_source=instagram&utm_medium=story&utm_campaign=st20261228134"
+   "termo": "protetor solar",
+   "busca": "protetor solar até 50",
+   "link": "https://vydescontos.com.br/busca.html?q=protetor%20solar%20at%C3%A9%2050&utm_source=instagram&utm_medium=story&utm_campaign=st20261229134"
   },
   {
    "hora": "21",
    "tipo": "buscador",
-   "slug": "st20261228215",
+   "slug": "st20261229215",
    "busca": null,
-   "link": "https://vydescontos.com.br/busca.html?utm_source=instagram&utm_medium=story&utm_campaign=st20261228215"
+   "link": "https://vydescontos.com.br/busca.html?utm_source=instagram&utm_medium=story&utm_campaign=st20261229215"
   }
  ],
  "enviados": [
-  "09",
-  "13"
+  "09"
  ],
  "historico": {
-  "2026-12-09": [
-   "shopee-20599232271"
-  ],
   "2026-12-10": [
    "shopee-23898813796",
    "shopee-58255641529"
@@ -188,9 +184,27 @@
    "shopee-23399238460",
    "shopee-20398185214",
    "shopee-22099191110"
+  ],
+  "2026-12-29": [
+   "shopee-40336326149",
+   "shopee-27035836352",
+   "shopee-58214668571"
   ]
  },
- "pendentes": [],
+ "pendentes": [
+  {
+   "arq": "docs/stories/2026-12-29/09h-1-oferta.jpg",
+   "slot": "09",
+   "slug": "st20261229091",
+   "legenda": "Figurinha de LINK:\nhttps://vydescontos.com.br/busca.html?q=body%20splash%20at%C3%A9%2030&utm_source=instagram&utm_medium=story&utm_campaign=st20261229091"
+  },
+  {
+   "arq": "docs/stories/2026-12-29/09h-2-oferta.jpg",
+   "slot": "09",
+   "slug": "st20261229092",
+   "legenda": "Figurinha de LINK:\nhttps://vydescontos.com.br/busca.html?q=celimax%20the%20at%C3%A9%20150&utm_source=instagram&utm_medium=story&utm_campaign=st20261229092"
+  }
+ ],
  "publicados": {
   "st20261212092": "18089260625329570",
   "st20261212133": "18389020285241759",
