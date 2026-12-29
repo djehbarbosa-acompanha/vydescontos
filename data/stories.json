@@ -192,23 +192,8 @@
    "shopee-58214668571"
   ]
  },
- "pendentes": [
-  {
-   "arq": "docs/stories/2026-12-29/13h-3-pedido.jpg",
-   "slot": "13",
-   "slug": "st20261229133",
-   "legenda": "Story de pedido: sem figurinha (as pessoas mandam COMPARA + produto no direct)."
-  },
-  {
-   "arq": "docs/stories/2026-12-29/13h-4-oferta.jpg",
-   "slot": "13",
-   "slug": "st20261229134",
-   "legenda": "Figurinha de LINK:\nhttps://vydescontos.com.br/busca.html?q=protetor%20solar%20at%C3%A9%2050&utm_source=instagram&utm_medium=story&utm_campaign=st20261229134"
-  }
- ],
+ "pendentes": [],
  "publicados": {
-  "st20261213091": "18123915839076575",
-  "st20261213092": "17958669699324683",
   "st20261213133": "18418964737093291",
   "st20261213134": "18096301952215150",
   "st20261214091": "17947435593399868",
@@ -266,6 +251,8 @@
   "st20261228133": "18030215270928969",
   "st20261228134": "18105633509083027",
   "st20261229091": "18164068627451982",
-  "st20261229092": "18151094173606989"
+  "st20261229092": "18151094173606989",
+  "st20261229133": "18136927675837706",
+  "st20261229134": "18483073438139101"
  }
 }
