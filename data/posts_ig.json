@@ -1,4 +1,37 @@
 {
+ "18485597893140192": {
+  "tipo": "reels",
+  "slug": "reels20261230",
+  "tema": "tecnologia",
+  "termo": "mouse",
+  "ofertas": [
+   {
+    "id": "shopee-22597307453",
+    "titulo": "Mouse sem fio dual band receptor nano 2,4ghz / Bluetooth RGB recarregá",
+    "preco": 15.98,
+    "loja": "Shopee",
+    "link": "https://s.shopee.com.br/1D8RGAiVL"
+   },
+   {
+    "id": "shopee-58263267581",
+    "titulo": "Mouse Gamer Wireless com Conexão 2.4GHz Estável",
+    "preco": 19.88,
+    "loja": "Shopee",
+    "link": "https://s.shopee.com.br/5AvEakqylx"
+   },
+   {
+    "id": "shopee-22393975400",
+    "titulo": "MousePad Grande Rosa Desk Pad Couro Gamer Office",
+    "preco": 20.9,
+    "loja": "Shopee",
+    "link": "https://s.shopee.com.br/AAJuXwY0sc"
+   }
+  ],
+  "link_busca": "https://vydescontos.com.br/busca.html?q=mouse%20at%C3%A9%2030&utm_source=instagram&utm_medium=direct&utm_campaign=reels20261230",
+  "data_post": "2026-12-30",
+  "vy": true,
+  "data": "2026-12-30T15:12:06.058153+00:00"
+ },
  "18152519992600474": {
   "tipo": "educativo",
   "slug": "edu20261229",
@@ -1867,32 +1900,6 @@
     "titulo": "Amaciante Concentrado Comfort Frescor Intenso 1L",
     "preco": 20.99,
     "link": "https://www.magazinevoce.com.br/magazinein_2469289/amaciante-concentrado-comfort-frescor-intenso-1l/p/221313300/me/amro/"
-   }
-  ]
- },
- "17937326691421914": {
-  "tipo": "reels",
-  "data": "2026-11-30T16:00:45.706630+00:00",
-  "ofertas": [
-   {
-    "titulo": "Smartwatch Samsung Galaxy Watch8 44mm Grafite 32GB Bluetooth",
-    "preco": 1399.0,
-    "link": "https://www.magazinevoce.com.br/magazinein_2469289/smartwatch-samsung-galaxy-watch8-44mm-grafite-32gb-bluetooth/p/240352500/te/gaw8/"
-   },
-   {
-    "titulo": "Smart TV 100\" Hisense 4K Hi-QLED 100Q7QG Google TV",
-    "preco": 9999.0,
-    "link": "https://www.magazinevoce.com.br/magazinein_2469289/smart-tv-100-hisense-4k-hi-qled-100q7qg-google-tv/p/242754500/et/elit/"
-   },
-   {
-    "titulo": "Impressora multifuncional cor Epson EcoTank L3250",
-    "preco": 996.55,
-    "link": "https://meli.la/2GYHU46"
-   },
-   {
-    "titulo": "Aspirador Vertical WAP POWER SPEED MAX CI10 3 EM 1 1600W 127V",
-    "preco": 215.91,
-    "link": "https://meli.la/1ZE2b6x"
    }
   ]
  }
