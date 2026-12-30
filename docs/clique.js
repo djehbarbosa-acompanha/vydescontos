@@ -18,7 +18,7 @@
     var a=ev.target.closest&&ev.target.closest("a[href]");if(!a)return;
     var u;try{u=new URL(a.href)}catch(e){return}
     if(u.hostname===location.hostname||/^(www\.)?(instagram|t\.me|wa\.me|whatsapp)/.test(u.hostname))return;
-    var d=JSON.stringify({l:loja(u.hostname),s:o.s,m:o.m,c:o.c,p:location.pathname});
+    var d=JSON.stringify({l:/^\/ir\/shopee/.test(u.pathname)?"Shopee":loja(u.hostname),s:o.s,m:o.m,c:o.c,p:location.pathname});
     try{navigator.sendBeacon?navigator.sendBeacon(API+"/clique",d):fetch(API+"/clique",{method:"POST",body:d,keepalive:true,mode:"no-cors"})}catch(e){}
   },true);
 })();
