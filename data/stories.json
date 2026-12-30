@@ -90,7 +90,8 @@
   }
  ],
  "enviados": [
-  "09"
+  "09",
+  "13"
  ],
  "historico": {
   "2026-12-11": [
@@ -193,7 +194,20 @@
    "shopee-58256926114"
   ]
  },
- "pendentes": [],
+ "pendentes": [
+  {
+   "arq": "docs/stories/2026-12-30/13h-3-pedido.jpg",
+   "slot": "13",
+   "slug": "st20261230133",
+   "legenda": "Story de pedido: sem figurinha (as pessoas mandam COMPARA + produto no direct)."
+  },
+  {
+   "arq": "docs/stories/2026-12-30/13h-4-oferta.jpg",
+   "slot": "13",
+   "slug": "st20261230134",
+   "legenda": "Figurinha de LINK:\nhttps://vydescontos.com.br/busca.html?q=carregador%20at%C3%A9%2050&utm_source=instagram&utm_medium=story&utm_campaign=st20261230134"
+  }
+ ],
  "publicados": {
   "st20261214091": "17947435593399868",
   "st20261214092": "18103126139449761",
