@@ -20,8 +20,9 @@ motor/                  Python 3.12, roda no GitHub Actions (só depende de pill
   main.py               orquestra: Shopee + lotes → filtro → artes → vitrine → catálogo
   shopee.py             API de afiliado Shopee (GraphQL productOfferV2; offerLink já é afiliado)
   mercadolivre.py       carrega lotes CSV: carregar() p/ ML, carregar_magalu() p/ Magalu
+                        lote com mais de 7 dias fica no buscador até 45 dias SEM preço ("Ver preço na loja"): carregar_vencidos()
   amazon.py             lote Amazon (sem preço)
-  filtro.py             critérios de qualidade e bloqueios
+  filtro.py             critérios de qualidade e bloqueios; `ganho()` = comissão estimada em R$ (pesa no que o motor procura e nos destaques, NUNCA na ordem da busca)
   catalogo.py           catálogo do buscador (1x/dia após 6h BRT) + histórico de preços
   vitrine.py            gera docs/index.html (home)
   paginas.py            páginas por categoria p/ Google (docs/c/*.html + sitemap), refeitas com o catálogo; lista em PAGINAS

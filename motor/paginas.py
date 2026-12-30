@@ -200,7 +200,10 @@ def selecionar(itens, termo, maximo=None, slug=""):
         if k in vistos:
             continue
         vistos.add(k); unicos.append(x)
-    amazon = [x for x in itens if x.get("l") == "Amazon" and termo and _casa(x, termo)][:4]
+    # sem preço no site: Amazon (regra dela) e lotes de ML/Magalu que venceram ("Ver preço na loja")
+    sem = [x for x in itens if not x.get("p") and x.get("u") and termo and _casa(x, termo) and not fora & set(_palavras(x["t"]))]
+    sem.sort(key=_pontos, reverse=True)
+    amazon = [x for x in sem if x["l"] == "Amazon"][:4] + [x for x in sem if x["l"] != "Amazon"][:8]
     if termo and "|" in termo:
         grupos = [[x for x in unicos if _casa(x, t)] for t in termo.split("|")]
         mistura, ja = [], set()
@@ -238,7 +241,7 @@ def _card(it):
 
 def _card_amazon(it):
     return (f'<article class="card"><img src="{_e(it["img"])}" alt="{_e(it["t"])}" loading="lazy" width="200" height="200">'
-            f'<div class="info"><div class="loja">Amazon</div><h3>{_e(it["t"])}</h3>'
+            f'<div class="info"><div class="loja">{_e(it["l"])}</div><h3>{_e(it["t"])}</h3>'
             f'<a class="btn" href="{_e(it["u"])}" target="_blank" rel="sponsored nofollow noopener">Ver preço na loja</a></div></article>')
 
 
@@ -313,11 +316,11 @@ def _pagina(slug, titulo, termo, maximo, grupo, itens, amazon, todas, cfg, hoje,
                 manter.append(y); k += y["i"] not in fixos
         itens = manter + novos
     melhor = itens[0]
-    lojas = sorted({x["l"] for x in itens} | ({"Amazon"} if amazon else set()))
+    lojas = sorted({x["l"] for x in itens})  # só as que têm preço comparado hoje
     barato = min(itens, key=lambda x: x["p"])
     sub = foco.get("sub") or ("melhores preços hoje" if not maximo else "achados bem avaliados")
     h1 = f"{titulo}: {sub}"
-    title = foco["title"].format(dia=dia, n=len(lojas)) if foco.get("title") else f"{h1} ({dia}) | Vydescontos"
+    title = foco["title"].format(dia=dia, n=len(lojas)).replace(" em 1 lojas", "") if foco.get("title") else f"{h1} ({dia}) | Vydescontos"
     desc = (f"{len(itens)} opções de {nome} comparadas em {', '.join(lojas)}. "
             f"A partir de {_brl(barato['p'])}, com nota e vendas de cada loja. Atualizado em {dia}.")
     q = titulo.lower() if "|" in termo else (termo or titulo.lower())
@@ -376,7 +379,7 @@ def _pagina(slug, titulo, termo, maximo, grupo, itens, amazon, todas, cfg, hoje,
         corpo.append(f"<h2>Todas as opções de {_e(nome)} comparadas</h2>")
     corpo.append('<div class="grid">' + "".join(_card(x) for x in itens) + "</div>")
     if amazon:
-        corpo.append("<h2>Também na Amazon</h2><div class=\"grid\">" + "".join(_card_amazon(x) for x in amazon) + "</div>")
+        corpo.append(f"<h2>Mais opções de {_e(nome)}: veja o preço na loja</h2><div class=\"grid\">" + "".join(_card_amazon(x) for x in amazon) + "</div>")
     corpo.append("<h2>Perguntas frequentes</h2>" + "".join(f"<h3 style=\"font-size:16px;margin:18px 0 4px\">{_e(p)}</h3><p>{_e(r)}</p>" for p, r in perguntas))
     if foco.get("guia"):
         corpo.append(f"<h2>Como escolher {_e(nome)}</h2>" + "".join(f"<h3 style=\"font-size:16px;margin:18px 0 4px\">{_e(a)}</h3><p>{_e(b)}</p>" for a, b in foco["guia"]))

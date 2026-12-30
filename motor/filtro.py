@@ -27,6 +27,15 @@ def motivo(o, regras):
         return f"marca '{marca}' fora de loja oficial"
     return None
 
+# Comissão estimada quando a loja não informa a taxa. ML: menor taxa vista no painel em dez/2026 (9%); Magalu 1p: piso de 4%.
+TAXA_ESTIMADA = {"Mercado Livre": 0.09, "Magalu": 0.04}
+
+def ganho(o):
+    """Comissão estimada em reais por venda. Serve para escolher o que PROCURAR e DESTACAR; nunca muda a ordem da busca
+    (o site promete ordenar por relevância, nota, vendas e preço: docs/sobre.html)."""
+    taxa = float(o.get("comissao") or 0) or TAXA_ESTIMADA.get(o.get("loja"), 0)
+    return float(o.get("preco") or 0) * taxa
+
 def filtrar(ofertas, regras):
     if not regras or not regras.get("ativo", True):
         return ofertas

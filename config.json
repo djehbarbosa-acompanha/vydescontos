@@ -28,6 +28,23 @@
     "camiseta masculina",
     "tênis masculino"
   ],
+  "palavras_ganho": [
+    "air fryer",
+    "ventilador de coluna",
+    "cafeteira expresso",
+    "aspirador robô",
+    "aspirador vertical",
+    "parafusadeira",
+    "câmera de segurança wifi",
+    "cadeira de escritório",
+    "mala de viagem",
+    "forno elétrico",
+    "patinete",
+    "jogo de panelas",
+    "smartwatch",
+    "soundbar",
+    "lavadora de alta pressão"
+  ],
   "desconto_minimo": 20,
   "nota_minima": 4.6,
   "vendas_minimas": 100,

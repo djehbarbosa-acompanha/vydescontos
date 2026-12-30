@@ -20,6 +20,9 @@ tem_shopee = bool(os.environ.get("SHOPEE_APP_ID"))
 # 0. Campanha do período (Black Friday, Natal, 12.12...): reforça as palavras e a chamada
 campanha = next((c for c in cfg.get("campanhas", []) if c["inicio"] <= hoje.isoformat() <= c["fim"]), None)
 palavras = random.sample(cfg["palavras_chave"], min(4, len(cfg["palavras_chave"])))
+ganho_pal = cfg.get("palavras_ganho", [])  # produtos de valor maior: metade das buscas de cada rodada
+if ganho_pal and not campanha:
+    palavras = random.sample(ganho_pal, min(2, len(ganho_pal))) + palavras[:2]
 if campanha:
     palavras = random.sample(campanha["palavras"], min(2, len(campanha["palavras"]))) + palavras[:2]
     print("Campanha ativa:", campanha["nome"])
@@ -45,7 +48,8 @@ vistas = set(); unicas = []
 for o in boas:
     if o["id"] not in vistas:
         vistas.add(o["id"]); unicas.append(o)
-unicas.sort(key=lambda o: (o["desconto"] * 2 + o["comissao"] * 100 + min(o["vendas"], 5000) / 500), reverse=True)
+# desconto (até 60), comissão estimada em reais (até R$ 30) e popularidade
+unicas.sort(key=lambda o: (min(o["desconto"], 60) + min(filtro.ganho(o), 30) * 2.5 + min(o["vendas"], 5000) / 250), reverse=True)
 # Reserva vagas para o Mercado Livre (lotes do Gerador oficial em data/ml)
 ml_reserva = [o for o in unicas if o["loja"] == "Mercado Livre"][: cfg.get("ml_por_rodada", 2)]
 ml_reserva += [o for o in unicas if o["loja"] == "Magalu"][: cfg.get("magalu_por_rodada", 2)]
@@ -98,7 +102,8 @@ for o in escolhidas:
 validade = cfg.get("validade_dias", {"Shopee": 3, "padrao": 7})
 def _valida(v):
     dias = validade.get(v["loja"], validade.get("padrao", 7))
-    return bool(v.get("data")) and (hoje - datetime.fromisoformat(v["data"]).date()).days < dias
+    ref = v.get("data_lote") or v.get("data")  # lote: conta do dia em que o preço foi conferido
+    return bool(ref) and (hoje - datetime.fromisoformat(ref).date()).days < dias
 ids_novas = {e["id"] for e in escolhidas}
 antigas = [v for v in filtro.filtrar(hist["vitrine"], cfg.get("bloqueio_replicas")) if v["id"] not in ids_novas]
 vencidas = [v for v in antigas if not _valida(v)]

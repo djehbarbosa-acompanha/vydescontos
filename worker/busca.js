@@ -150,7 +150,10 @@ async function irShopee(url, env) {
 // mais vendidos (2 páginas), mais relevantes e mais baratos. sortType: 1 relevância, 2 vendas, 4 menor preço.
 export const FATIAS_SHOPEE = [[2, 1], [2, 2], [1, 1], [4, 1]];
 
-async function shopeePagina(q, sort, page, appId, secret) {
+// Tempo máximo da busca ao vivo: passou disso, responde com o que já chegou ("parcial") em vez de deixar a pessoa esperando.
+export const PRAZO_MS = 6000;
+
+async function shopeePagina(q, sort, page, appId, secret, fim = Date.now() + PRAZO_MS) {
   // mesmos campos do motor/shopee.py (CAMPOS), que funcionam
   const campos = "itemId productName priceMin priceMax priceDiscountRate commissionRate imageUrl offerLink shopName sales ratingStar";
   const query = `{productOfferV2(keyword:${JSON.stringify(q)},sortType:${sort},page:${page},limit:${POR_LOJA_SHOPEE}){nodes{${campos}}}}`;
@@ -160,7 +163,7 @@ async function shopeePagina(q, sort, page, appId, secret) {
     const ts = String(Math.floor(Date.now() / 1000));
     const sig = await assinaturaShopee(appId, ts, payload, secret);
     const r = await fetch(SHOPEE_URL, {
-      method: "POST", body: payload,
+      method: "POST", body: payload, signal: AbortSignal.timeout(Math.max(500, fim - Date.now())),
       headers: { "Content-Type": "application/json", Authorization: `SHA256 Credential=${appId}, Timestamp=${ts}, Signature=${sig}` },
     });
     // a Shopee às vezes responde "error code: 520/525" (falha de conexão do lado dela): também tenta de novo
@@ -169,8 +172,9 @@ async function shopeePagina(q, sort, page, appId, secret) {
     try { d = JSON.parse(txt); } catch { msg = `HTTP ${r.status} ${txt.slice(0, 40).trim()} 10000`; }
     if (d && !d.errors) return (d.data && d.data.productOfferV2 && d.data.productOfferV2.nodes) || [];
     if (d) msg = JSON.stringify(d.errors).slice(0, 200);
-    if (tentativa >= 5 || !msg.includes("10000")) throw new Error(msg);
-    await new Promise((ok) => setTimeout(ok, 500 * tentativa + Math.floor(Math.random() * 300)));
+    const pausa = 300 * tentativa + Math.floor(Math.random() * 200);
+    if (tentativa >= 5 || !msg.includes("10000") || Date.now() + pausa + 500 > fim) throw new Error(msg);
+    await new Promise((ok) => setTimeout(ok, pausa));
   }
 }
 
@@ -180,9 +184,10 @@ async function shopee(q, env) {
   // pedidos espaçados (250 ms): vários juntos fazem a Shopee devolver "System Error 10000"
   const espera = (ms) => new Promise((ok) => setTimeout(ok, ms));
   // uma fatia por vez: em paralelo a Shopee quase sempre devolve "System Error 10000" em alguma delas
-  const res = [];
+  const res = [], fim = Date.now() + PRAZO_MS;
   for (const [s, pg] of FATIAS_SHOPEE) {
-    try { res.push({ status: "fulfilled", value: await shopeePagina(q, s, pg, appId, secret) }); }
+    if (res.length && Date.now() + 700 > fim) { res.push({ status: "rejected", reason: "sem tempo" }); continue; }
+    try { res.push({ status: "fulfilled", value: await shopeePagina(q, s, pg, appId, secret, fim) }); }
     catch (e) { res.push({ status: "rejected", reason: e }); }
     await espera(300);
   }
@@ -237,7 +242,7 @@ async function lomadee(q, env) {
     await espera(300 * (page - 1));
     for (let tentativa = 1; ; tentativa++) {
       const r = await fetch(`${LOMADEE_URL}?${new URLSearchParams({ search: q, limit: String(POR_LOJA), page: String(page) })}`,
-        { headers: { "x-api-key": key, accept: "application/json" } });
+        { headers: { "x-api-key": key, accept: "application/json" }, signal: AbortSignal.timeout(PRAZO_MS) });
       if (r.status === 429 && tentativa < 2) { await espera(1000); continue; }
       if (!r.ok) throw new Error(`HTTP ${r.status}`);
       return (await r.json()).data || [];

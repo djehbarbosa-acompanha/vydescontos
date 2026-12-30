@@ -47,7 +47,7 @@ def carregar_catalogo(caminho="docs/catalogo.json"):
     for it in d["itens"]:
         it["_w"] = palavras(it.get("t"))
     ALTA[:] = [t if isinstance(t, str) else t.get("termo", "") for t in d.get("alta") or []]
-    return d["itens"]
+    return [it for it in d["itens"] if (it.get("p") or 0) > 0]  # sem preço (Amazon, lote vencido) não vira post
 
 
 def termos_em_alta(itens, e, tema=None, minimo=3):

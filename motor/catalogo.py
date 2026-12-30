@@ -49,6 +49,12 @@ TERMOS = [
     "creatina", "whey protein", "garrafa academia", "tapete yoga",
     "ração", "cama pet", "arranhador",
     "decoração natal", "árvore de natal", "kit presente",
+    # produtos de valor maior (R$ 150 a R$ 1.000): a comissão em reais compensa mais que a do item de R$ 30
+    "ventilador de coluna", "climatizador", "ventilador de teto", "forno elétrico", "cooktop", "micro-ondas",
+    "cafeteira expresso", "purificador de água", "lavadora de alta pressão", "máquina de costura",
+    "furadeira de impacto", "kit ferramentas completo", "smart tv", "monitor", "tablet", "projetor", "soundbar",
+    "cadeira gamer", "cadeira de escritório", "mala de viagem", "bicicleta", "patinete", "carro elétrico infantil",
+    "carrinho de bebê", "piscina", "colchão", "vitrola", "material escolar",
 ]
 
 
@@ -125,9 +131,13 @@ def _shopee(cfg):
 
 
 def atualizar(cfg, vitrine_itens):
-    import mercadolivre, amazon
+    import mercadolivre, amazon, filtro
     hoje = datetime.now(BRT).date().isoformat()
     fontes = []
+    try:  # lotes vencidos: ficam no site sem preço ("Ver preço na loja"); os lotes novos vêm depois e prevalecem
+        fontes += mercadolivre.carregar_vencidos(cfg.get("magalu", {}).get("loja", "magazinein_2469289"))
+    except Exception as e:
+        print("Catálogo: lotes vencidos falhou", e)
     if os.environ.get("SHOPEE_APP_ID"):
         fontes += _shopee(cfg)
     for nome, fn in (("Mercado Livre", lambda: mercadolivre.carregar()),
@@ -145,6 +155,10 @@ def atualizar(cfg, vitrine_itens):
     for o in fontes:
         if o.get("id") and o.get("titulo"):
             por_id[o["id"]] = o
+    # o mesmo produto num lote novo, com preço: tira o vencido
+    chave = lambda o: (o["loja"], _norm(o["titulo"]))
+    com_preco = {chave(o) for o in por_id.values() if float(o.get("preco") or 0) > 0}
+    por_id = {k: o for k, o in por_id.items() if float(o.get("preco") or 0) > 0 or chave(o) not in com_preco}
 
     # radar "em alta": vendas por dia de cada produto + lista oficial da Shopee
     em_alta, termos_alta = set(), []
@@ -192,6 +206,9 @@ def atualizar(cfg, vitrine_itens):
             it["m"] = min(serie); it["x"] = max(serie); it["h"] = len(serie)
         if pid in em_alta:
             it["q"] = 1  # 🔥 em alta
+        g = filtro.ganho(o)
+        if g >= 8:  # faixa da comissão estimada: só para os destaques da página inicial (ver filtro.ganho)
+            it["g"] = 3 if g >= 50 else 2 if g >= 20 else 1
         itens.append(it)
     itens.sort(key=lambda x: (x["l"] != "Shopee", -x["v"]))
     lojas = sorted({x["l"] for x in itens})

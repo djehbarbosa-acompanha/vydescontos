@@ -8,7 +8,7 @@ Esses itens vão só para a vitrine do site (não entram nas artes, Instagram ou
 import csv, glob, os
 from datetime import date, timedelta
 
-DIAS_LOTE = 7
+DIAS_LOTE = 45  # sem preço no site, então o lote não envelhece como os outros
 
 
 def carregar(cfg, pasta="data/amazon"):
