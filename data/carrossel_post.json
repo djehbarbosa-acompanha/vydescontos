@@ -1,19 +1,40 @@
 {
- "tipo": "educativo",
- "slug": "edu20261229",
- "tema": "educativo",
- "termo": null,
- "ofertas": [],
- "link_busca": "https://vydescontos.com.br/busca.html?utm_source=instagram&utm_medium=direct&utm_campaign=edu20261229",
- "data_post": "2026-12-29",
- "legenda": "Nota 5,0 nem sempre é o melhor produto. Veja o que olhar de verdade 👇\n\nNo link da bio eu comparo Shopee, Mercado Livre, Magalu e Amazon numa busca só.\n\n📌 Salva pra consultar antes de comprar\n📤 Manda pra quem vive comprando online\n🔎 Procure qualquer coisa no link da bio\n\n#vydescontos #achadinhos #ofertas #dicasdecompras #comprasonline",
- "slides": [
-  "docs/ig/2026-12-29/01.jpg",
-  "docs/ig/2026-12-29/02.jpg",
-  "docs/ig/2026-12-29/03.jpg",
-  "docs/ig/2026-12-29/04.jpg",
-  "docs/ig/2026-12-29/05.jpg",
-  "docs/ig/2026-12-29/06-buscador.jpg"
+ "tipo": "comparacao",
+ "slug": "cmp20261230",
+ "tema": "comparacao",
+ "termo": "desentupidor vaso",
+ "ofertas": [
+  {
+   "id": "shopee-23594951442",
+   "titulo": "Desentupidor de Pia Cozinha Vaso Caixa de Gordura Rapido e Facil",
+   "preco": 7.79,
+   "loja": "Shopee",
+   "link": "https://s.shopee.com.br/4qINuAObkC"
+  },
+  {
+   "id": "shopee-58212456711",
+   "titulo": "Desentupidor Vaso Sanitário Pias Ralos Canos Alto Rendimento Desentop ",
+   "preco": 14.9,
+   "loja": "Shopee",
+   "link": "https://s.shopee.com.br/LpyXtfjsh"
+  },
+  {
+   "id": "shopee-58263459489",
+   "titulo": "Desentupidor Alta Pressão Tipo Bomba De Sucção Borracha Para Pia Vaso ",
+   "preco": 25.99,
+   "loja": "Shopee",
+   "link": "https://s.shopee.com.br/4fyw7f7VDO"
+  }
  ],
- "nome": "nota-e-vendas"
+ "link_busca": "https://vydescontos.com.br/busca.html?q=desentupidor%20vaso&utm_source=instagram&utm_medium=direct&utm_campaign=cmp20261230",
+ "data_post": "2026-12-30",
+ "legenda": "desentupidor vaso: de R$ 7,79 a R$ 25,99 na mesma busca. Qual vale mais? 👇\nDesentupidor vaso barato e bem avaliado: comparei Shopee, Mercado Livre e Magalu.\n\nMais barato: Desentupidor de Pia Cozinha Vaso Caixa… – R$ 7,79 (Shopee)\nMais vendido: Desentupidor Vaso Sanitário Pias Ralos… – R$ 14,90 (Shopee)\nMelhor nota: Desentupidor Alta Pressão Tipo Bomba De… – R$ 25,99 (Shopee)\n\nTodos com nota 4,6 ou mais e muitas vendas. O mais caro nem sempre é o melhor: compare antes. Preço de hoje.\n\n📌 Salva pra consultar antes de comprar\n📤 Manda pra quem vive comprando online\n💬 Comenta LINK que eu te mando os links no direct (ou COMPARA + produto)\n🔎 Procure qualquer coisa no link da bio\n\nLink de afiliado: posso receber comissão, sem custo a mais para você. Preço do momento da publicação; pode mudar na loja.\n\n#vydescontos #achadinhos #ofertas #compararprecos #economia",
+ "slides": [
+  "docs/ig/2026-12-30/01-capa.jpg",
+  "docs/ig/2026-12-30/02-opcao.jpg",
+  "docs/ig/2026-12-30/03-opcao.jpg",
+  "docs/ig/2026-12-30/04-opcao.jpg",
+  "docs/ig/2026-12-30/05-buscador.jpg"
+ ],
+ "nome": null
 }
