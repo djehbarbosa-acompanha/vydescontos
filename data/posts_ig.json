@@ -1,4 +1,37 @@
 {
+ "18051339632837715": {
+  "tipo": "comparacao",
+  "slug": "cmp20261230",
+  "tema": "comparacao",
+  "termo": "desentupidor vaso",
+  "ofertas": [
+   {
+    "id": "shopee-23594951442",
+    "titulo": "Desentupidor de Pia Cozinha Vaso Caixa de Gordura Rapido e Facil",
+    "preco": 7.79,
+    "loja": "Shopee",
+    "link": "https://s.shopee.com.br/1LiWUiRIOl"
+   },
+   {
+    "id": "shopee-58212456711",
+    "titulo": "Desentupidor Vaso Sanitário Pias Ralos Canos Alto Rendimento Desentop ",
+    "preco": 14.9,
+    "loja": "Shopee",
+    "link": "https://s.shopee.com.br/8KsGpa0VeG"
+   },
+   {
+    "id": "shopee-58263459489",
+    "titulo": "Desentupidor Alta Pressão Tipo Bomba De Sucção Borracha Para Pia Vaso ",
+    "preco": 25.99,
+    "loja": "Shopee",
+    "link": "https://s.shopee.com.br/70MtF85aMf"
+   }
+  ],
+  "link_busca": "https://vydescontos.com.br/busca.html?q=desentupidor%20vaso&utm_source=instagram&utm_medium=direct&utm_campaign=cmp20261230",
+  "data_post": "2026-12-30",
+  "nome": null,
+  "data": "2026-12-30T22:14:15.359222+00:00"
+ },
  "18485597893140192": {
   "tipo": "reels",
   "slug": "reels20261230",
@@ -1871,36 +1904,5 @@
   "termo": "smartwatch",
   "data_post": "2026-12-01",
   "data": "2026-12-01T23:53:39.719903+00:00"
- },
- "17948903049379621": {
-  "tipo": "carrossel",
-  "data": "2026-11-30T22:59:57.498752+00:00",
-  "ofertas": [
-   {
-    "titulo": "Smartwatch Samsung Galaxy Watch8 44mm Grafite 32GB Bluetooth",
-    "preco": 1399.0,
-    "link": "https://www.magazinevoce.com.br/magazinein_2469289/smartwatch-samsung-galaxy-watch8-44mm-grafite-32gb-bluetooth/p/240352500/te/gaw8/"
-   },
-   {
-    "titulo": "Smart TV 100\" Hisense 4K Hi-QLED 100Q7QG Google TV",
-    "preco": 9999.0,
-    "link": "https://www.magazinevoce.com.br/magazinein_2469289/smart-tv-100-hisense-4k-hi-qled-100q7qg-google-tv/p/242754500/et/elit/"
-   },
-   {
-    "titulo": "Impressora multifuncional cor Epson EcoTank L3250",
-    "preco": 996.55,
-    "link": "https://meli.la/2GYHU46"
-   },
-   {
-    "titulo": "Aspirador Vertical WAP POWER SPEED MAX CI10 3 EM 1 1600W 127V",
-    "preco": 215.91,
-    "link": "https://meli.la/1ZE2b6x"
-   },
-   {
-    "titulo": "Amaciante Concentrado Comfort Frescor Intenso 1L",
-    "preco": 20.99,
-    "link": "https://www.magazinevoce.com.br/magazinein_2469289/amaciante-concentrado-comfort-frescor-intenso-1l/p/221313300/me/amro/"
-   }
-  ]
  }
 }
