@@ -193,23 +193,8 @@
    "shopee-58256926114"
   ]
  },
- "pendentes": [
-  {
-   "arq": "docs/stories/2026-12-30/09h-1-oferta.jpg",
-   "slot": "09",
-   "slug": "st20261230091",
-   "legenda": "Figurinha de LINK:\nhttps://vydescontos.com.br/busca.html?q=lan%C3%A7a%20bolhas%20at%C3%A9%2030&utm_source=instagram&utm_medium=story&utm_campaign=st20261230091"
-  },
-  {
-   "arq": "docs/stories/2026-12-30/09h-2-oferta.jpg",
-   "slot": "09",
-   "slug": "st20261230092",
-   "legenda": "Figurinha de LINK:\nhttps://vydescontos.com.br/busca.html?q=desentupidor%20vaso%20at%C3%A9%2030&utm_source=instagram&utm_medium=story&utm_campaign=st20261230092"
-  }
- ],
+ "pendentes": [],
  "publicados": {
-  "st20261213133": "18418964737093291",
-  "st20261213134": "18096301952215150",
   "st20261214091": "17947435593399868",
   "st20261214092": "18103126139449761",
   "st20261214133": "18122701670008461",
@@ -267,6 +252,8 @@
   "st20261229091": "18164068627451982",
   "st20261229092": "18151094173606989",
   "st20261229133": "18136927675837706",
-  "st20261229134": "18483073438139101"
+  "st20261229134": "18483073438139101",
+  "st20261230091": "17941749534418810",
+  "st20261230092": "18125984284954400"
  }
 }
