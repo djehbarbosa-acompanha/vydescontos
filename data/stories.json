@@ -194,23 +194,8 @@
    "shopee-58256926114"
   ]
  },
- "pendentes": [
-  {
-   "arq": "docs/stories/2026-12-30/13h-3-pedido.jpg",
-   "slot": "13",
-   "slug": "st20261230133",
-   "legenda": "Story de pedido: sem figurinha (as pessoas mandam COMPARA + produto no direct)."
-  },
-  {
-   "arq": "docs/stories/2026-12-30/13h-4-oferta.jpg",
-   "slot": "13",
-   "slug": "st20261230134",
-   "legenda": "Figurinha de LINK:\nhttps://vydescontos.com.br/busca.html?q=carregador%20at%C3%A9%2050&utm_source=instagram&utm_medium=story&utm_campaign=st20261230134"
-  }
- ],
+ "pendentes": [],
  "publicados": {
-  "st20261214091": "17947435593399868",
-  "st20261214092": "18103126139449761",
   "st20261214133": "18122701670008461",
   "st20261214134": "18094029602260360",
   "st20261215091": "17950812633368333",
@@ -268,6 +253,8 @@
   "st20261229133": "18136927675837706",
   "st20261229134": "18483073438139101",
   "st20261230091": "17941749534418810",
-  "st20261230092": "18125984284954400"
+  "st20261230092": "18125984284954400",
+  "st20261230133": "17980488252073951",
+  "st20261230134": "18049233164839225"
  }
 }
