@@ -1,4 +1,37 @@
 {
+ "18403941709165234": {
+  "tipo": "reels",
+  "slug": "reels20261231",
+  "tema": "moda",
+  "termo": "conjunto feminino",
+  "ofertas": [
+   {
+    "id": "shopee-23798898351",
+    "titulo": "Conjunto 2 Peças Kimono + Short Duna Feminino Moda Praia Azul Lilas Ro",
+    "preco": 36.99,
+    "loja": "Shopee",
+    "link": "https://s.shopee.com.br/40jInQbTeK"
+   },
+   {
+    "id": "shopee-50167601809",
+    "titulo": "Conjunto Fitness Feminino Yoga Top Frente Única + Shorts Modelador Cin",
+    "preco": 69.99,
+    "loja": "Shopee",
+    "link": "https://s.shopee.com.br/1DA24qICW"
+   },
+   {
+    "id": "shopee-21299595782",
+    "titulo": "Conjunto Blusa Regata e Short Saia com Cinto Plus Size Conjuntinho Fem",
+    "preco": 58.9,
+    "loja": "Shopee",
+    "link": "https://s.shopee.com.br/40jInQbThX"
+   }
+  ],
+  "link_busca": "https://vydescontos.com.br/busca.html?q=conjunto%20feminino%20at%C3%A9%2080&utm_source=instagram&utm_medium=direct&utm_campaign=reels20261231",
+  "data_post": "2026-12-31",
+  "vy": false,
+  "data": "2026-12-31T15:10:51.560714+00:00"
+ },
  "18051339632837715": {
   "tipo": "comparacao",
   "slug": "cmp20261230",
@@ -1865,44 +1898,5 @@
   "data_post": "2026-12-01",
   "nome": "cupom-shopee",
   "data": "2026-12-01T23:54:15.316265+00:00"
- },
- "18114817985181956": {
-  "tipo": "reels",
-  "slug": "reels20261201",
-  "tema": "geral",
-  "ofertas": [
-   {
-    "id": "shopee-23793172388",
-    "titulo": "Relógio Smartwatch Original X9 Pro Série 45mm, GPS, NFC, Monitor de Pr",
-    "preco": 69.77,
-    "loja": "Shopee",
-    "link": "https://s.shopee.com.br/3B9QX2gjaF"
-   },
-   {
-    "id": "shopee-27893329314",
-    "titulo": "Lançamento De Smartwatch Relógio Inteligente Com Tela Infinita E Duas ",
-    "preco": 47.99,
-    "loja": "Shopee",
-    "link": "https://s.shopee.com.br/1LhmLfne5v"
-   },
-   {
-    "id": "shopee-58212580166",
-    "titulo": "2026 Smartwatch 6 Em 1 Tela AMOLED 2.02\" HD GPS NFC Monitor Saúde 120 ",
-    "preco": 59.99,
-    "loja": "Shopee",
-    "link": "https://s.shopee.com.br/9AQdg4O9et"
-   },
-   {
-    "id": "shopee-58202231060",
-    "titulo": "Novo Smartwatch Relógio Inteligente Assistente De Voz Bluetooth Chamad",
-    "preco": 69.0,
-    "loja": "Shopee",
-    "link": "https://s.shopee.com.br/5qABhwaugd"
-   }
-  ],
-  "link_busca": "https://vydescontos.com.br/busca.html?q=smartwatch%20at%C3%A9%20100&utm_source=instagram&utm_medium=direct&utm_campaign=reels20261201",
-  "termo": "smartwatch",
-  "data_post": "2026-12-01",
-  "data": "2026-12-01T23:53:39.719903+00:00"
  }
 }
