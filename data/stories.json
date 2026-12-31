@@ -91,7 +91,8 @@
   }
  ],
  "enviados": [
-  "09"
+  "09",
+  "13"
  ],
  "historico": {
   "2026-12-12": [
@@ -194,7 +195,20 @@
    "shopee-19698719773"
   ]
  },
- "pendentes": [],
+ "pendentes": [
+  {
+   "arq": "docs/stories/2026-12-31/13h-3-pedido.jpg",
+   "slot": "13",
+   "slug": "st20261231133",
+   "legenda": "Story de pedido: sem figurinha (as pessoas mandam COMPARA + produto no direct)."
+  },
+  {
+   "arq": "docs/stories/2026-12-31/13h-4-oferta.jpg",
+   "slot": "13",
+   "slug": "st20261231134",
+   "legenda": "Figurinha de LINK:\nhttps://vydescontos.com.br/busca.html?q=bolsa%20at%C3%A9%2030&utm_source=instagram&utm_medium=story&utm_campaign=st20261231134"
+  }
+ ],
  "publicados": {
   "st20261215091": "17950812633368333",
   "st20261215134": "18085805615720578",
