@@ -1,104 +1,99 @@
 {
- "data": "2026-12-30",
+ "data": "2026-12-31",
  "plano": [
   {
    "hora": "09",
    "tipo": "oferta",
-   "slug": "st20261230091",
+   "slug": "st20261231091",
    "item": {
-    "i": "shopee-22299051280",
+    "i": "shopee-23898692172",
     "l": "Shopee",
-    "t": "Pistola Lança Bolha De Sabão Colorido Infantil - Arminha Led Automática Brinquedo Menino Menina",
-    "p": 20.9,
-    "d": 65,
+    "t": "Ventilador de Teto com Luz Silencioso Controle Remoto Economica Instalação Fácil LED Bivolt E27",
+    "p": 60.77,
+    "d": 47,
     "n": 4.8,
-    "v": 1239,
-    "img": "https://cf.shopee.com.br/file/br-11134207-820l7-mpiaii71zhfn59",
-    "u": "https://s.shopee.com.br/8fV3Hyr8iU",
+    "v": 33228,
+    "img": "https://cf.shopee.com.br/file/sg-11134201-7rdwy-mbw84yf3pvcl00",
+    "u": "https://s.shopee.com.br/W9QLfV3b9",
     "c": "tech",
-    "a": 59.71,
-    "m": 20.9,
-    "x": 20.9,
-    "h": 13
+    "a": 114.66,
+    "m": 57.77,
+    "x": 60.77,
+    "h": 14,
+    "q": 1,
+    "g": 1
    },
-   "termo": "lança bolhas",
-   "busca": "lança bolhas até 30",
-   "link": "https://vydescontos.com.br/busca.html?q=lan%C3%A7a%20bolhas%20at%C3%A9%2030&utm_source=instagram&utm_medium=story&utm_campaign=st20261230091"
+   "termo": "ventilador de teto",
+   "busca": "ventilador de teto até 80",
+   "link": "https://vydescontos.com.br/busca.html?q=ventilador%20de%20teto%20at%C3%A9%2080&utm_source=instagram&utm_medium=story&utm_campaign=st20261231091"
   },
   {
    "hora": "09",
    "tipo": "oferta",
-   "slug": "st20261230092",
+   "slug": "st20261231092",
    "item": {
-    "i": "shopee-23594951442",
+    "i": "shopee-23198323478",
     "l": "Shopee",
-    "t": "Desentupidor de Pia Cozinha Vaso Caixa de Gordura Rapido e Facil",
-    "p": 7.79,
-    "d": 60,
-    "n": 4.7,
-    "v": 14402,
-    "img": "https://cf.shopee.com.br/file/br-11134207-820ma-mnz1tlubehoi54",
-    "u": "https://s.shopee.com.br/4qINuAObkC",
-    "c": "casa",
-    "a": 19.47,
-    "m": 7.79,
-    "x": 7.79,
-    "h": 11,
-    "q": 1
+    "t": "Tênis Casual Feminino Branco Masculino Conforto Premium Academia Leve Macio Original",
+    "p": 29.9,
+    "d": 70,
+    "n": 4.9,
+    "v": 3525,
+    "img": "https://cf.shopee.com.br/file/br-11134207-81z1k-mfn6q1cpl4p319",
+    "u": "https://s.shopee.com.br/AAJsf5Yngj",
+    "c": "moda",
+    "a": 99.67,
+    "m": 29.9,
+    "x": 29.9,
+    "h": 28
    },
-   "termo": "desentupidor vaso",
-   "busca": "desentupidor vaso até 30",
-   "link": "https://vydescontos.com.br/busca.html?q=desentupidor%20vaso%20at%C3%A9%2030&utm_source=instagram&utm_medium=story&utm_campaign=st20261230092"
+   "termo": "tênis",
+   "busca": "tênis até 30",
+   "link": "https://vydescontos.com.br/busca.html?q=t%C3%AAnis%20at%C3%A9%2030&utm_source=instagram&utm_medium=story&utm_campaign=st20261231092"
   },
   {
    "hora": "13",
    "tipo": "pedido",
-   "slug": "st20261230133",
+   "slug": "st20261231133",
    "busca": null,
-   "link": "https://vydescontos.com.br/busca.html?utm_source=instagram&utm_medium=story&utm_campaign=st20261230133"
+   "link": "https://vydescontos.com.br/busca.html?utm_source=instagram&utm_medium=story&utm_campaign=st20261231133"
   },
   {
    "hora": "13",
    "tipo": "oferta",
-   "slug": "st20261230134",
+   "slug": "st20261231134",
    "item": {
-    "i": "shopee-58256926114",
+    "i": "shopee-19698719773",
     "l": "Shopee",
-    "t": "Carregador Portátil 5000Mah/10000Mah Indução Sem fio Bateria Carga",
-    "p": 31.92,
-    "d": 73,
-    "n": 4.7,
-    "v": 6174,
-    "img": "https://cf.shopee.com.br/file/br-11134207-820ln-mlske0kwri132f",
-    "u": "https://s.shopee.com.br/AUwhTcU0q1",
-    "c": "tech",
-    "a": 118.22,
-    "m": 31.92,
-    "x": 31.97,
-    "h": 29
+    "t": "Necessaire Bolsa De Maquiagem Em Couro Armazenamento De Cosméticos Saco De Viagem Organizador De Bagagem De Beleza yobel",
+    "p": 15.66,
+    "d": 61,
+    "n": 4.8,
+    "v": 8249,
+    "img": "https://cf.shopee.com.br/file/sg-11134201-7rdx7-lzqwk9yllpreef",
+    "u": "https://s.shopee.com.br/1LiXLr2WWV",
+    "c": "beleza",
+    "a": 40.15,
+    "m": 15.33,
+    "x": 15.66,
+    "h": 27
    },
-   "termo": "carregador",
-   "busca": "carregador até 50",
-   "link": "https://vydescontos.com.br/busca.html?q=carregador%20at%C3%A9%2050&utm_source=instagram&utm_medium=story&utm_campaign=st20261230134"
+   "termo": "bolsa",
+   "busca": "bolsa até 30",
+   "link": "https://vydescontos.com.br/busca.html?q=bolsa%20at%C3%A9%2030&utm_source=instagram&utm_medium=story&utm_campaign=st20261231134"
   },
   {
    "hora": "21",
    "tipo": "buscador",
-   "slug": "st20261230215",
+   "slug": "st20261231215",
    "busca": null,
-   "link": "https://vydescontos.com.br/busca.html?utm_source=instagram&utm_medium=story&utm_campaign=st20261230215"
+   "link": "https://vydescontos.com.br/busca.html?utm_source=instagram&utm_medium=story&utm_campaign=st20261231215"
   }
  ],
  "enviados": [
-  "09",
-  "13"
+  "09"
  ],
  "historico": {
-  "2026-12-11": [
-   "shopee-22299033125",
-   "shopee-20199494213",
-   "shopee-8514428979"
-  ],
   "2026-12-12": [
    "shopee-54508095749",
    "shopee-22294347174"
@@ -192,9 +187,27 @@
    "shopee-22299051280",
    "shopee-23594951442",
    "shopee-58256926114"
+  ],
+  "2026-12-31": [
+   "shopee-23898692172",
+   "shopee-23198323478",
+   "shopee-19698719773"
   ]
  },
- "pendentes": [],
+ "pendentes": [
+  {
+   "arq": "docs/stories/2026-12-31/09h-1-oferta.jpg",
+   "slot": "09",
+   "slug": "st20261231091",
+   "legenda": "Figurinha de LINK:\nhttps://vydescontos.com.br/busca.html?q=ventilador%20de%20teto%20at%C3%A9%2080&utm_source=instagram&utm_medium=story&utm_campaign=st20261231091"
+  },
+  {
+   "arq": "docs/stories/2026-12-31/09h-2-oferta.jpg",
+   "slot": "09",
+   "slug": "st20261231092",
+   "legenda": "Figurinha de LINK:\nhttps://vydescontos.com.br/busca.html?q=t%C3%AAnis%20at%C3%A9%2030&utm_source=instagram&utm_medium=story&utm_campaign=st20261231092"
+  }
+ ],
  "publicados": {
   "st20261214133": "18122701670008461",
   "st20261214134": "18094029602260360",
