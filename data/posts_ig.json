@@ -1,4 +1,37 @@
 {
+ "18002327916097250": {
+  "tipo": "reels",
+  "slug": "reels20270101",
+  "tema": "geral",
+  "termo": "percarbonato de sódio",
+  "ofertas": [
+   {
+    "id": "shopee-58256456097",
+    "titulo": "Percarbonato De Sódio 100% Puro Tira Manchas Dificeis Roupas Brancas e",
+    "preco": 29.9,
+    "loja": "Shopee",
+    "link": "https://s.shopee.com.br/AUwo8DwRuV"
+   },
+   {
+    "id": "shopee-58263653689",
+    "titulo": "PERCARBONATO de sódio 100% PURO Roupas e Limpeza 1kg/2kg OXIGÊNIO ATIV",
+    "preco": 28.99,
+    "loja": "Shopee",
+    "link": "https://s.shopee.com.br/50bra7LiYD"
+   },
+   {
+    "id": "shopee-58264321521",
+    "titulo": "Percarbonato de Sódio White Pro 2kg 100% Puro Limpeza em Geral Sem Clo",
+    "preco": 37.9,
+    "loja": "Shopee",
+    "link": "https://s.shopee.com.br/9080LT6QCK"
+   }
+  ],
+  "link_busca": "https://vydescontos.com.br/busca.html?q=percarbonato%20de%20s%C3%B3dio%20at%C3%A9%2080&utm_source=instagram&utm_medium=direct&utm_campaign=reels20270101",
+  "data_post": "2027-01-01",
+  "vy": false,
+  "data": "2027-01-01T15:10:19.493641+00:00"
+ },
  "18249020284317230": {
   "tipo": "educativo",
   "slug": "edu20261231",
@@ -1867,37 +1900,5 @@
   "data_post": "2026-12-02",
   "nome": null,
   "data": "2026-12-02T22:14:09.875097+00:00"
- },
- "18182837173446000": {
-  "tipo": "reels",
-  "slug": "reels20261202",
-  "tema": "beleza",
-  "ofertas": [
-   {
-    "id": "shopee-23499328180",
-    "titulo": "Chapinha modelador Pente Portatil para cabelo e barba masculino Pente ",
-    "preco": 20.9,
-    "loja": "Shopee",
-    "link": "https://s.shopee.com.br/9zzlgYWfoY"
-   },
-   {
-    "id": "shopee-58203383676",
-    "titulo": "Mini Chapinha Prancha De Cabelo Portátil Com Case Transporte Bivolt Es",
-    "preco": 12.65,
-    "loja": "Shopee",
-    "link": "https://s.shopee.com.br/4qHfX3q00c"
-   },
-   {
-    "id": "shopee-20097206127",
-    "titulo": "Prancha Chapinha de Cabelo Bivolt 110V/220V Nano Titanium",
-    "preco": 29.99,
-    "loja": "Shopee",
-    "link": "https://s.shopee.com.br/5VXMKHnwTX"
-   }
-  ],
-  "link_busca": "https://vydescontos.com.br/busca.html?q=chapinha%20at%C3%A9%2030&utm_source=instagram&utm_medium=direct&utm_campaign=reels20261202",
-  "termo": "chapinha",
-  "data_post": "2026-12-02",
-  "data": "2026-12-02T15:09:50.002312+00:00"
  }
 }
