@@ -1,104 +1,99 @@
 {
- "data": "2026-12-31",
+ "data": "2027-01-01",
  "plano": [
   {
    "hora": "09",
    "tipo": "oferta",
-   "slug": "st20261231091",
+   "slug": "st20270101091",
    "item": {
-    "i": "shopee-23898692172",
+    "i": "shopee-29996172262",
     "l": "Shopee",
-    "t": "Ventilador de Teto com Luz Silencioso Controle Remoto Economica Instalação Fácil LED Bivolt E27",
-    "p": 60.77,
-    "d": 47,
+    "t": "Ventilador de Coluna Pedestal 40cm 3 Velocidades 45W 127V",
+    "p": 144.99,
+    "d": 28,
     "n": 4.8,
-    "v": 33228,
-    "img": "https://cf.shopee.com.br/file/sg-11134201-7rdwy-mbw84yf3pvcl00",
-    "u": "https://s.shopee.com.br/W9QLfV3b9",
-    "c": "tech",
-    "a": 114.66,
-    "m": 57.77,
-    "x": 60.77,
-    "h": 14,
-    "q": 1,
+    "v": 2023,
+    "img": "https://cf.shopee.com.br/file/br-11134207-820m3-mx155ctsw1ky8a",
+    "u": "https://s.shopee.com.br/8AYt4b8GWz",
+    "c": "outros",
+    "a": 201.38,
+    "m": 144.99,
+    "x": 167.99,
+    "h": 5,
     "g": 1
    },
-   "termo": "ventilador de teto",
-   "busca": "ventilador de teto até 80",
-   "link": "https://vydescontos.com.br/busca.html?q=ventilador%20de%20teto%20at%C3%A9%2080&utm_source=instagram&utm_medium=story&utm_campaign=st20261231091"
+   "termo": "ventilador de coluna",
+   "busca": "ventilador de coluna até 150",
+   "link": "https://vydescontos.com.br/busca.html?q=ventilador%20de%20coluna%20at%C3%A9%20150&utm_source=instagram&utm_medium=story&utm_campaign=st20270101091"
   },
   {
    "hora": "09",
    "tipo": "oferta",
-   "slug": "st20261231092",
+   "slug": "st20270101092",
    "item": {
-    "i": "shopee-23198323478",
+    "i": "shopee-23299372913",
     "l": "Shopee",
-    "t": "Tênis Casual Feminino Branco Masculino Conforto Premium Academia Leve Macio Original",
-    "p": 29.9,
-    "d": 70,
+    "t": "Percarbonato de Sódio 100% Puro Tira Manchas Roupas Brancas e Coloridas Limpeza em Geral",
+    "p": 16.49,
+    "d": 48,
     "n": 4.9,
-    "v": 3525,
-    "img": "https://cf.shopee.com.br/file/br-11134207-81z1k-mfn6q1cpl4p319",
-    "u": "https://s.shopee.com.br/AAJsf5Yngj",
-    "c": "moda",
-    "a": 99.67,
-    "m": 29.9,
-    "x": 29.9,
-    "h": 28
+    "v": 19045,
+    "img": "https://cf.shopee.com.br/file/br-11134207-820mb-mqdb9to75udd59",
+    "u": "https://s.shopee.com.br/6fk5IIKOxj",
+    "c": "casa",
+    "a": 31.71,
+    "m": 16.49,
+    "x": 16.49,
+    "h": 14,
+    "q": 1
    },
-   "termo": "tênis",
-   "busca": "tênis até 30",
-   "link": "https://vydescontos.com.br/busca.html?q=t%C3%AAnis%20at%C3%A9%2030&utm_source=instagram&utm_medium=story&utm_campaign=st20261231092"
+   "termo": "percarbonato de sódio",
+   "busca": "percarbonato de sódio até 30",
+   "link": "https://vydescontos.com.br/busca.html?q=percarbonato%20de%20s%C3%B3dio%20at%C3%A9%2030&utm_source=instagram&utm_medium=story&utm_campaign=st20270101092"
   },
   {
    "hora": "13",
    "tipo": "pedido",
-   "slug": "st20261231133",
+   "slug": "st20270101133",
    "busca": null,
-   "link": "https://vydescontos.com.br/busca.html?utm_source=instagram&utm_medium=story&utm_campaign=st20261231133"
+   "link": "https://vydescontos.com.br/busca.html?utm_source=instagram&utm_medium=story&utm_campaign=st20270101133"
   },
   {
    "hora": "13",
    "tipo": "oferta",
-   "slug": "st20261231134",
+   "slug": "st20270101134",
    "item": {
-    "i": "shopee-19698719773",
+    "i": "shopee-58218169635",
     "l": "Shopee",
-    "t": "Necessaire Bolsa De Maquiagem Em Couro Armazenamento De Cosméticos Saco De Viagem Organizador De Bagagem De Beleza yobel",
-    "p": 15.66,
-    "d": 61,
-    "n": 4.8,
-    "v": 8249,
-    "img": "https://cf.shopee.com.br/file/sg-11134201-7rdx7-lzqwk9yllpreef",
-    "u": "https://s.shopee.com.br/1LiXLr2WWV",
+    "t": "Protetor Solar Facial Anasol FPS 70 Clareador Anti-Manchas Toque Seco 60g",
+    "p": 31.9,
+    "d": 66,
+    "n": 4.9,
+    "v": 1335,
+    "img": "https://cf.shopee.com.br/file/br-11134207-820m2-mt5m3hxuij9g5b",
+    "u": "https://s.shopee.com.br/2gDwWIKvBH",
     "c": "beleza",
-    "a": 40.15,
-    "m": 15.33,
-    "x": 15.66,
-    "h": 27
+    "a": 93.82,
+    "m": 31.9,
+    "x": 44.9,
+    "h": 31
    },
-   "termo": "bolsa",
-   "busca": "bolsa até 30",
-   "link": "https://vydescontos.com.br/busca.html?q=bolsa%20at%C3%A9%2030&utm_source=instagram&utm_medium=story&utm_campaign=st20261231134"
+   "termo": "protetor solar",
+   "busca": "protetor solar até 50",
+   "link": "https://vydescontos.com.br/busca.html?q=protetor%20solar%20at%C3%A9%2050&utm_source=instagram&utm_medium=story&utm_campaign=st20270101134"
   },
   {
    "hora": "21",
    "tipo": "buscador",
-   "slug": "st20261231215",
+   "slug": "st20270101215",
    "busca": null,
-   "link": "https://vydescontos.com.br/busca.html?utm_source=instagram&utm_medium=story&utm_campaign=st20261231215"
+   "link": "https://vydescontos.com.br/busca.html?utm_source=instagram&utm_medium=story&utm_campaign=st20270101215"
   }
  ],
  "enviados": [
-  "09",
-  "13"
+  "09"
  ],
  "historico": {
-  "2026-12-12": [
-   "shopee-54508095749",
-   "shopee-22294347174"
-  ],
   "2026-12-13": [
    "shopee-58251737363",
    "shopee-28620926406",
@@ -193,9 +188,27 @@
    "shopee-23898692172",
    "shopee-23198323478",
    "shopee-19698719773"
+  ],
+  "2027-01-01": [
+   "shopee-29996172262",
+   "shopee-23299372913",
+   "shopee-58218169635"
   ]
  },
- "pendentes": [],
+ "pendentes": [
+  {
+   "arq": "docs/stories/2027-01-01/09h-1-oferta.jpg",
+   "slot": "09",
+   "slug": "st20270101091",
+   "legenda": "Figurinha de LINK:\nhttps://vydescontos.com.br/busca.html?q=ventilador%20de%20coluna%20at%C3%A9%20150&utm_source=instagram&utm_medium=story&utm_campaign=st20270101091"
+  },
+  {
+   "arq": "docs/stories/2027-01-01/09h-2-oferta.jpg",
+   "slot": "09",
+   "slug": "st20270101092",
+   "legenda": "Figurinha de LINK:\nhttps://vydescontos.com.br/busca.html?q=percarbonato%20de%20s%C3%B3dio%20at%C3%A9%2030&utm_source=instagram&utm_medium=story&utm_campaign=st20270101092"
+  }
+ ],
  "publicados": {
   "st20261216091": "18148227556610403",
   "st20261216092": "18660492217039786",
