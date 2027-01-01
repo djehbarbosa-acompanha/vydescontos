@@ -1,3 +1,96 @@
 {
- "ofertas": []
+ "ofertas": [
+  {
+   "loja": "Shopee",
+   "id": "shopee-22398932240",
+   "titulo": "Câmera Tripla Inteligente 360° Wifi 4k Ultra Interna Externa Preto",
+   "preco": 310.0,
+   "desconto": 61,
+   "comissao": 0.07,
+   "imagem": "https://cf.shopee.com.br/file/br-11134207-81z1k-mexwly4op9fl71",
+   "link": "https://s.shopee.com.br/1gLPK4ytB5",
+   "vendas": 731,
+   "nota": 4.9,
+   "shop": "Intelectum_platinum_store",
+   "links": {
+    "telegram": "https://s.shopee.com.br/115iWriwXg",
+    "whatsapp": "https://s.shopee.com.br/60UOU3QOEw",
+    "instagram": "https://s.shopee.com.br/8KsJGLLQQM",
+    "pinterest": "https://s.shopee.com.br/2VuWJci2pr",
+    "site": "https://s.shopee.com.br/7Kzm4VPET7"
+   },
+   "data": "2027-01-01",
+   "card": "docs/cards/shopee-22398932240.jpg",
+   "link_vitrine": "https://s.shopee.com.br/7Kzm4VPET7"
+  },
+  {
+   "loja": "Shopee",
+   "id": "shopee-23494198405",
+   "titulo": "Papete feminina Pérolas de strass de luxo sandália diferente feminina com fivela",
+   "preco": 79.59,
+   "desconto": 60,
+   "comissao": 0.13,
+   "imagem": "https://cf.shopee.com.br/file/br-11134207-7r98o-mbsaq93mmr3b3c",
+   "link": "https://s.shopee.com.br/2Lb67JeD8A",
+   "vendas": 6817,
+   "nota": 5.0,
+   "shop": "Meijile Loja especializada",
+   "links": {
+    "telegram": "https://s.shopee.com.br/7fccT7ONMN",
+    "whatsapp": "https://s.shopee.com.br/6fk5HHSFhQ",
+    "instagram": "https://s.shopee.com.br/8KsJGLQJ1u",
+    "pinterest": "https://s.shopee.com.br/7pw2fQSD5J",
+    "site": "https://s.shopee.com.br/5frY5RaOEX"
+   },
+   "data": "2027-01-01",
+   "card": "docs/cards/shopee-23494198405.jpg",
+   "link_vitrine": "https://s.shopee.com.br/5frY5RaOEX"
+  },
+  {
+   "loja": "Shopee",
+   "id": "shopee-58265788072",
+   "titulo": "Robô Aspirador Xiaomi H50 10000Pa Mapeamento Inteligente Sucção Ultra Potente Bivolt",
+   "preco": 2949.0,
+   "desconto": 26,
+   "comissao": 0.03,
+   "imagem": "https://cf.shopee.com.br/file/br-11134207-820lk-mr7tyy1xi96ve6",
+   "link": "https://s.shopee.com.br/4LMAUySbLa",
+   "vendas": 160,
+   "nota": 5.0,
+   "shop": "novahauscasainteligente",
+   "links": {
+    "telegram": "https://s.shopee.com.br/9fNgqnLEOU",
+    "whatsapp": "https://s.shopee.com.br/3qPtu4hIhI",
+    "instagram": "https://s.shopee.com.br/8poZrGSnnV",
+    "pinterest": "https://s.shopee.com.br/90803ZS6CM",
+    "site": "https://s.shopee.com.br/AUwnqKMSR0"
+   },
+   "data": "2027-01-01",
+   "card": "docs/cards/shopee-58265788072.jpg",
+   "link_vitrine": "https://s.shopee.com.br/AUwnqKMSR0"
+  },
+  {
+   "loja": "Shopee",
+   "id": "shopee-23393558536",
+   "titulo": "JL PROTEC 4K 8MP Câmera de Segurança 2 Lentes Com Audio e Microfone Câmera 355 Graus Wifi",
+   "preco": 176.99,
+   "desconto": 56,
+   "comissao": 0.08,
+   "imagem": "https://cf.shopee.com.br/file/br-11134201-81ztc-mj6htjflukg333",
+   "link": "https://s.shopee.com.br/Lq1jd3xsh",
+   "vendas": 2203,
+   "nota": 4.9,
+   "shop": "Ticoteco Shop",
+   "links": {
+    "telegram": "https://s.shopee.com.br/90803ZS6FR",
+    "whatsapp": "https://s.shopee.com.br/2VuWJcqugE",
+    "instagram": "https://s.shopee.com.br/7VJCGocD1V",
+    "pinterest": "https://s.shopee.com.br/6fk5HHfJTF",
+    "site": "https://s.shopee.com.br/7AgLsCd48t"
+   },
+   "data": "2027-01-01",
+   "card": "docs/cards/shopee-23393558536.jpg",
+   "link_vitrine": "https://s.shopee.com.br/7AgLsCd48t"
+  }
+ ]
 }

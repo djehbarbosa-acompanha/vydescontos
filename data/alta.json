@@ -1,245 +1,245 @@
 {
- "data": "2026-12-31",
+ "data": "2027-01-01",
  "produtos": [
   {
    "id": "shopee-58270243088",
-   "por_dia": 979.9
+   "por_dia": 1006.1
   },
   {
    "id": "shopee-23193886166",
-   "por_dia": 828.6
+   "por_dia": 861.3
+  },
+  {
+   "id": "shopee-58255060733",
+   "por_dia": 784.0
   },
   {
    "id": "shopee-42232245049",
-   "por_dia": 690.6
+   "por_dia": 668.0
   },
   {
    "id": "shopee-58212456711",
-   "por_dia": 638.7
+   "por_dia": 608.2
   },
   {
    "id": "shopee-22498844695",
-   "por_dia": 591.0
+   "por_dia": 573.9
   },
   {
    "id": "shopee-23999357527",
-   "por_dia": 589.0
-  },
-  {
-   "id": "shopee-18498287249",
-   "por_dia": 557.3
-  },
-  {
-   "id": "shopee-52768536168",
-   "por_dia": 516.7
-  },
-  {
-   "id": "shopee-58270178263",
-   "por_dia": 509.9
-  },
-  {
-   "id": "shopee-58201611265",
-   "por_dia": 483.7
+   "por_dia": 526.0
   },
   {
    "id": "shopee-23898692172",
-   "por_dia": 457.9
+   "por_dia": 521.7
+  },
+  {
+   "id": "shopee-58270178263",
+   "por_dia": 516.1
+  },
+  {
+   "id": "shopee-18498287249",
+   "por_dia": 497.3
+  },
+  {
+   "id": "shopee-52768536168",
+   "por_dia": 483.9
+  },
+  {
+   "id": "shopee-58201611265",
+   "por_dia": 481.1
   },
   {
    "id": "shopee-55066852442",
-   "por_dia": 444.7
+   "por_dia": 453.4
   },
   {
-   "id": "shopee-58217626503",
-   "por_dia": 391.0
-  },
-  {
-   "id": "shopee-20998028416",
-   "por_dia": 369.6
-  },
-  {
-   "id": "shopee-23994801313",
-   "por_dia": 354.9
+   "id": "shopee-58253567352",
+   "por_dia": 442.0
   },
   {
    "id": "shopee-58208444702",
-   "por_dia": 351.7
+   "por_dia": 418.4
   },
   {
-   "id": "shopee-57469554642",
-   "por_dia": 350.7
-  },
-  {
-   "id": "shopee-23694958937",
-   "por_dia": 346.9
-  },
-  {
-   "id": "shopee-23594951442",
-   "por_dia": 329.4
-  },
-  {
-   "id": "shopee-22498904658",
-   "por_dia": 306.4
+   "id": "shopee-58217626503",
+   "por_dia": 398.1
   },
   {
    "id": "shopee-58253866047",
-   "por_dia": 301.8
-  },
-  {
-   "id": "shopee-43079698414",
-   "por_dia": 289.9
-  },
-  {
-   "id": "shopee-58273242592",
-   "por_dia": 276.9
-  },
-  {
-   "id": "shopee-57919370280",
-   "por_dia": 273.3
-  },
-  {
-   "id": "shopee-58213459364",
-   "por_dia": 270.7
+   "por_dia": 364.1
   },
   {
    "id": "shopee-18999658724",
-   "por_dia": 269.7
+   "por_dia": 355.3
   },
   {
-   "id": "shopee-58271389998",
-   "por_dia": 267.0
+   "id": "shopee-23594951442",
+   "por_dia": 349.3
   },
   {
-   "id": "shopee-18598350302",
-   "por_dia": 264.0
+   "id": "shopee-57469554642",
+   "por_dia": 345.6
+  },
+  {
+   "id": "shopee-20998028416",
+   "por_dia": 344.4
+  },
+  {
+   "id": "shopee-23694958937",
+   "por_dia": 319.9
+  },
+  {
+   "id": "shopee-23994801313",
+   "por_dia": 312.4
   },
   {
    "id": "shopee-58209701577",
-   "por_dia": 243.2
+   "por_dia": 302.3
   },
   {
-   "id": "shopee-58220046102",
-   "por_dia": 236.5
+   "id": "shopee-22498904658",
+   "por_dia": 277.1
   },
   {
-   "id": "shopee-23092618942",
-   "por_dia": 233.5
+   "id": "shopee-43079698414",
+   "por_dia": 272.0
   },
   {
-   "id": "shopee-41086701355",
-   "por_dia": 231.7
+   "id": "shopee-58213459364",
+   "por_dia": 263.4
   },
   {
-   "id": "shopee-22194238759",
-   "por_dia": 228.6
+   "id": "shopee-18598350302",
+   "por_dia": 262.3
   },
   {
-   "id": "shopee-14241654483",
-   "por_dia": 219.4
+   "id": "shopee-58263653689",
+   "por_dia": 259.0
   },
   {
-   "id": "shopee-47261463441",
-   "por_dia": 216.0
+   "id": "shopee-58271389998",
+   "por_dia": 256.3
   },
   {
-   "id": "shopee-22394412338",
-   "por_dia": 207.9
-  },
-  {
-   "id": "shopee-22795170957",
-   "por_dia": 206.7
-  },
-  {
-   "id": "shopee-19472058506",
-   "por_dia": 197.0
+   "id": "shopee-58273242592",
+   "por_dia": 243.3
   },
   {
    "id": "shopee-23398195585",
-   "por_dia": 193.7
+   "por_dia": 243.3
   },
   {
-   "id": "shopee-58269459600",
-   "por_dia": 192.6
+   "id": "shopee-57919370280",
+   "por_dia": 240.3
   },
   {
-   "id": "shopee-58263608374",
-   "por_dia": 190.3
+   "id": "shopee-58269499294",
+   "por_dia": 236.0
   },
   {
-   "id": "shopee-56058959096",
-   "por_dia": 188.0
+   "id": "shopee-58220046102",
+   "por_dia": 234.0
   },
   {
-   "id": "shopee-23299372913",
-   "por_dia": 183.9
+   "id": "shopee-23993471317",
+   "por_dia": 229.8
   },
   {
    "id": "shopee-58252499506",
-   "por_dia": 182.4
+   "por_dia": 229.1
   },
   {
-   "id": "shopee-22397507411",
-   "por_dia": 180.8
+   "id": "shopee-56058959096",
+   "por_dia": 228.1
+  },
+  {
+   "id": "shopee-47261463441",
+   "por_dia": 210.3
+  },
+  {
+   "id": "shopee-19472058506",
+   "por_dia": 207.9
   },
   {
    "id": "shopee-22893873080",
-   "por_dia": 167.7
+   "por_dia": 207.1
   },
   {
-   "id": "shopee-21798597083",
-   "por_dia": 166.6
+   "id": "shopee-14241654483",
+   "por_dia": 203.5
   },
   {
-   "id": "shopee-22392929777",
-   "por_dia": 162.0
+   "id": "shopee-22394412338",
+   "por_dia": 195.0
   },
   {
-   "id": "shopee-22697351082",
-   "por_dia": 162.0
+   "id": "shopee-22798692599",
+   "por_dia": 192.5
+  },
+  {
+   "id": "shopee-58221476259",
+   "por_dia": 191.5
+  },
+  {
+   "id": "shopee-58212231943",
+   "por_dia": 190.5
+  },
+  {
+   "id": "shopee-58263608374",
+   "por_dia": 189.6
+  },
+  {
+   "id": "shopee-22194238759",
+   "por_dia": 185.7
   },
   {
    "id": "shopee-22095409150",
-   "por_dia": 162.0
+   "por_dia": 185.7
   },
   {
-   "id": "shopee-20399896346",
-   "por_dia": 161.1
+   "id": "shopee-23294917833",
+   "por_dia": 184.6
+  },
+  {
+   "id": "shopee-23299372913",
+   "por_dia": 181.0
+  },
+  {
+   "id": "shopee-19699841961",
+   "por_dia": 180.4
+  },
+  {
+   "id": "shopee-22795170957",
+   "por_dia": 176.3
+  },
+  {
+   "id": "shopee-22494957541",
+   "por_dia": 171.0
+  },
+  {
+   "id": "shopee-22392929777",
+   "por_dia": 162.9
+  },
+  {
+   "id": "shopee-22792399382",
+   "por_dia": 162.5
+  },
+  {
+   "id": "shopee-58204706986",
+   "por_dia": 162.2
+  },
+  {
+   "id": "shopee-22493572369",
+   "por_dia": 161.0
   },
   {
    "id": "shopee-25293647491",
    "por_dia": 160.6
   },
   {
-   "id": "shopee-19699841961",
-   "por_dia": 157.7
-  },
-  {
-   "id": "shopee-23294917833",
-   "por_dia": 156.3
-  },
-  {
-   "id": "shopee-58216689260",
-   "por_dia": 154.3
-  },
-  {
-   "id": "shopee-22493572369",
-   "por_dia": 149.6
-  },
-  {
-   "id": "shopee-29374862474",
-   "por_dia": 145.7
-  },
-  {
-   "id": "shopee-23099337262",
-   "por_dia": 145.7
-  },
-  {
-   "id": "shopee-58204706986",
-   "por_dia": 144.7
-  },
-  {
-   "id": "shopee-46961279852",
-   "por_dia": 143.1
+   "id": "shopee-22697351082",
+   "por_dia": 147.2
   },
   {
    "id": "shopee-58260237454",
@@ -255,31 +255,31 @@
   },
   {
    "id": "shopee-45963749827",
-   "por_dia": 75.9
+   "por_dia": 48.1
   },
   {
    "id": "shopee-41027117403",
+   "por_dia": 7.4
+  },
+  {
+   "id": "shopee-10170714204",
    "por_dia": 0
   },
   {
    "id": "shopee-46560301686",
-   "por_dia": 3.3
-  },
-  {
-   "id": "shopee-23799864261",
-   "por_dia": 0
+   "por_dia": 3.7
   },
   {
    "id": "shopee-46416304631",
    "por_dia": 0
   },
   {
-   "id": "shopee-20846672583",
-   "por_dia": 77.6
+   "id": "shopee-23799864261",
+   "por_dia": 0
   },
   {
-   "id": "shopee-16440605120",
-   "por_dia": 23.8
+   "id": "shopee-20846672583",
+   "por_dia": 26.0
   },
   {
    "id": "shopee-22699684273",
@@ -294,24 +294,20 @@
    "por_dia": 0
   },
   {
-   "id": "shopee-41634682540",
-   "por_dia": 0
-  },
-  {
    "id": "shopee-58272382668",
-   "por_dia": 49.0
+   "por_dia": 59.3
   },
   {
    "id": "shopee-18498287388",
-   "por_dia": 37.8
-  },
-  {
-   "id": "shopee-23799494458",
-   "por_dia": 1.0
+   "por_dia": 45.4
   },
   {
    "id": "shopee-50769197080",
    "por_dia": 0
+  },
+  {
+   "id": "shopee-23799494458",
+   "por_dia": 4.4
   },
   {
    "id": "shopee-49168648378",
@@ -319,20 +315,28 @@
   },
   {
    "id": "shopee-22499890226",
-   "por_dia": 71.0
+   "por_dia": 89.5
+  },
+  {
+   "id": "shopee-23198129589",
+   "por_dia": 0
   }
  ],
  "termos": [
   {
-   "termo": "ventilador de teto",
+   "termo": "ventilador de coluna",
+   "pontos": 18.4
+  },
+  {
+   "termo": "percarbonato de sódio",
    "pontos": 15.0
   },
   {
-   "termo": "celimax the",
-   "pontos": 8.1
+   "termo": "protetor solar",
+   "pontos": 6
   },
   {
-   "termo": "protetor solar",
+   "termo": "bico alta",
    "pontos": 6
   },
   {
@@ -360,15 +364,15 @@
    "pontos": 6
   },
   {
+   "termo": "faca cutelo",
+   "pontos": 6
+  },
+  {
    "termo": "mini processador",
    "pontos": 6
   },
   {
-   "termo": "infantil caixa",
-   "pontos": 6
-  },
-  {
-   "termo": "conjunto de relógio",
+   "termo": "pares meias",
    "pontos": 6
   },
   {
@@ -376,38 +380,34 @@
    "pontos": 6
   },
   {
-   "termo": "fone de ouvido",
-   "pontos": 6
-  },
-  {
-   "termo": "brinquedo bola",
+   "termo": "infantil caixa",
    "pontos": 6
   }
  ],
  "novos_termos": [
-  "celimax the",
+  "percarbonato de sódio",
+  "bico alta",
   "tampas protetoras",
   "desentupidor vaso",
   "lança bolhas",
   "lâmpadas led",
   "limpa banheiro",
   "óleo nutritivo",
+  "faca cutelo",
   "mini processador",
-  "infantil caixa",
+  "pares meias",
   "escova de cabelo",
+  "infantil caixa",
   "fone de ouvido",
   "lençol casal",
+  "alaxe generation",
+  "wella invigo",
   "máscara teia",
   "porta frios",
-  "pares meias",
-  "wella invigo",
-  "alaxe generation",
-  "percarbonato puro",
-  "body splash",
-  "amplificador de imagem"
+  "creambase corretivo"
  ],
  "fontes": {
-  "shopee_top": 55,
-  "acelerando": 1155
+  "shopee_top": 56,
+  "acelerando": 1495
  }
 }
