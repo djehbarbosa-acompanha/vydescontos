@@ -1,4 +1,51 @@
 {
+ "18186820327444055": {
+  "tipo": "preco_caiu",
+  "slug": "pc20270101",
+  "tema": "preco_caiu",
+  "termo": null,
+  "ofertas": [
+   {
+    "id": "shopee-23998736793",
+    "titulo": "Kit Jogo Lençol Cama Box Solteiro Casal Queen King 400 fios Microperca",
+    "preco": 19.9,
+    "loja": "Shopee",
+    "link": "https://s.shopee.com.br/30qnfYYtHj"
+   },
+   {
+    "id": "shopee-55057204520",
+    "titulo": "Chaleira Elétrica Inox 1,8 e 2 Litros Desligamento Automático Aquecime",
+    "preco": 39.9,
+    "loja": "Shopee",
+    "link": "https://s.shopee.com.br/1DC62oi8O"
+   },
+   {
+    "id": "shopee-58265694878",
+    "titulo": "￼Kit 5/10/20/50/100 Un Saco Saquinho Organza Tule Saquinho 7x9 9x12 10",
+    "preco": 6.99,
+    "loja": "Shopee",
+    "link": "https://s.shopee.com.br/2VuX4dfKaV"
+   },
+   {
+    "id": "shopee-58217445817",
+    "titulo": "Jogo de Talheres 25 Peças Kit Faqueiro Inox Completo com Organizador G",
+    "preco": 12.99,
+    "loja": "Shopee",
+    "link": "https://s.shopee.com.br/1W1zsnj8dE"
+   },
+   {
+    "id": "shopee-22493968645",
+    "titulo": "Frigideira De Indução Cerâmica Alta qualidade Antiaderente 4 mm Reforç",
+    "preco": 59.99,
+    "loja": "Shopee",
+    "link": "https://s.shopee.com.br/7KzmpWMRxh"
+   }
+  ],
+  "link_busca": "https://vydescontos.com.br/busca.html?utm_source=instagram&utm_medium=direct&utm_campaign=pc20270101",
+  "data_post": "2027-01-01",
+  "nome": null,
+  "data": "2027-01-01T22:14:14.384411+00:00"
+ },
  "18002327916097250": {
   "tipo": "reels",
   "slug": "reels20270101",
@@ -1854,51 +1901,5 @@
   "termo": "carregador",
   "data_post": "2026-12-03",
   "data": "2026-12-03T15:09:59.966509+00:00"
- },
- "18210801928374632": {
-  "tipo": "carrossel",
-  "slug": "car20261202",
-  "tema": "beleza",
-  "ofertas": [
-   {
-    "id": "shopee-58214668571",
-    "titulo": "Hidrabene Protetor Solar Clareador Facial 70 FPS",
-    "preco": 28.95,
-    "loja": "Shopee",
-    "link": "https://s.shopee.com.br/2LaL1bZXSf"
-   },
-   {
-    "id": "shopee-23494419761",
-    "titulo": "uporte Universal de Alumínio De Base Com Rodinha Para Geladeira Fogão ",
-    "preco": 36.98,
-    "loja": "Shopee",
-    "link": "https://s.shopee.com.br/W8gqEh00r"
-   },
-   {
-    "id": "shopee-58206930308",
-    "titulo": "ESSÊNCIAS 20ML + UMIDIFICADOR | AROMAS PARA CASA | PERFUME AMBIENTE",
-    "preco": 29.99,
-    "loja": "Shopee",
-    "link": "https://s.shopee.com.br/3B9S18alWo"
-   },
-   {
-    "id": "shopee-20597875246",
-    "titulo": "ANA1108-12 Kits de 8 mini Conjunto De Pincéis De Maquiagem",
-    "preco": 30.46,
-    "loja": "Shopee",
-    "link": "https://s.shopee.com.br/1CQFJnEW5"
-   },
-   {
-    "id": "shopee-23698517705",
-    "titulo": "Escova Secadora 110V Alisador Elétrica Quente Cabelo Com 3 Em1 Hair St",
-    "preco": 36.99,
-    "loja": "Shopee",
-    "link": "https://s.shopee.com.br/6An3aePgjd"
-   }
-  ],
-  "link_busca": "https://vydescontos.com.br/busca.html?q=maquiagem%20at%C3%A9%2080&utm_source=instagram&utm_medium=direct&utm_campaign=car20261202",
-  "data_post": "2026-12-02",
-  "nome": null,
-  "data": "2026-12-02T22:14:09.875097+00:00"
  }
 }
