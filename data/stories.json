@@ -89,7 +89,8 @@
   }
  ],
  "enviados": [
-  "09"
+  "09",
+  "13"
  ],
  "historico": {
   "2026-12-14": [
@@ -193,7 +194,20 @@
    "shopee-22293575369"
   ]
  },
- "pendentes": [],
+ "pendentes": [
+  {
+   "arq": "docs/stories/2027-01-02/13h-3-pedido.jpg",
+   "slot": "13",
+   "slug": "st20270102133",
+   "legenda": "Story de pedido: sem figurinha (as pessoas mandam COMPARA + produto no direct)."
+  },
+  {
+   "arq": "docs/stories/2027-01-02/13h-4-oferta.jpg",
+   "slot": "13",
+   "slug": "st20270102134",
+   "legenda": "Figurinha de LINK:\nhttps://vydescontos.com.br/busca.html?q=m%C3%A1scara%20de%20c%C3%ADlios%20at%C3%A9%2030&utm_source=instagram&utm_medium=story&utm_campaign=st20270102134"
+  }
+ ],
  "publicados": {
   "st20261218091": "18117896057182835",
   "st20261218092": "18151207297600479",
