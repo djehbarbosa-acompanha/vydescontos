@@ -194,23 +194,8 @@
    "shopee-22293575369"
   ]
  },
- "pendentes": [
-  {
-   "arq": "docs/stories/2027-01-02/13h-3-pedido.jpg",
-   "slot": "13",
-   "slug": "st20270102133",
-   "legenda": "Story de pedido: sem figurinha (as pessoas mandam COMPARA + produto no direct)."
-  },
-  {
-   "arq": "docs/stories/2027-01-02/13h-4-oferta.jpg",
-   "slot": "13",
-   "slug": "st20270102134",
-   "legenda": "Figurinha de LINK:\nhttps://vydescontos.com.br/busca.html?q=m%C3%A1scara%20de%20c%C3%ADlios%20at%C3%A9%2030&utm_source=instagram&utm_medium=story&utm_campaign=st20270102134"
-  }
- ],
+ "pendentes": [],
  "publicados": {
-  "st20261218091": "18117896057182835",
-  "st20261218092": "18151207297600479",
   "st20261218133": "18168023194501077",
   "st20261218134": "18293067052290809",
   "st20261219091": "17917540050664867",
@@ -268,6 +253,8 @@
   "st20270101133": "18102130781403749",
   "st20270101134": "17994318362878003",
   "st20270102091": "18103710440557584",
-  "st20270102092": "18256418257313039"
+  "st20270102092": "18256418257313039",
+  "st20270102133": "18002359770046087",
+  "st20270102134": "17979503403190536"
  }
 }
