@@ -193,23 +193,8 @@
    "shopee-22293575369"
   ]
  },
- "pendentes": [
-  {
-   "arq": "docs/stories/2027-01-02/09h-1-oferta.jpg",
-   "slot": "09",
-   "slug": "st20270102091",
-   "legenda": "Figurinha de LINK:\nhttps://vydescontos.com.br/busca.html?q=protetor%20solar%20at%C3%A9%2050&utm_source=instagram&utm_medium=story&utm_campaign=st20270102091"
-  },
-  {
-   "arq": "docs/stories/2027-01-02/09h-2-oferta.jpg",
-   "slot": "09",
-   "slug": "st20270102092",
-   "legenda": "Figurinha de LINK:\nhttps://vydescontos.com.br/busca.html?q=%C3%B3leo%20nutritivo%20at%C3%A9%2030&utm_source=instagram&utm_medium=story&utm_campaign=st20270102092"
-  }
- ],
+ "pendentes": [],
  "publicados": {
-  "st20261217133": "18138848773761764",
-  "st20261217134": "18114290360227853",
   "st20261218091": "18117896057182835",
   "st20261218092": "18151207297600479",
   "st20261218133": "18168023194501077",
@@ -267,6 +252,8 @@
   "st20270101091": "17935141200446605",
   "st20270101092": "18398445823224794",
   "st20270101133": "18102130781403749",
-  "st20270101134": "17994318362878003"
+  "st20270101134": "17994318362878003",
+  "st20270102091": "18103710440557584",
+  "st20270102092": "18256418257313039"
  }
 }
