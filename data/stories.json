@@ -1,105 +1,97 @@
 {
- "data": "2027-01-01",
+ "data": "2027-01-02",
  "plano": [
   {
    "hora": "09",
    "tipo": "oferta",
-   "slug": "st20270101091",
+   "slug": "st20270102091",
    "item": {
-    "i": "shopee-29996172262",
+    "i": "shopee-58218259415",
     "l": "Shopee",
-    "t": "Ventilador de Coluna Pedestal 40cm 3 Velocidades 45W 127V",
-    "p": 144.99,
-    "d": 28,
-    "n": 4.8,
-    "v": 2023,
-    "img": "https://cf.shopee.com.br/file/br-11134207-820m3-mx155ctsw1ky8a",
-    "u": "https://s.shopee.com.br/8AYt4b8GWz",
-    "c": "outros",
-    "a": 201.38,
-    "m": 144.99,
-    "x": 167.99,
-    "h": 5,
-    "g": 1
+    "t": "Protetor Solar Facial Anasol Todo Santo Dia FPS 70 Clareador 40g - Ação Anti-Manchas - Antioleosidade",
+    "p": 39.9,
+    "d": 58,
+    "n": 4.9,
+    "v": 1548,
+    "img": "https://cf.shopee.com.br/file/br-11134207-820m8-mt7a89romk91b1",
+    "u": "https://s.shopee.com.br/9081enxExa",
+    "c": "beleza",
+    "a": 95.0,
+    "m": 36.9,
+    "x": 39.9,
+    "h": 9
    },
-   "termo": "ventilador de coluna",
-   "busca": "ventilador de coluna até 150",
-   "link": "https://vydescontos.com.br/busca.html?q=ventilador%20de%20coluna%20at%C3%A9%20150&utm_source=instagram&utm_medium=story&utm_campaign=st20270101091"
+   "termo": "protetor solar",
+   "busca": "protetor solar até 50",
+   "link": "https://vydescontos.com.br/busca.html?q=protetor%20solar%20at%C3%A9%2050&utm_source=instagram&utm_medium=story&utm_campaign=st20270102091"
   },
   {
    "hora": "09",
    "tipo": "oferta",
-   "slug": "st20270101092",
+   "slug": "st20270102092",
    "item": {
-    "i": "shopee-23299372913",
+    "i": "shopee-19499664683",
     "l": "Shopee",
-    "t": "Percarbonato de Sódio 100% Puro Tira Manchas Roupas Brancas e Coloridas Limpeza em Geral",
-    "p": 16.49,
-    "d": 48,
+    "t": "Óleo Nutritivo 3 Em 1 Ox Nutre 120ml",
+    "p": 28.98,
+    "d": 31,
     "n": 4.9,
-    "v": 19045,
-    "img": "https://cf.shopee.com.br/file/br-11134207-820mb-mqdb9to75udd59",
-    "u": "https://s.shopee.com.br/6fk5IIKOxj",
-    "c": "casa",
-    "a": 31.71,
-    "m": 16.49,
-    "x": 16.49,
-    "h": 14,
-    "q": 1
+    "v": 10120,
+    "img": "https://cf.shopee.com.br/file/br-11134207-820lm-mvhtvo39eaypf8",
+    "u": "https://s.shopee.com.br/1qer8Iyl4o",
+    "c": "outros",
+    "a": 42.0,
+    "m": 27.88,
+    "x": 29.98,
+    "h": 11
    },
-   "termo": "percarbonato de sódio",
-   "busca": "percarbonato de sódio até 30",
-   "link": "https://vydescontos.com.br/busca.html?q=percarbonato%20de%20s%C3%B3dio%20at%C3%A9%2030&utm_source=instagram&utm_medium=story&utm_campaign=st20270101092"
+   "termo": "óleo nutritivo",
+   "busca": "óleo nutritivo até 30",
+   "link": "https://vydescontos.com.br/busca.html?q=%C3%B3leo%20nutritivo%20at%C3%A9%2030&utm_source=instagram&utm_medium=story&utm_campaign=st20270102092"
   },
   {
    "hora": "13",
    "tipo": "pedido",
-   "slug": "st20270101133",
+   "slug": "st20270102133",
    "busca": null,
-   "link": "https://vydescontos.com.br/busca.html?utm_source=instagram&utm_medium=story&utm_campaign=st20270101133"
+   "link": "https://vydescontos.com.br/busca.html?utm_source=instagram&utm_medium=story&utm_campaign=st20270102133"
   },
   {
    "hora": "13",
    "tipo": "oferta",
-   "slug": "st20270101134",
+   "slug": "st20270102134",
    "item": {
-    "i": "shopee-58218169635",
+    "i": "shopee-22293575369",
     "l": "Shopee",
-    "t": "Protetor Solar Facial Anasol FPS 70 Clareador Anti-Manchas Toque Seco 60g",
-    "p": 31.9,
-    "d": 66,
+    "t": "Mascara De Cilios Melu Ruby Rose Rimel Peel Off Alta Fixação-14.5g",
+    "p": 11.99,
+    "d": 70,
     "n": 4.9,
-    "v": 1335,
-    "img": "https://cf.shopee.com.br/file/br-11134207-820m2-mt5m3hxuij9g5b",
-    "u": "https://s.shopee.com.br/2gDwWIKvBH",
+    "v": 7841,
+    "img": "https://cf.shopee.com.br/file/br-11134207-7r98o-m36oq3afyevv79",
+    "u": "https://s.shopee.com.br/5LEjIjlQz8",
     "c": "beleza",
-    "a": 93.82,
-    "m": 31.9,
-    "x": 44.9,
-    "h": 31
+    "a": 39.97,
+    "m": 11.99,
+    "x": 11.99,
+    "h": 4
    },
-   "termo": "protetor solar",
-   "busca": "protetor solar até 50",
-   "link": "https://vydescontos.com.br/busca.html?q=protetor%20solar%20at%C3%A9%2050&utm_source=instagram&utm_medium=story&utm_campaign=st20270101134"
+   "termo": "máscara de cílios",
+   "busca": "máscara de cílios até 30",
+   "link": "https://vydescontos.com.br/busca.html?q=m%C3%A1scara%20de%20c%C3%ADlios%20at%C3%A9%2030&utm_source=instagram&utm_medium=story&utm_campaign=st20270102134"
   },
   {
    "hora": "21",
    "tipo": "buscador",
-   "slug": "st20270101215",
+   "slug": "st20270102215",
    "busca": null,
-   "link": "https://vydescontos.com.br/busca.html?utm_source=instagram&utm_medium=story&utm_campaign=st20270101215"
+   "link": "https://vydescontos.com.br/busca.html?utm_source=instagram&utm_medium=story&utm_campaign=st20270102215"
   }
  ],
  "enviados": [
-  "09",
-  "13"
+  "09"
  ],
  "historico": {
-  "2026-12-13": [
-   "shopee-58251737363",
-   "shopee-28620926406",
-   "shopee-43503562332"
-  ],
   "2026-12-14": [
    "shopee-21297732100",
    "shopee-58269228792",
@@ -194,9 +186,27 @@
    "shopee-29996172262",
    "shopee-23299372913",
    "shopee-58218169635"
+  ],
+  "2027-01-02": [
+   "shopee-58218259415",
+   "shopee-19499664683",
+   "shopee-22293575369"
   ]
  },
- "pendentes": [],
+ "pendentes": [
+  {
+   "arq": "docs/stories/2027-01-02/09h-1-oferta.jpg",
+   "slot": "09",
+   "slug": "st20270102091",
+   "legenda": "Figurinha de LINK:\nhttps://vydescontos.com.br/busca.html?q=protetor%20solar%20at%C3%A9%2050&utm_source=instagram&utm_medium=story&utm_campaign=st20270102091"
+  },
+  {
+   "arq": "docs/stories/2027-01-02/09h-2-oferta.jpg",
+   "slot": "09",
+   "slug": "st20270102092",
+   "legenda": "Figurinha de LINK:\nhttps://vydescontos.com.br/busca.html?q=%C3%B3leo%20nutritivo%20at%C3%A9%2030&utm_source=instagram&utm_medium=story&utm_campaign=st20270102092"
+  }
+ ],
  "publicados": {
   "st20261217133": "18138848773761764",
   "st20261217134": "18114290360227853",
